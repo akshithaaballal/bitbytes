@@ -140,7 +140,13 @@ export default function PostCard({
               className="post-avatar-inner"
               style={{ backgroundColor: trackConfig.bgTint, color: trackConfig.color }}
             >
-              ⚡
+              <img
+                src={`${import.meta.env.BASE_URL}bitbytes-logo.jpg`}
+                alt="csbites"
+                className="brand-logo-img"
+                width="26"
+                height="26"
+              />
             </span>
           </div>
 
@@ -356,19 +362,30 @@ export default function PostCard({
             </div>
 
             <div className="source-domain-card">
-              <span className="source-label">VERIFIED SOURCE:</span>
-              <a
-                href={currentSlideData.source.url || '#'}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="source-title-link"
-                onClick={(e) => e.stopPropagation()}
-              >
-                {currentSlideData.source.domain || 'Engineering Notebook'} ↗
-              </a>
-              <span className="source-full-title">
-                {currentSlideData.source.title}
-              </span>
+              {currentSlideData.source ? (
+                <>
+                  <span className="source-label">{currentSlideData.sourceLabel || 'SOURCE'}:</span>
+                  <a
+                    href={currentSlideData.source.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="source-title-link"
+                    onClick={(e) => e.stopPropagation()}
+                  >
+                    {currentSlideData.source.domain || currentSlideData.source.url} ↗
+                  </a>
+                  <span className="source-full-title">
+                    {currentSlideData.source.title}
+                  </span>
+                </>
+              ) : (
+                <>
+                  <span className="source-label">SOURCE</span>
+                  <span className="source-full-title">
+                    No source is available for this bite.
+                  </span>
+                </>
+              )}
             </div>
 
             <div className="source-actions-group">
@@ -435,7 +452,9 @@ export default function PostCard({
             onClick={() => onToggleSave(post.id)}
             aria-label={isSaved ? 'Unsave note' : 'Save note'}
           >
-            <span className="action-icon-glyph">{isSaved ? '🔖' : '📑'}</span>
+            <span className="action-icon-glyph">
+              <i className={isSaved ? 'fa-solid fa-bookmark' : 'fa-regular fa-bookmark'} aria-hidden="true"></i>
+            </span>
           </button>
 
           {/* Share Button */}
