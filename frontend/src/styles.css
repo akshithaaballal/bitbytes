@@ -698,20 +698,6 @@ button:focus-visible, a:focus-visible, input:focus-visible {
   color: var(--text-primary);
 }
 
-.profile-verified-badge {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 18px;
-  height: 18px;
-  background-color: var(--accent);
-  color: var(--accent-contrast);
-  font-size: 11px;
-  font-weight: 700;
-  border-radius: 50%;
-  border: 1px solid var(--border);
-}
-
 .profile-stats-row {
   display: flex;
   gap: 18px;
@@ -1349,6 +1335,9 @@ button:focus-visible, a:focus-visible, input:focus-visible {
   line-height: 1.6;
   color: var(--text-primary);
   margin-bottom: 16px;
+  max-height: 220px;
+  overflow-y: auto;
+  touch-action: pan-y;
 }
 
 .slide-bold {
@@ -1992,6 +1981,9 @@ button:focus-visible, a:focus-visible, input:focus-visible {
   font-size: 15px;
   line-height: 1.6;
   color: var(--text-secondary);
+  max-height: 240px;
+  overflow-y: auto;
+  touch-action: pan-y;
 }
 
 .story-mini-code {
@@ -3817,4 +3809,16 @@ button:focus-visible, a:focus-visible, input:focus-visible {
   transform: translateY(-1px);
   box-shadow: var(--shadow-offset);
 }
+
+.brand-logo-img {
+  display: block;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.profile-avatar-glyph.brand-logo-img {
+  width: 44px;
+  height: 44px;
+}
+
 
