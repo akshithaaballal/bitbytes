@@ -2739,5 +2739,56 @@
       "path": "archive/2026-10-19_0035_day_02.md"
     },
     "skipped_reason": null
+  },
+  {
+    "timestamp": "2026-12-02T12:48:01.811547+00:00",
+    "skipped_reason": "All tiers exhausted: T1 attempts exhausted (1 tried); T2 attempts exhausted (5 tried); T3 no_candidates (0 raw leads)",
+    "engine": "radar",
+    "fallback_used": false,
+    "fallback_reason": "All tiers exhausted: T1 attempts exhausted (1 tried); T2 attempts exhausted (5 tried); T3 no_candidates (0 raw leads)",
+    "attempts": [
+      {
+        "url": "https://simonwillison.net/2026/Nov/28/code-driven-ai-illustrations/",
+        "domain": "simonwillison.net",
+        "engine": "direct_http",
+        "chars": 6386,
+        "reject_reason": "api_failure: No LLM API key configured (GEMINI_API_KEY/OPENAI_API_KEY)"
+      },
+      {
+        "url": "https://blog.cloudflare.com/open-clairic/",
+        "domain": "cloudflare.com",
+        "engine": "direct_http",
+        "chars": 12000,
+        "reject_reason": "api_failure: No LLM API key configured (GEMINI_API_KEY/OPENAI_API_KEY)"
+      },
+      {
+        "url": "https://blog.cloudflare.com/adapting-to-ai-penetration-testing-orchestrators/",
+        "domain": "cloudflare.com",
+        "engine": "direct_http",
+        "chars": 12000,
+        "reject_reason": "api_failure: No LLM API key configured (GEMINI_API_KEY/OPENAI_API_KEY)"
+      },
+      {
+        "url": "https://blog.cloudflare.com/dns-targeted-zone-builds/",
+        "domain": "cloudflare.com",
+        "engine": "direct_http",
+        "chars": 12000,
+        "reject_reason": "api_failure: No LLM API key configured (GEMINI_API_KEY/OPENAI_API_KEY)"
+      },
+      {
+        "url": "https://simonwillison.net/2026/Dec/1/at-protocol-spaces/",
+        "domain": "simonwillison.net",
+        "engine": "direct_http",
+        "chars": 2086,
+        "reject_reason": "api_failure: No LLM API key configured (GEMINI_API_KEY/OPENAI_API_KEY)"
+      },
+      {
+        "url": "https://simonwillison.net/2026/Nov/28/code-driven-ai-illustrations/",
+        "domain": "simonwillison.net",
+        "engine": "direct_http",
+        "chars": 6386,
+        "reject_reason": "api_failure: No LLM API key configured (GEMINI_API_KEY/OPENAI_API_KEY)"
+      }
+    ]
   }
 ]
