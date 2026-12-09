@@ -3445,5 +3445,49 @@
         "reject_reason": "api_failure: No LLM API key configured (GEMINI_API_KEY/OPENAI_API_KEY)"
       }
     ]
+  },
+  {
+    "timestamp": "2026-12-09T01:05:03.873623+00:00",
+    "skipped_reason": "All tiers exhausted: T1 filtered_out (28 raw leads); T2 attempts exhausted (5 tried); T3 no_candidates (0 raw leads)",
+    "engine": "radar",
+    "fallback_used": false,
+    "fallback_reason": "All tiers exhausted: T1 filtered_out (28 raw leads); T2 attempts exhausted (5 tried); T3 no_candidates (0 raw leads)",
+    "attempts": [
+      {
+        "url": "https://blog.cloudflare.com/open-clairic/",
+        "domain": "cloudflare.com",
+        "engine": "direct_http",
+        "chars": 12000,
+        "reject_reason": "api_failure: No LLM API key configured (GEMINI_API_KEY/OPENAI_API_KEY)"
+      },
+      {
+        "url": "https://blog.cloudflare.com/adapting-to-ai-penetration-testing-orchestrators/",
+        "domain": "cloudflare.com",
+        "engine": "direct_http",
+        "chars": 12000,
+        "reject_reason": "api_failure: No LLM API key configured (GEMINI_API_KEY/OPENAI_API_KEY)"
+      },
+      {
+        "url": "https://simonwillison.net/2026/Dec/7/llm/",
+        "domain": "simonwillison.net",
+        "engine": "direct_http",
+        "chars": 2029,
+        "reject_reason": "api_failure: No LLM API key configured (GEMINI_API_KEY/OPENAI_API_KEY)"
+      },
+      {
+        "url": "https://simonwillison.net/2026/Dec/7/llm-ui-smells/",
+        "domain": "simonwillison.net",
+        "engine": "direct_http",
+        "chars": 2142,
+        "reject_reason": "api_failure: No LLM API key configured (GEMINI_API_KEY/OPENAI_API_KEY)"
+      },
+      {
+        "url": "https://simonwillison.net/2026/Dec/5/datasette-agent/",
+        "domain": "simonwillison.net",
+        "engine": "direct_http",
+        "chars": 1666,
+        "reject_reason": "api_failure: No LLM API key configured (GEMINI_API_KEY/OPENAI_API_KEY)"
+      }
+    ]
   }
 ]
