@@ -3891,5 +3891,84 @@
         "reject_reason": "api_failure: No LLM API key configured (GEMINI_API_KEY/OPENAI_API_KEY)"
       }
     ]
+  },
+  {
+    "timestamp": "2026-12-14T18:13:51.019937+00:00",
+    "skipped_reason": "All tiers exhausted: T1 filtered_out (29 raw leads); T2 attempts exhausted (5 tried); T3 attempts exhausted (5 tried)",
+    "engine": "radar",
+    "fallback_used": false,
+    "fallback_reason": "All tiers exhausted: T1 filtered_out (29 raw leads); T2 attempts exhausted (5 tried); T3 attempts exhausted (5 tried)",
+    "attempts": [
+      {
+        "url": "https://blog.cloudflare.com/open-sourcing-infire/",
+        "domain": "cloudflare.com",
+        "engine": "direct_http",
+        "chars": 12000,
+        "reject_reason": "api_failure: No LLM API key configured (GEMINI_API_KEY/OPENAI_API_KEY)"
+      },
+      {
+        "url": "https://simonwillison.net/2026/Dec/10/sqlite-utils-migrations/",
+        "domain": "simonwillison.net",
+        "engine": "direct_http",
+        "chars": 2352,
+        "reject_reason": "api_failure: No LLM API key configured (GEMINI_API_KEY/OPENAI_API_KEY)"
+      },
+      {
+        "url": "https://simonwillison.net/2026/Dec/9/dbshare-town/",
+        "domain": "simonwillison.net",
+        "engine": "direct_http",
+        "chars": 5317,
+        "reject_reason": "api_failure: No LLM API key configured (GEMINI_API_KEY/OPENAI_API_KEY)"
+      },
+      {
+        "url": "https://simonwillison.net/2026/Dec/7/llm/",
+        "domain": "simonwillison.net",
+        "engine": "direct_http",
+        "chars": 2880,
+        "reject_reason": "api_failure: No LLM API key configured (GEMINI_API_KEY/OPENAI_API_KEY)"
+      },
+      {
+        "url": "https://simonwillison.net/2026/Dec/7/llm-ui-smells/",
+        "domain": "simonwillison.net",
+        "engine": "direct_http",
+        "chars": 2138,
+        "reject_reason": "api_failure: No LLM API key configured (GEMINI_API_KEY/OPENAI_API_KEY)"
+      },
+      {
+        "url": "http://arxiv.org/abs/2612.19029v1",
+        "domain": "arxiv.org",
+        "engine": "direct_http",
+        "chars": 1075,
+        "reject_reason": "api_failure: No LLM API key configured (GEMINI_API_KEY/OPENAI_API_KEY)"
+      },
+      {
+        "url": "http://arxiv.org/abs/2612.19018v1",
+        "domain": "arxiv.org",
+        "engine": "direct_http",
+        "chars": 1076,
+        "reject_reason": "api_failure: No LLM API key configured (GEMINI_API_KEY/OPENAI_API_KEY)"
+      },
+      {
+        "url": "http://arxiv.org/abs/2612.18973v1",
+        "domain": "arxiv.org",
+        "engine": "direct_http",
+        "chars": 1099,
+        "reject_reason": "api_failure: No LLM API key configured (GEMINI_API_KEY/OPENAI_API_KEY)"
+      },
+      {
+        "url": "http://arxiv.org/abs/2612.18964v1",
+        "domain": "arxiv.org",
+        "engine": "direct_http",
+        "chars": 1072,
+        "reject_reason": "api_failure: No LLM API key configured (GEMINI_API_KEY/OPENAI_API_KEY)"
+      },
+      {
+        "url": "http://arxiv.org/abs/2612.18954v1",
+        "domain": "arxiv.org",
+        "engine": "direct_http",
+        "chars": 1068,
+        "reject_reason": "api_failure: No LLM API key configured (GEMINI_API_KEY/OPENAI_API_KEY)"
+      }
+    ]
   }
 ]
