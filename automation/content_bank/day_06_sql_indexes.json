@@ -21,7 +21,7 @@
   "references": [
     {
       "title": "PostgreSQL Documentation: B-Tree Indexes",
-      "url": "https://www.postgresql.org/docs/current/btree-intro.html"
+      "url": "https://www.postgresql.org/docs/current/btree.html"
     }
   ]
 }
