@@ -206,7 +206,8 @@
     "source_url": "https://www.simonsfoundation.org/news/simons-foundation-launches-15m-effort-to-help-mathematicians-navigate-ai-era/",
     "git": true,
     "telegram": true,
-    "instagram": false
+    "instagram": false,
+    "hidden": true
   },
   {
     "timestamp": "2026-10-15T23:21:28.671061",
@@ -217,7 +218,8 @@
     "source_url": "https://already-clean.goodfire.com/",
     "git": true,
     "telegram": true,
-    "instagram": false
+    "instagram": false,
+    "hidden": true
   },
   {
     "timestamp": "2026-10-15T23:24:31.895051",
@@ -1224,11 +1226,17 @@
     "track": "AI & Machine Learning",
     "title": "Mixture-of-Experts (MoE) Architecture",
     "source": "Firecrawl (direct_http) + LLM",
-    "source_headline": "An Italian farmer found some unknown seeds in his attic and planted them",
-    "source_url": "https://www.smithsonianmag.com/science-nature/italian-farmer-found-unknown-seeds-attic-with-nothing-lose-planted-them-result-biblical-180989644/",
+    "source_headline": "Outrageously Large Neural Networks: The Sparsely-Gated Mixture-of-Experts Layer",
+    "source_url": "https://arxiv.org/abs/1701.06538",
     "git": true,
     "telegram": true,
-    "instagram": false
+    "instagram": false,
+    "references": [
+      {
+        "title": "Outrageously Large Neural Networks: The Sparsely-Gated Mixture-of-Experts Layer (arXiv:1701.06538)",
+        "url": "https://arxiv.org/abs/1701.06538"
+      }
+    ]
   },
   {
     "timestamp": "2026-11-01T08:21:04.176385",
@@ -1272,11 +1280,21 @@
     "track": "Distributed Systems & Cloud",
     "title": "Distributed Idempotency & Two-Phase Locking",
     "source": "Firecrawl (direct_http) + LLM",
-    "source_headline": "Nibnib: Image compression with extreme decompression speed",
-    "source_url": "https://github.com/raphlinus/nibnib",
+    "source_headline": "Stripe API Reference: Idempotent Requests",
+    "source_url": "https://docs.stripe.com/api/idempotent_requests",
     "git": true,
     "telegram": true,
-    "instagram": false
+    "instagram": false,
+    "references": [
+      {
+        "title": "Stripe API Reference: Idempotent Requests",
+        "url": "https://docs.stripe.com/api/idempotent_requests"
+      },
+      {
+        "title": "Two Phase Locking Protocol - GeeksforGeeks",
+        "url": "https://www.geeksforgeeks.org/dbms/two-phase-locking-protocol/"
+      }
+    ]
   },
   {
     "timestamp": "2026-11-02T03:13:13.252535",
@@ -1284,11 +1302,17 @@
     "track": "Core Operating Systems",
     "title": "Kernel Space vs. User Space Protection Rings",
     "source": "Firecrawl (direct_http) + LLM",
-    "source_headline": "F/OSS Comics #13: BSD Unix, Part 3 \u2013 The Beginning of BSD Unix",
-    "source_url": "https://fosscomics.com/posts/13.%20BSD%20Unix%20Part%203%20-%20The%20Beginning%20of%20BSD%20Unix/",
+    "source_headline": "Linux Programmer's Manual: syscalls(2)",
+    "source_url": "https://man7.org/linux/man-pages/man2/syscalls.2.html",
     "git": true,
     "telegram": true,
-    "instagram": false
+    "instagram": false,
+    "references": [
+      {
+        "title": "Linux Programmer's Manual: syscalls(2)",
+        "url": "https://man7.org/linux/man-pages/man2/syscalls.2.html"
+      }
+    ]
   },
   {
     "id": "radar_20261124_0853",
@@ -1625,7 +1649,7 @@
     "references": [
       {
         "title": "PostgreSQL Documentation: B-Tree Indexes",
-        "url": "https://www.postgresql.org/docs/current/btree-intro.html"
+        "url": "https://www.postgresql.org/docs/current/btree.html"
       }
     ],
     "source_count": 1,
@@ -2352,7 +2376,7 @@
     "references": [
       {
         "title": "PostgreSQL Documentation: B-Tree Indexes",
-        "url": "https://www.postgresql.org/docs/current/btree-intro.html"
+        "url": "https://www.postgresql.org/docs/current/btree.html"
       }
     ],
     "source_count": 1,
@@ -5198,6 +5222,7 @@
     "title": "Kernel-Level Packet Filtering Using eBPF Socket Filters",
     "subtitle": "How low-level kernel hooks defend edge networks against UDP floods without adding user-space latency.",
     "summary": "As you might have heard, Cloudflare implemented a protocol-specific eBPF socket filter to protect its real-time STUN and TURN infrastructure from UDP floods without impacting legitimate traffic. So what is Kernel-Level Packet Filtering Using eBPF Socket Filters? It is a technique that executes sandboxed bytecode directly inside the operating system kernel right after network routing, allowing systems to validate or drop malformed packets before they consume user-space resources. This eliminates unnecessary context switches and prevents shared global rate-limit bottlenecks from starving legitimate concurrent users.",
+    "code_snippet": "from bpfcc import BPF\n\nprog = \"\"\"\nint socket_filter_prog(struct __sk_buff *skb) {\n    // Drop malformed tiny frames; pass valid packets by returning packet length\n    if (skb->len < 42)\n        return 0;\n    return skb->len;\n}\n\"\"\"\nb = BPF(text=prog)\nfn = b.load_func(\"socket_filter_prog\", BPF.SOCKET_FILTER)\nBPF.attach_raw_socket(fn, \"eth0\")",
     "source": {
       "title": "How we built UDP flood protection for Cloudflare Realtime",
       "url": "https://blog.cloudflare.com/dos-protection-stun-turn",

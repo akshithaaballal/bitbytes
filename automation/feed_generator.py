@@ -131,13 +131,31 @@ def parse_archive_markdown(file_path: str) -> dict:
     return data
 
 
+def _parse_iso_ts(ts_str: str) -> datetime:
+    """Parses naive or timezone-aware ISO timestamps into UTC datetimes for sorting."""
+    if not ts_str:
+        return datetime.min.replace(tzinfo=timezone.utc)
+    try:
+        s = str(ts_str).strip()
+        if s.endswith("Z"):
+            s = s[:-1] + "+00:00"
+        dt = datetime.fromisoformat(s)
+        if dt.tzinfo is None:
+            dt = dt.replace(tzinfo=timezone.utc)
+        return dt.astimezone(timezone.utc)
+    except Exception:
+        return datetime.min.replace(tzinfo=timezone.utc)
+
+
 def generate_feed_json(base_dir: str = None) -> str:
     """
     Builds frontend/public/feed.json containing total count and last 100 posts newest first.
+    Merges automation/backfill.json (if present) and hides entries with hidden=true.
     """
     base_dir = base_dir or os.path.dirname(os.path.abspath(__file__))
     project_root = os.path.dirname(base_dir)
     history_path = os.path.join(base_dir, "history.json")
+    backfill_path = os.path.join(base_dir, "backfill.json")
     archive_dir = os.path.join(base_dir, "archive")
     content_bank_dir = os.path.join(base_dir, "content_bank")
     public_dir = os.path.join(project_root, "frontend", "public")
@@ -152,6 +170,16 @@ def generate_feed_json(base_dir: str = None) -> str:
                 history = json.load(f)
         except Exception:
             history = []
+
+    backfill_entries = []
+    if os.path.exists(backfill_path):
+        try:
+            with open(backfill_path, "r", encoding="utf-8") as f:
+                raw_backfill = json.load(f)
+                if isinstance(raw_backfill, list):
+                    backfill_entries = raw_backfill
+        except Exception:
+            backfill_entries = []
 
     # Map archive files by post_id and timestamp
     archive_files = glob.glob(os.path.join(archive_dir, "*.md"))
@@ -186,7 +214,7 @@ def generate_feed_json(base_dir: str = None) -> str:
     seen_ids = set()
 
     for h in reversed_history:
-        if h.get("skipped_reason"):
+        if h.get("skipped_reason") or h.get("hidden"):
             continue
 
         base_id = h.get("post_id") or h.get("id", "note")
@@ -305,6 +333,53 @@ def generate_feed_json(base_dir: str = None) -> str:
             "read_minutes": read_minutes
         })
 
+    # Merge catch-up / backfilled lessons (no Telegram URLs)
+    for bf in backfill_entries:
+        if not isinstance(bf, dict) or bf.get("hidden"):
+            continue
+        bf_id = str(bf.get("id") or "").strip()
+        bf_title = str(bf.get("title") or "Untitled Note").strip()
+        if not bf_id:
+            continue
+
+        lesson_key = ("title", re.sub(r"\s+", " ", bf_title.lower()))
+        if lesson_key in seen_lesson_keys:
+            continue
+        candidate_id = bf_id
+        suffix = 1
+        while candidate_id in seen_ids:
+            candidate_id = f"{bf_id}_{suffix}"
+            suffix += 1
+        seen_ids.add(candidate_id)
+        seen_lesson_keys[lesson_key] = candidate_id
+
+        summary = bf.get("summary", "")
+        key_points = bf.get("key_points", [])
+        code_snippet = bf.get("code_snippet", "")
+        word_count = len(f"{summary} {' '.join(key_points)} {code_snippet}".split())
+        read_minutes = max(1, round(word_count / 200))
+
+        deduped_posts.append({
+            "id": candidate_id,
+            "date": bf.get("date") or bf.get("timestamp") or datetime.now(timezone.utc).isoformat(),
+            "track": bf.get("track", "Systems Engineering"),
+            "title": bf_title,
+            "subtitle": bf.get("subtitle", ""),
+            "summary": summary,
+            "key_points": key_points,
+            "code_snippet": code_snippet,
+            "complexity": bf.get("complexity", {}),
+            "interview_tip": bf.get("interview_tip", ""),
+            "source": None,
+            "references": bf.get("references", []),
+            "source_count": len(bf.get("references", [])) or 1,
+            "telegram_url": "",
+            "archive_url": "",
+            "backfilled": bool(bf.get("backfilled", True)),
+            "read_minutes": read_minutes
+        })
+
+    deduped_posts.sort(key=lambda p: _parse_iso_ts(p.get("date", "")), reverse=True)
     posts_list = deduped_posts[:100]
     feed_data = {
         "total": len(deduped_posts),

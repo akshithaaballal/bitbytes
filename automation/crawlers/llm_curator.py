@@ -28,9 +28,10 @@ Rules:
 1. Make claims about the news ONLY from the supplied article. Never invent events, numbers,
    companies or outages. If the article is not substantively about a teachable CS/AI/systems
    concept, return {"reject": true, "reject_reason": "..."} and nothing else.
-2. summary: "As you might have heard, <one sentence of what the article reports, using only
-   facts in source_claims>. So what is <Concept>? <2-3 sentences on the mechanism>."
-   Plain text; no markdown or asterisks.
+2. summary: "<one concrete sentence of what the article reports, using only facts in
+   source_claims>. <2-3 sentences explaining how the underlying concept works>."
+   Plain text; no markdown or asterisks. Never start with "As you might have heard"
+   or similar conversational filler.
 3. title: the formal concept name, 3-8 words. Not a headline.
 4. key_points: exactly 3 specific points (internal data structure or algorithm detail,
    trade-off, practical tip). No generic filler.
@@ -271,6 +272,16 @@ TASK:
                 cleaned = re.sub(r"^```(?:json)?\n?", "", cleaned)
                 cleaned = re.sub(r"\n?```$", "", cleaned)
             parsed = json.loads(cleaned)
+            if isinstance(parsed, dict) and isinstance(parsed.get("summary"), str):
+                summary = re.sub(
+                    r"^\s*as you might have heard[,:\s\-]*",
+                    "",
+                    parsed["summary"],
+                    flags=re.IGNORECASE,
+                ).strip()
+                if summary:
+                    summary = summary[0].upper() + summary[1:]
+                parsed["summary"] = summary
             return parsed
         except Exception as exc:
             self.last_failure_kind = "parsing_failure"

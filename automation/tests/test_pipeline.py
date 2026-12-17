@@ -571,3 +571,74 @@ def test_feed_generator_deduplicates_before_limit(tmp_path):
     assert feed["id_aliases"]["radar_a"] == "radar_b"
 
 
+def test_feed_generator_hides_entries_and_merges_backfill_sorted(tmp_path):
+    import json
+    from feed_generator import generate_feed_json
+
+    proj = tmp_path / "proj"
+    auto_dir = proj / "automation"
+    auto_dir.mkdir(parents=True)
+    (auto_dir / "archive").mkdir()
+    (auto_dir / "content_bank").mkdir()
+
+    history = [
+        {"id": "radar_bad", "timestamp": "2026-10-15T23:20:00Z", "title": "Off Topic", "track": "AI", "hidden": True},
+        {"id": "radar_good", "timestamp": "2026-12-23T04:49:00+00:00", "title": "eBPF Filters", "track": "systems"},
+        {"id": "radar_old", "timestamp": "2026-11-24T08:52:00", "title": "QuePaxa", "track": "Distributed"},
+    ]
+    backfill = [
+        {
+            "id": "backfill_20261202_binary_search",
+            "backfilled": True,
+            "date": "2026-12-02T03:00:00+00:00",
+            "day": "Wednesday",
+            "track": "DSA",
+            "title": "Binary Search & Boundary Invariants",
+            "subtitle": "Halving sorted spaces",
+            "summary": "Binary search halves the search space.",
+            "key_points": ["P1", "P2", "P3"],
+            "code_snippet": "lo, hi = 0, len(nums)",
+            "complexity": {"time": "O(log N)"},
+            "interview_tip": "Use half-open intervals.",
+            "tags": ["#DSA"],
+            "references": [{"title": "bisect", "url": "https://docs.python.org/3/library/bisect.html"}],
+        }
+    ]
+    (auto_dir / "history.json").write_text(json.dumps(history), encoding="utf-8")
+    (auto_dir / "backfill.json").write_text(json.dumps(backfill), encoding="utf-8")
+
+    feed_path = generate_feed_json(str(auto_dir))
+    feed = json.loads(open(feed_path, encoding="utf-8").read())
+
+    ids = [p["id"] for p in feed["posts"]]
+    assert "radar_bad" not in ids
+    assert ids == ["radar_good", "backfill_20261202_binary_search", "radar_old"]
+    bf_post = feed["posts"][1]
+    assert bf_post["backfilled"] is True
+    assert bf_post["telegram_url"] == ""
+
+
+def test_ebpf_archive_attaches_socket_filter_and_curator_avoids_filler():
+    import ast
+    from pathlib import Path
+    from feed_generator import parse_archive_markdown
+    from crawlers.llm_curator import LLMCurator, SYSTEM_PROMPT
+
+    md_path = Path(__file__).resolve().parents[1] / "archive" / "2026-12-23_0449_radar_20261223_0449.md"
+    parsed = parse_archive_markdown(str(md_path))
+    snippet = parsed["code_snippet"]
+    ast.parse(snippet)
+    assert "attach_raw_socket" in snippet
+    assert "return skb->len;" in snippet
+
+    assert "Never start with \"As you might have heard\"" in SYSTEM_PROMPT
+    curator = LLMCurator(gemini_api_key="")
+    cleaned = curator._parse_json(
+        '{"summary": "As you might have heard, Cloudflare built eBPF filters. Packets pass cleanly."}'
+    )
+    assert not cleaned["summary"].lower().startswith("as you might have heard")
+    assert cleaned["summary"].startswith("Cloudflare built eBPF filters")
+
+
+
+
