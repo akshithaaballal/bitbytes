@@ -1,6 +1,6 @@
 {
-  "total": 15,
-  "generated_at": "2026-12-23T04:49:56.394654+00:00",
+  "total": 35,
+  "generated_at": "2026-12-23T05:15:10.859483+00:00",
   "id_aliases": {
     "day_02": "day_02_202612010520",
     "day_01": "day_01_202611301241",
@@ -142,7 +142,7 @@
         "Stateless protocols like STUN can be validated via header inspection against RFC specifications, whereas stateful protocols like TURN require verifying that packets map to an active session allocation.",
         "A key trade-off of kernel-level filtering is balancing deep packet inspection complexity against execution time limits enforced by the eBPF verifier to prevent kernel panics or CPU starvation."
       ],
-      "code_snippet": "from bpfcc import BPF\n\nprog = \"\"\"\nint socket_filter_prog(struct __sk_buff *skb) {\n    // Inspect incoming packet headers at the socket level\n    // Return 0 to drop the packet, or the packet length to let it pass\n    return 0;\n}\n\"\"\"\nb = BPF(text=prog)\n",
+      "code_snippet": "from bpfcc import BPF\n\nprog = \"\"\"\nint socket_filter_prog(struct __sk_buff *skb) {\n    // Drop malformed tiny frames; pass valid packets by returning packet length\n    if (skb->len < 42)\n        return 0;\n    return skb->len;\n}\n\"\"\"\nb = BPF(text=prog)\nfn = b.load_func(\"socket_filter_prog\", BPF.SOCKET_FILTER)\nBPF.attach_raw_socket(fn, \"eth0\")\n",
       "complexity": {
         "time_or_memory": "O(1) time complexity per packet inspected within strict kernel instruction limits",
         "paradigm": "Kernel-Space Event-Driven Packet Filtering"
@@ -158,6 +158,710 @@
       "source_count": 1,
       "telegram_url": "https://t.me/csbites/186",
       "archive_url": "https://github.com/akshithaaballal/bitbytes/blob/main/automation/archive/2026-12-23_0449_radar_20261223_0449.md",
+      "read_minutes": 1
+    },
+    {
+      "id": "backfill_20261223_token_bucket_rate_limiting",
+      "date": "2026-12-23T03:00:00+00:00",
+      "track": "System Design",
+      "title": "Token Bucket Rate Limiting",
+      "subtitle": "Enforcing sustained API quotas while cleanly absorbing short traffic bursts",
+      "summary": "A Token Bucket rate limiter maintains a bucket of capacity B tokens that refills at a steady rate R tokens per second, deducting one token per admitted request. Unlike rigid fixed-window counters that suffer 2x boundary spikes, a token bucket bounds long-run throughput to R while allowing legitimate clients to burst up to B requests.",
+      "key_points": [
+        "Lazy Refill Calculation: Production limiters do not run background timer threads per user; they compute `tokens = min(B, prev_tokens + elapsed * R)` lazily on each incoming request.",
+        "Controlled Burstiness: Setting bucket capacity B larger than R lets bursty clients (page loads firing 5 parallel API calls) succeed immediately while throttling sustained abuse.",
+        "Atomic Distributed State: In multi-node API gateways, store `(tokens, last_ts)` in Redis and update both atomically via a Lua script so concurrent requests cannot race.",
+        "Standard HTTP Feedback: Reject exhausted buckets with HTTP 429 Too Many Requests plus `Retry-After` and `X-RateLimit-Remaining` headers."
+      ],
+      "code_snippet": "import time\n\nclass TokenBucket:\n    def __init__(self, capacity, refill_rate):\n        self.capacity = capacity\n        self.rate = refill_rate\n        self.tokens = float(capacity)\n        self.last_ts = time.monotonic()\n\n    def allow(self):\n        now = time.monotonic()\n        self.tokens = min(self.capacity, self.tokens + (now - self.last_ts) * self.rate)\n        self.last_ts = now\n        if self.tokens >= 1.0:\n            self.tokens -= 1.0\n            return True\n        return False",
+      "complexity": {
+        "time": "O(1) arithmetic refill check per request",
+        "space": "O(1) two numbers (tokens, timestamp) per key"
+      },
+      "interview_tip": "Compare Token Bucket (permits controlled bursts up to capacity B) against Leaky Bucket (smooths output at a strict constant drain rate) and Sliding Window Logs, and mention Redis Lua atomicity for distributed gateways.",
+      "source": null,
+      "references": [
+        {
+          "title": "Redis Glossary: Rate Limiting",
+          "url": "https://redis.io/glossary/rate-limiting/"
+        }
+      ],
+      "source_count": 1,
+      "telegram_url": "",
+      "archive_url": "",
+      "backfilled": true,
+      "read_minutes": 1
+    },
+    {
+      "id": "backfill_20261222_containers_and_namespaces",
+      "date": "2026-12-22T03:00:00+00:00",
+      "track": "Operating Systems",
+      "title": "Linux Containers: Namespaces & Cgroups",
+      "subtitle": "How processes become isolated containers sharing a single host kernel",
+      "summary": "Unlike virtual machines that boot a guest OS over virtualized hardware, Linux containers are ordinary host processes isolated by kernel features. Linux namespaces control what a process can see (PIDs, mounts, network interfaces), while control groups (cgroups v2) enforce how much CPU, memory, and I/O it can consume.",
+      "key_points": [
+        "Namespace Isolation: `pid`, `net`, `mnt`, `uts`, `ipc`, and `user` namespaces give each container its own PID 1, loopback/veth stack, and filesystem view via `clone(2)` or `unshare(2)`.",
+        "Cgroups Resource Quotas: Control groups track and cap RAM (`memory.max` triggering OOM inside the container) and CPU bandwidth (`cpu.max`) to prevent noisy neighbors.",
+        "OverlayFS Union Mounts: Container images stack read-only lower layers under a single writable copy-on-write upper layer so hundreds of containers share base OS files in RAM/disk.",
+        "Shared Kernel Security Boundary: All containers invoke the same host Linux kernel syscalls, so runtime defense layers seccomp-BPF syscall filters and non-root user namespaces."
+      ],
+      "code_snippet": "# Inspect the kernel namespaces isolating a running process\nls -l /proc/self/ns\n# Launch an isolated shell with its own PID, mount, and network namespaces\nunshare --pid --fork --mount-proc --net /bin/sh",
+      "complexity": {
+        "startup_time": "Milliseconds (process fork/exec vs guest OS boot)",
+        "memory_overhead": "Shared host kernel + copy-on-write image layers"
+      },
+      "interview_tip": "Summarize containers crisply as 'Namespaces restrict visibility, cgroups restrict resources, OverlayFS layers filesystems, and seccomp restricts syscalls \u2014 all on one shared kernel.'",
+      "source": null,
+      "references": [
+        {
+          "title": "Linux Programmer's Manual: namespaces(7)",
+          "url": "https://man7.org/linux/man-pages/man7/namespaces.7.html"
+        }
+      ],
+      "source_count": 1,
+      "telegram_url": "",
+      "archive_url": "",
+      "backfilled": true,
+      "read_minutes": 1
+    },
+    {
+      "id": "backfill_20261221_consistent_hashing",
+      "date": "2026-12-21T03:00:00+00:00",
+      "track": "Distributed Systems",
+      "title": "Consistent Hashing & Virtual Nodes",
+      "subtitle": "Adding or removing cache shards without invalidating 90% of your keys",
+      "summary": "Naive modular hashing (`hash(key) % N`) remaps almost every key whenever cluster size N changes, triggering massive cache stampedes. Consistent hashing places both servers and keys onto a fixed hash ring `[0, 2^32 - 1]`, so adding or removing one node only reassigns K/N keys on average.",
+      "key_points": [
+        "Ring Lookup: Each key hashes onto the ring and routes clockwise to the first server token >= `hash(key)` (wrapping around at 2^32 via binary search in O(log V)).",
+        "Minimal Key Movement: Removing or adding one physical server impacts only the segment owned by its immediate clockwise neighbor, leaving the remaining (N-1)/N keys untouched.",
+        "Virtual Nodes (Vnodes): Mapping each physical server to 100\u2013200 ring positions eliminates hot-spot skew with few nodes and weights heterogeneous hardware capacities.",
+        "Bounded-Load Variant: Adding a per-node capacity cap redirects overflow clockwise to prevent viral hot keys from overloading a single shard."
+      ],
+      "code_snippet": "import bisect, hashlib\n\nclass HashRing:\n    def __init__(self, nodes, vnodes=100):\n        self.ring = sorted(\n            (int(hashlib.md5(f\"{n}#{i}\".encode()).hexdigest(), 16), n)\n            for n in nodes for i in range(vnodes)\n        )\n        self.keys = [k for k, _ in self.ring]\n\n    def get_node(self, item_key):\n        h = int(hashlib.md5(item_key.encode()).hexdigest(), 16)\n        idx = bisect.bisect_left(self.keys, h) % len(self.ring)\n        return self.ring[idx][1]",
+      "complexity": {
+        "lookup_time": "O(log(N * vnodes)) binary search on sorted ring",
+        "rebalance_keys": "O(K / N) keys moved on node join/leave"
+      },
+      "interview_tip": "Always explain why virtual nodes (vnodes) are critical in production consistent hashing: without them, small clusters suffer severe load imbalance and uneven failovers.",
+      "source": null,
+      "references": [
+        {
+          "title": "Envoy Proxy Documentation: Ring Hash Load Balancer",
+          "url": "https://www.envoyproxy.io/docs/envoy/latest/intro/arch_overview/upstream/load_balancing/load_balancers#ring-hash"
+        }
+      ],
+      "source_count": 1,
+      "telegram_url": "",
+      "archive_url": "",
+      "backfilled": true,
+      "read_minutes": 1
+    },
+    {
+      "id": "backfill_20261220_dynamic_programming",
+      "date": "2026-12-20T03:00:00+00:00",
+      "track": "DSA",
+      "title": "Dynamic Programming: Memoization vs. Tabulation",
+      "subtitle": "Turning exponential overlapping recursion into polynomial state transitions",
+      "summary": "Dynamic Programming (DP) solves optimization and counting problems that exhibit optimal substructure and overlapping subproblems by caching subproblem results instead of recomputing them. You can either evaluate states top-down with memoization or iteratively bottom-up with tabulation and rolling space compression.",
+      "key_points": [
+        "Two Prerequisites: Optimal substructure (an optimal solution builds from optimal sub-solutions) and overlapping subproblems (the recursion tree visits identical states repeatedly).",
+        "Top-Down Memoization: Preserves natural recursive logic and computes only reachable states, at the risk of Python/C++ recursion-stack limits on deep inputs.",
+        "Bottom-Up Tabulation: Iterates over states in topological dependency order with zero recursion overhead and predictable cache access.",
+        "Rolling Space Optimization: When `dp[i]` depends only on `dp[i-1]`, compress an O(N) or O(N*W) table down to O(1) or O(W) memory."
+      ],
+      "code_snippet": "def coin_change_min(coins, amount):\n    INF = amount + 1\n    dp = [INF] * (amount + 1)\n    dp[0] = 0\n    for c in coins:\n        for x in range(c, amount + 1):\n            dp[x] = min(dp[x], dp[x - c] + 1)\n    return dp[amount] if dp[amount] <= amount else -1",
+      "complexity": {
+        "time": "O(num_states * transition_cost) polynomial time",
+        "space": "O(amount) 1D table with rolling state reuse"
+      },
+      "interview_tip": "Define the DP state meaning in one sentence first (`dp[x]` = minimum coins to form sum `x`), write the recurrence + base cases, and only then optimize space.",
+      "source": null,
+      "references": [
+        {
+          "title": "Dynamic Programming or DP - GeeksforGeeks",
+          "url": "https://www.geeksforgeeks.org/dsa/dynamic-programming/"
+        }
+      ],
+      "source_count": 1,
+      "telegram_url": "",
+      "archive_url": "",
+      "backfilled": true,
+      "read_minutes": 1
+    },
+    {
+      "id": "backfill_20261219_tcp_congestion_control",
+      "date": "2026-12-19T03:00:00+00:00",
+      "track": "Computer Networks",
+      "title": "TCP Congestion Control (AIMD & BBR)",
+      "subtitle": "How senders probe network bottleneck bandwidth without collapsing routers",
+      "summary": "While TCP flow control (`rwnd`) protects the receiver's buffer, TCP congestion control (`cwnd`) prevents senders from overwhelming intermediate routers. Classic algorithms use Slow Start followed by Additive Increase Multiplicative Decrease (AIMD), whereas modern BBR estimates bottleneck bandwidth and minimum RTT directly.",
+      "key_points": [
+        "Slow Start Exponential Ramp: Starting from an initial `cwnd` (often 10 MSS), the sender doubles `cwnd` every RTT until reaching `ssthresh` or observing packet loss.",
+        "Congestion Avoidance (AIMD): Above `ssthresh`, loss-based TCP increases `cwnd` linearly (+1 MSS per RTT) and cuts it sharply upon packet loss (3 duplicate ACKs or RTO).",
+        "Fast Retransmit & Fast Recovery: Three duplicate ACKs signal a lost segment early, letting the sender retransmit immediately without waiting for an expensive Retransmission Timeout.",
+        "CUBIC & BBR Evolution: Loss-based CUBIC fills deep router buffers ('bufferbloat'), whereas Google's BBR paces packets at the estimated bottleneck bandwidth-delay product (BDP)."
+      ],
+      "code_snippet": "def on_ack(cwnd, ssthresh):\n    if cwnd < ssthresh:\n        return cwnd + 1          # Slow Start (~doubles per RTT)\n    return cwnd + (1.0 / cwnd)   # Congestion Avoidance (+1 MSS per RTT)\n\ndef on_triple_dup_ack(cwnd):\n    ssthresh = max(2, cwnd / 2)  # Multiplicative decrease\n    return ssthresh, ssthresh",
+      "complexity": {
+        "in_flight_limit": "min(cwnd, rwnd) bytes unacknowledged",
+        "steady_state": "Maintains fair bottleneck share across competing flows"
+      },
+      "interview_tip": "Always separate Flow Control (`rwnd`, receiver buffer capacity) from Congestion Control (`cwnd`, network path capacity) \u2014 TCP caps unacknowledged bytes at `min(cwnd, rwnd)`.",
+      "source": null,
+      "references": [
+        {
+          "title": "RFC 5681: TCP Congestion Control",
+          "url": "https://www.rfc-editor.org/rfc/rfc5681.html"
+        }
+      ],
+      "source_count": 1,
+      "telegram_url": "",
+      "archive_url": "",
+      "backfilled": true,
+      "read_minutes": 1
+    },
+    {
+      "id": "backfill_20261218_normalization",
+      "date": "2026-12-18T03:00:00+00:00",
+      "track": "Databases & Storage",
+      "title": "Database Normalization (1NF to 3NF)",
+      "subtitle": "Eliminating update, insertion, and deletion anomalies through functional dependencies",
+      "summary": "Database normalization structures relational tables to eliminate redundant facts and prevent update, insert, and delete anomalies. Progressing from First through Third Normal Form ensures every non-key attribute depends directly on the primary key \u2014 the key, the whole key, and nothing but the key.",
+      "key_points": [
+        "1NF (Atomic Values): Every column holds indivisible values with no repeating groups or comma-separated lists, and rows have a unique primary key.",
+        "2NF (No Partial Dependencies): Every non-key attribute must depend on the entire composite primary key, not just one subset column of it.",
+        "3NF (No Transitive Dependencies): Non-key columns cannot depend on another non-key column (e.g., store `dept_name` in `departments`, not repeated inside `employees`).",
+        "Controlled Denormalization: Analytical warehouses and read-heavy feeds sometimes denormalize intentionally after measuring join bottlenecks, trading extra write coordination for read speed."
+      ],
+      "code_snippet": "-- Normalized 3NF schema separates departments from employees\nCREATE TABLE departments (\n    dept_id INT PRIMARY KEY,\n    dept_name TEXT NOT NULL\n);\nCREATE TABLE employees (\n    emp_id INT PRIMARY KEY,\n    dept_id INT NOT NULL REFERENCES departments(dept_id)\n);",
+      "complexity": {
+        "write_integrity": "O(1) single-row update eliminates multi-row stale copies",
+        "read_tradeoff": "Normalized queries join tables using indexed foreign keys"
+      },
+      "interview_tip": "Summarize 1NF\u20133NF cleanly as 'atomic values, full key dependency, no transitive dependencies', then discuss when materialized views or denormalized caches are justified.",
+      "source": null,
+      "references": [
+        {
+          "title": "PostgreSQL Documentation: Constraints & Foreign Keys",
+          "url": "https://www.postgresql.org/docs/current/ddl-constraints.html"
+        }
+      ],
+      "source_count": 1,
+      "telegram_url": "",
+      "archive_url": "",
+      "backfilled": true,
+      "read_minutes": 1
+    },
+    {
+      "id": "backfill_20261217_jwt",
+      "date": "2026-12-17T03:00:00+00:00",
+      "track": "System Design",
+      "title": "JSON Web Tokens (JWT) & Signing Security",
+      "subtitle": "Stateless signed claims, short TTLs, and avoiding classic verification pitfalls",
+      "summary": "A JSON Web Token (RFC 7519) packages compact JSON claims into three Base64URL-encoded segments (`header.payload.signature`) so downstream services can verify authenticity without a database lookup on every request. Because payloads are merely encoded \u2014 not encrypted \u2014 and cannot be trivially revoked before expiry, JWTs should be short-lived and verified with explicit algorithm allowlists.",
+      "key_points": [
+        "Signed != Encrypted: Anyone holding a JWS token can Base64-decode the header and payload; never place passwords, secrets, or sensitive PII inside standard JWT claims.",
+        "Explicit Algorithm Pinning: Always pass a strict allowed algorithm list (`algorithms=['HS256']` or `'RS256'`) to your verifier to block `alg: none` and RSA-to-HMAC key confusion attacks.",
+        "Stateless Verification vs. Revocation: Services verify signatures locally in O(1), but immediate logout or compromised-token revocation requires short access-token TTLs paired with revocable refresh tokens.",
+        "Standard Registered Claims: Validate `exp` (expiration), `iss` (issuer), and `aud` (audience) in addition to the cryptographic signature."
+      ],
+      "code_snippet": "import hmac, hashlib, base64, json, time\n\ndef verify_hs256(token, secret):\n    hdr_b64, pay_b64, sig_b64 = token.split(\".\")\n    expected = hmac.new(secret, f\"{hdr_b64}.{pay_b64}\".encode(), hashlib.sha256).digest()\n    given = base64.urlsafe_b64decode(sig_b64 + \"==\")\n    if not hmac.compare_digest(expected, given):\n        raise ValueError(\"Invalid JWT signature\")\n    claims = json.loads(base64.urlsafe_b64decode(pay_b64 + \"==\"))\n    if claims.get(\"exp\", 0) < time.time():\n        raise ValueError(\"Token expired\")\n    return claims",
+      "complexity": {
+        "verification": "O(1) local HMAC or asymmetric signature check",
+        "token_size": "Larger than opaque session IDs on every HTTP header"
+      },
+      "interview_tip": "Use `hmac.compare_digest` for constant-time signature checks, reject `alg: none`, and explain why BitBytes pairs 15-minute access tokens with rotating stateful refresh tokens.",
+      "source": null,
+      "references": [
+        {
+          "title": "RFC 7519: JSON Web Token (JWT)",
+          "url": "https://www.rfc-editor.org/rfc/rfc7519.html"
+        }
+      ],
+      "source_count": 1,
+      "telegram_url": "",
+      "archive_url": "",
+      "backfilled": true,
+      "read_minutes": 1
+    },
+    {
+      "id": "backfill_20261216_cap_theorem",
+      "date": "2026-12-16T03:00:00+00:00",
+      "track": "Distributed Systems",
+      "title": "CAP Theorem & PACELC Trade-Offs",
+      "subtitle": "What distributed data stores actually sacrifice during a network partition",
+      "summary": "The CAP theorem proves that a distributed shared-data system cannot simultaneously guarantee Linearizable Consistency (C) and 100% Availability (A) for every non-failing node when a Network Partition (P) occurs. Because real networks experience partitions, systems must choose between CP (rejecting writes/reads on the minority side) and AP (serving potentially stale state).",
+      "key_points": [
+        "Partitions Are Mandatory: Network partitions cannot be opted out of in distributed deployments, so 'CA' only describes single-node stores or periods when the network is healthy.",
+        "CP vs. AP Behavior: CP systems (etcd, ZooKeeper, Spanner) preserve linearizability by halting minority-partition writes; AP systems (Dynamo-style, Cassandra) stay writable and reconcile conflicts later.",
+        "PACELC Extension: Even when there is no Partition (E), systems still trade off Latency (L) vs Consistency (C) \u2014 synchronous quorum replication adds RTT latency.",
+        "Quorum Math (R + W > N): Tuning read/write quorum sizes shifts where consistency checks happen without removing the fundamental partition trade-off."
+      ],
+      "code_snippet": "def write_quorum(replicas, key, value, w_quorum):\n    acks = 0\n    for node in replicas:\n        if node.reachable and node.put(key, value):\n            acks += 1\n    if acks < w_quorum:\n        raise RuntimeError(\"CP abort: partition prevented write quorum\")\n    return True",
+      "complexity": {
+        "cp_write": "Requires majority quorum acks (>= floor(N/2) + 1)",
+        "ap_write": "Accepts local write; reconciles via LWW or CRDTs"
+      },
+      "interview_tip": "Always add PACELC to a CAP answer: mention that CAP only governs behavior during a network partition, whereas during normal operation systems trade latency for synchronous replication consistency.",
+      "source": null,
+      "references": [
+        {
+          "title": "CAP Twelve Years Later: How the 'Rules' Have Changed (InfoQ)",
+          "url": "https://www.infoq.com/articles/cap-twelve-years-later-how-the-rules-have-changed/"
+        }
+      ],
+      "source_count": 1,
+      "telegram_url": "",
+      "archive_url": "",
+      "backfilled": true,
+      "read_minutes": 1
+    },
+    {
+      "id": "backfill_20261215_mutex_vs_semaphore",
+      "date": "2026-12-15T03:00:00+00:00",
+      "track": "Operating Systems",
+      "title": "Mutex vs. Semaphore Synchronization",
+      "subtitle": "Exclusive ownership locks vs. counting permits and producer-consumer signaling",
+      "summary": "A mutex and a binary semaphore look similar on the surface, but encode different concurrency semantics. A mutex enforces strict thread ownership (only the locking thread may unlock it, protecting critical sections), whereas a semaphore is a counter-based signaling mechanism allowing up to N concurrent permits where one thread can `post` to wake another.",
+      "key_points": [
+        "Ownership Semantics: A mutex is owned by the acquiring thread and supports priority inheritance to avoid priority inversion; a semaphore has no owner concept.",
+        "Counting Resource Pools: A counting semaphore initialized to K limits concurrent access to K database connections or worker slots via `wait` (decrement) and `post` (increment).",
+        "Signaling Across Threads: Semaphores cleanly coordinate producer-consumer pipelines where a producer calls `sem_post` and a separate consumer thread unblocks from `sem_wait`.",
+        "Condition Variables Pairing: Mutexes are commonly paired with condition variables (`pthread_cond_wait`) so threads release the lock atomically while sleeping for a state predicate."
+      ],
+      "code_snippet": "import threading\n\npool_slots = threading.Semaphore(3)  # Allow at most 3 concurrent workers\nstate_lock = threading.Lock()        # Exclusive ownership mutex\n\ndef run_worker(shared_stats, item):\n    with pool_slots:\n        result = item * 2\n        with state_lock:\n            shared_stats.append(result)",
+      "complexity": {
+        "uncontended": "User-space atomic CAS (~10-25ns via futex)",
+        "contended": "Kernel sleep/wakeup queue wait"
+      },
+      "interview_tip": "When asked if a binary semaphore equals a mutex, highlight ownership: only the thread that locked a mutex can unlock it, enabling priority-inheritance protocols.",
+      "source": null,
+      "references": [
+        {
+          "title": "Linux Programmer's Manual: sem_overview(7)",
+          "url": "https://man7.org/linux/man-pages/man7/sem_overview.7.html"
+        }
+      ],
+      "source_count": 1,
+      "telegram_url": "",
+      "archive_url": "",
+      "backfilled": true,
+      "read_minutes": 1
+    },
+    {
+      "id": "backfill_20261214_bfs_vs_dfs",
+      "date": "2026-12-14T03:00:00+00:00",
+      "track": "DSA",
+      "title": "BFS vs. DFS Graph Traversal",
+      "subtitle": "Queue-based shortest paths vs. stack-based cycle detection and topological sort",
+      "summary": "Breadth-First Search (BFS) and Depth-First Search (DFS) both visit every reachable vertex and edge in O(V + E) time, yet explore graphs in fundamentally different orders. BFS expands layer by layer using a FIFO queue to guarantee shortest hop counts in unweighted graphs, while DFS plunges down paths via recursion or a stack.",
+      "key_points": [
+        "Unweighted Shortest Path: BFS discovers nodes in non-decreasing distance from the source, making it the canonical choice for minimum-steps grid or graph problems.",
+        "Cycle Detection & Ordering: DFS tracks active recursion-stack colors (unvisited, visiting, visited) to detect back-edges in directed graphs and compute topological sorts.",
+        "Memory Footprint Difference: BFS can require O(W) queue memory proportional to maximum graph width (branching factor), whereas DFS uses O(H) stack memory proportional to path depth.",
+        "Mark Visited on Enqueue: In BFS, mark a neighbor visited when pushing it onto the queue rather than on pop, preventing duplicate insertions."
+      ],
+      "code_snippet": "from collections import deque\n\ndef bfs_shortest_hops(graph, start, goal):\n    q = deque([(start, 0)])\n    seen = {start}\n    while q:\n        node, dist = q.popleft()\n        if node == goal:\n            return dist\n        for nxt in graph.get(node, []):\n            if nxt not in seen:\n                seen.add(nxt)\n                q.append((nxt, dist + 1))\n    return -1",
+      "complexity": {
+        "time": "O(V + E) for adjacency list traversal",
+        "space": "BFS O(V) queue width; DFS O(V) recursion depth"
+      },
+      "interview_tip": "Always clarify whether edges are weighted or unweighted: BFS finds shortest paths only on unweighted graphs (use Dijkstra for non-negative weights), and remember to mark nodes visited at enqueue time.",
+      "source": null,
+      "references": [
+        {
+          "title": "Difference between BFS and DFS - GeeksforGeeks",
+          "url": "https://www.geeksforgeeks.org/dsa/difference-between-bfs-and-dfs/"
+        }
+      ],
+      "source_count": 1,
+      "telegram_url": "",
+      "archive_url": "",
+      "backfilled": true,
+      "read_minutes": 1
+    },
+    {
+      "id": "backfill_20261213_load_balancing",
+      "date": "2026-12-13T03:00:00+00:00",
+      "track": "System Design",
+      "title": "L4 vs. L7 Load Balancing & Health Checks",
+      "subtitle": "Routing traffic across backend pools using least-connections and Power of Two Choices",
+      "summary": "Load balancers distribute incoming requests across healthy backend instances to scale capacity and mask node failures. Layer 4 balancers forward raw TCP/UDP flows by 5-tuple at wire speed, whereas Layer 7 reverse proxies terminate TLS and inspect HTTP paths, headers, and cookies before routing.",
+      "key_points": [
+        "L4 vs. L7 Trade-off: L4 proxies operate on packets without parsing HTTP (ultra-low latency), while L7 proxies enable path-based routing, header injection, and HTTP/2 multiplexing.",
+        "Round-Robin vs. Least-Connections: Round-robin skews unevenly when request durations vary widely; least-connections steers work away from overloaded or slow instances.",
+        "Power of Two Choices (P2C): Sampling two random backends and picking the one with fewer active requests achieves near-optimal balance without global lock contention.",
+        "Active & Passive Health Checks: Combine periodic `/healthz` probes with passive outlier ejection on consecutive 5xx responses to isolate failing nodes quickly."
+      ],
+      "code_snippet": "import random\n\ndef pick_backend_p2c(backends):\n    healthy = [b for b in backends if b[\"healthy\"]]\n    if len(healthy) <= 1:\n        return healthy[0] if healthy else None\n    a, b = random.sample(healthy, 2)\n    return a if a[\"active_conns\"] <= b[\"active_conns\"] else b",
+      "complexity": {
+        "p2c_selection": "O(1) per request (samples 2 backends)",
+        "max_load_bound": "O(log log N) vs O(log N) for pure random"
+      },
+      "interview_tip": "Explain why Least Connections or Power of Two Choices outperforms Round Robin when backend latencies are heterogeneous, and mention graceful connection draining during deploys.",
+      "source": null,
+      "references": [
+        {
+          "title": "NGINX Documentation: Using nginx as HTTP load balancer",
+          "url": "https://nginx.org/en/docs/http/load_balancing.html"
+        }
+      ],
+      "source_count": 1,
+      "telegram_url": "",
+      "archive_url": "",
+      "backfilled": true,
+      "read_minutes": 1
+    },
+    {
+      "id": "backfill_20261212_isolation_levels",
+      "date": "2026-12-12T03:00:00+00:00",
+      "track": "Databases & Storage",
+      "title": "SQL Transaction Isolation Levels",
+      "subtitle": "Dirty reads, non-repeatable reads, phantom reads, and write skew explained",
+      "summary": "Database isolation levels govern what concurrent transactions can observe from one another, trading off concurrency and retry rates against consistency guarantees. Under MVCC, engines such as PostgreSQL provide snapshot-based Read Committed and Repeatable Read without blocking readers, and Serializable via Serializable Snapshot Isolation (SSI).",
+      "key_points": [
+        "Read Committed: Each SQL statement sees a fresh snapshot of committed data as of statement start, preventing dirty reads while allowing non-repeatable reads.",
+        "Repeatable Read (Snapshot Isolation): A transaction reads from a single snapshot taken at transaction start, preventing non-repeatable reads and phantom reads in PostgreSQL.",
+        "Write Skew Anomaly: Under Snapshot Isolation, two concurrent transactions can read overlapping rows and update disjoint rows, violating a multi-row invariant.",
+        "Serializable Isolation: Guarantees execution is equivalent to some serial order; PostgreSQL's SSI detects read-write conflict cycles (`rw-antidependencies`) and aborts one transaction."
+      ],
+      "code_snippet": "-- Enforce strict serial order for invariant-sensitive transfers\nBEGIN ISOLATION LEVEL SERIALIZABLE;\nSELECT SUM(balance) FROM doctors_on_call WHERE shift = 'night';\n-- If two transactions both leave 0 doctors on call, one fails with 40001\nUPDATE doctors_on_call SET on_call = false WHERE id = 7;\nCOMMIT;",
+      "complexity": {
+        "snapshot_isolation": "Lock-free reads via MVCC row versions",
+        "serializable_ssi": "Tracks rw-conflicts; clients must retry SQLSTATE 40001"
+      },
+      "interview_tip": "Know that Snapshot Isolation prevents dirty, non-repeatable, and phantom reads, yet still permits write skew \u2014 which is why true Serializable (SSI or 2PL) exists.",
+      "source": null,
+      "references": [
+        {
+          "title": "PostgreSQL Documentation: Transaction Isolation",
+          "url": "https://www.postgresql.org/docs/current/transaction-iso.html"
+        }
+      ],
+      "source_count": 1,
+      "telegram_url": "",
+      "archive_url": "",
+      "backfilled": true,
+      "read_minutes": 1
+    },
+    {
+      "id": "backfill_20261211_cpu_scheduling",
+      "date": "2026-12-11T03:00:00+00:00",
+      "track": "Operating Systems",
+      "title": "CPU Scheduling & Virtual Runtime",
+      "subtitle": "Balancing interactive responsiveness, throughput, and starvation freedom",
+      "summary": "An OS scheduler multiplexes runnable threads across CPU cores so batch jobs achieve high throughput while interactive tasks receive low tail latency. Linux's Completely Fair Scheduler (CFS) models an ideal multitasking CPU by tracking each task's weighted virtual runtime (`vruntime`) and dispatching the task with the smallest accumulated runtime.",
+      "key_points": [
+        "Preemptive Time Slicing: Hardware timer interrupts return control to the kernel so a CPU-bound loop cannot monopolize a core indefinitely.",
+        "Virtual Runtime Ordering: I/O-bound tasks sleep often and accrue little `vruntime`, so when an I/O event completes they jump ahead naturally with low wakeup latency.",
+        "Nice Weights: Process priority (`nice` values from -20 to +19) scales how fast `vruntime` advances rather than assigning rigid fixed slices that starve background work.",
+        "Cache Affinity Trade-off: Migrating a thread to another core improves load balance across sockets but warms up L1/L2 caches from scratch."
+      ],
+      "code_snippet": "import heapq\n\ndef pick_next_task(runqueue):\n    # Min-heap ordered by weighted virtual runtime (vruntime)\n    vruntime, task_id, weight = heapq.heappop(runqueue)\n    slice_ms = 4\n    vruntime += slice_ms * (1024 / weight)\n    heapq.heappush(runqueue, (vruntime, task_id, weight))\n    return task_id",
+      "complexity": {
+        "cfs_pick_next": "O(1) cached leftmost node; O(log N) tree re-insert",
+        "goal": "Bounded latency for interactive tasks without starving batch jobs"
+      },
+      "interview_tip": "Contrast Shortest Job First (optimal average wait time, requires future burst knowledge and risks starvation) with Multi-Level Feedback Queues and CFS.",
+      "source": null,
+      "references": [
+        {
+          "title": "Linux Kernel Documentation: CFS Scheduler",
+          "url": "https://docs.kernel.org/scheduler/sched-design-CFS.html"
+        }
+      ],
+      "source_count": 1,
+      "telegram_url": "",
+      "archive_url": "",
+      "backfilled": true,
+      "read_minutes": 1
+    },
+    {
+      "id": "backfill_20261210_tls_1_3",
+      "date": "2026-12-10T03:00:00+00:00",
+      "track": "Computer Networks",
+      "title": "TLS 1.3 Handshake & Forward Secrecy",
+      "subtitle": "Cutting HTTPS setup to 1-RTT while encrypting certificates and session keys",
+      "summary": "TLS 1.3 (RFC 8446) overhauls HTTPS transport security by trimming the handshake from two round-trips down to one (1-RTT) and removing legacy insecure ciphers. Clients proactively send an ephemeral ECDHE key share in ClientHello so encrypted application traffic can start immediately after the server responds.",
+      "key_points": [
+        "1-RTT Handshake: By guessing the key-exchange group in `ClientHello` (`key_share`), the server computes shared secrets and sends `ServerHello`, encrypted certificates, and `Finished` in one flight.",
+        "Mandatory Forward Secrecy: Static RSA key transport is removed; every session uses ephemeral Diffie-Hellman so compromising a server's private key later cannot decrypt past recordings.",
+        "AEAD-Only Ciphers: Legacy CBC, RC4, SHA-1, and RSA-PSS-less modes are dropped in favor of authenticated encryption (AES-GCM, ChaCha20-Poly1305).",
+        "0-RTT Resumption Caveat: PSK session resumption allows sending data on the first packet, but lacks replay protection unless endpoints restrict 0-RTT to strictly idempotent requests."
+      ],
+      "code_snippet": "import ssl, socket\n\nctx = ssl.create_default_context()\nctx.minimum_version = ssl.TLSVersion.TLSv1_3\nwith socket.create_connection((\"example.com\", 443)) as sock:\n    with ctx.wrap_socket(sock, server_hostname=\"example.com\") as tls:\n        print(tls.version(), tls.cipher()[0])",
+      "complexity": {
+        "handshake_rtt": "1-RTT new session (vs 2-RTT in TLS 1.2)",
+        "security_property": "Perfect Forward Secrecy via ephemeral ECDHE"
+      },
+      "interview_tip": "Explain why 0-RTT early data in TLS 1.3 is vulnerable to replay attacks and should only be enabled for idempotent GET requests.",
+      "source": null,
+      "references": [
+        {
+          "title": "RFC 8446: The Transport Layer Security (TLS) Protocol Version 1.3",
+          "url": "https://www.rfc-editor.org/rfc/rfc8446.html"
+        }
+      ],
+      "source_count": 1,
+      "telegram_url": "",
+      "archive_url": "",
+      "backfilled": true,
+      "read_minutes": 1
+    },
+    {
+      "id": "backfill_20261209_hash_collisions",
+      "date": "2026-12-09T03:00:00+00:00",
+      "track": "DSA",
+      "title": "Hash Tables & Collision Resolution",
+      "subtitle": "Separate chaining, open addressing, and load-factor resizing in O(1) maps",
+      "summary": "Hash tables map arbitrary keys into fixed-size bucket arrays using a hash function, so collisions are inevitable by the Pigeonhole Principle. Implementations preserve O(1) average lookup using separate chaining or open addressing, paired with load-factor rehashing and randomized hashing against adversarial inputs.",
+      "key_points": [
+        "Separate Chaining: Each bucket holds a linked list or small array (Java HashMap converts long chains >= 8 into balanced red-black trees for O(log N) worst case).",
+        "Open Addressing: All entries live directly in the array via linear probing, Robin Hood hashing, or SwissTable SIMD probing, improving CPU cache locality.",
+        "Load Factor & Resizing: Once `size / capacity` crosses ~0.75, the table allocates a larger array and rehashes entries to keep probe lengths bounded.",
+        "HashDoS Defense: Production runtimes (Python, Rust) seed hash functions per process with SipHash or randomized keys so attackers cannot craft colliding keys."
+      ],
+      "code_snippet": "class HashMap:\n    def __init__(self, cap=8):\n        self.buckets = [[] for _ in range(cap)]\n\n    def put(self, key, val):\n        bucket = self.buckets[hash(key) % len(self.buckets)]\n        for i, (k, _) in enumerate(bucket):\n            if k == key:\n                bucket[i] = (key, val)\n                return\n        bucket.append((key, val))",
+      "complexity": {
+        "average_lookup": "O(1) expected time under uniform hashing",
+        "worst_case": "O(N) if all keys collide (O(log N) with treeified buckets)"
+      },
+      "interview_tip": "Contrast separate chaining (resilient at higher load factors, easy deletion) with open addressing (cache-friendly contiguous array, requires tombstones on delete).",
+      "source": null,
+      "references": [
+        {
+          "title": "Rust Standard Library: std::collections::HashMap",
+          "url": "https://doc.rust-lang.org/std/collections/struct.HashMap.html"
+        }
+      ],
+      "source_count": 1,
+      "telegram_url": "",
+      "archive_url": "",
+      "backfilled": true,
+      "read_minutes": 1
+    },
+    {
+      "id": "backfill_20261208_git_rebase_vs_merge",
+      "date": "2026-12-08T03:00:00+00:00",
+      "track": "Developer Tools",
+      "title": "Git Rebase vs. Merge History Graphs",
+      "subtitle": "Choosing between linear commit history and explicit branch integration commits",
+      "summary": "Both git merge and git rebase integrate changes from one branch into another, but they construct different commit DAGs. Merge preserves exact chronological branching with a two-parent merge commit, whereas rebase replays your branch commits onto a new base commit with new SHA-1 hashes for a linear history.",
+      "key_points": [
+        "Merge Preserves Topology: `git merge` keeps original commit hashes intact and records an explicit merge commit joining two parent histories.",
+        "Rebase Rewrites Commits: `git rebase` computes diffs for each local commit and reapplies them sequentially atop the updated upstream tip, yielding linear `git bisect` paths.",
+        "Golden Rule of Rebasing: Never rebase commits already pushed to a shared branch others pull from, because rewriting commit SHAs forces divergent histories.",
+        "Safe Force-Push: When updating your own PR branch after rebasing, use `git push --force-with-lease` so you do not overwrite unexpected remote commits."
+      ],
+      "code_snippet": "# Update a personal feature branch cleanly onto latest main\ngit fetch origin\ngit checkout feat/auth\ngit rebase origin/main\n# Push safely after rewriting local commit hashes\ngit push --force-with-lease",
+      "complexity": {
+        "merge": "O(1) new merge commit (preserves existing SHAs)",
+        "rebase": "O(k) commit replays for k branch commits"
+      },
+      "interview_tip": "Use rebase to clean up local feature branches before review, and prefer merge (or squash-merge) when landing PRs onto a shared main branch.",
+      "source": null,
+      "references": [
+        {
+          "title": "Git Reference: git-rebase Documentation",
+          "url": "https://git-scm.com/docs/git-rebase"
+        }
+      ],
+      "source_count": 1,
+      "telegram_url": "",
+      "archive_url": "",
+      "backfilled": true,
+      "read_minutes": 1
+    },
+    {
+      "id": "backfill_20261207_dns",
+      "date": "2026-12-07T03:00:00+00:00",
+      "track": "Computer Networks",
+      "title": "DNS Resolution, Caching & TTLs",
+      "subtitle": "How a human domain name turns into an IP address across hierarchical servers",
+      "summary": "The Domain Name System (DNS) translates hostnames into IP addresses using a globally distributed hierarchy of recursive resolvers, root servers, Top-Level Domain (TLD) servers, and authoritative nameservers. Response Time-To-Live (TTL) values balance fast propagation during failovers against resolver cache hit rates.",
+      "key_points": [
+        "Recursive vs. Authoritative: Your stub resolver sends one recursive query to a resolver (ISP, 1.1.1.1, or 8.8.8.8), which iteratively queries Root -> TLD -> Authoritative servers.",
+        "Core Record Types: A/AAAA map names to IPv4/IPv6 addresses, CNAME aliases one domain to another, NS delegates zones, and TXT stores SPF/DKIM verification.",
+        "UDP Port 53 & TCP Fallback: Standard lookups fit in a single UDP datagram for minimal latency, switching to TCP (or DoH/DoT) for large DNSSEC responses or zone transfers.",
+        "TTL Propagation Trade-off: A 3600s TTL slashes lookup latency and authoritative traffic, while lowering TTL to 60s ahead of a cutover prevents stale IP routing."
+      ],
+      "code_snippet": "import socket\n\n# Triggers OS stub resolver -> local cache -> recursive DNS lookup\naddrs = socket.getaddrinfo(\"example.com\", 443, type=socket.SOCK_STREAM)\nresolved_ips = sorted({info[4][0] for info in addrs})\nprint(resolved_ips)",
+      "complexity": {
+        "cache_hit": "< 1-5ms local or ISP resolver response",
+        "cold_lookup": "O(hierarchy_depth) ~3 iterative UDP round-trips"
+      },
+      "interview_tip": "Walk through what happens before a TCP handshake when a browser loads a URL: browser cache -> OS hosts/stub -> recursive resolver -> root -> TLD -> authoritative NS.",
+      "source": null,
+      "references": [
+        {
+          "title": "RFC 1035: Domain Names \u2014 Implementation and Specification",
+          "url": "https://www.rfc-editor.org/rfc/rfc1035.html"
+        }
+      ],
+      "source_count": 1,
+      "telegram_url": "",
+      "archive_url": "",
+      "backfilled": true,
+      "read_minutes": 1
+    },
+    {
+      "id": "backfill_20261206_acid",
+      "date": "2026-12-06T03:00:00+00:00",
+      "track": "Databases & Storage",
+      "title": "ACID Transactions & Write-Ahead Logging",
+      "subtitle": "How relational engines survive crashes halfway through multi-row updates",
+      "summary": "ACID (Atomicity, Consistency, Isolation, Durability) defines the correctness contract of relational database transactions. Under the hood, engines implement Atomicity and Durability using a sequential Write-Ahead Log (WAL) plus undo/redo recovery, while Isolation relies on MVCC or locking.",
+      "key_points": [
+        "Atomicity (All-or-Nothing): Every write in a transaction either commits together or rolls back completely using undo records if an error or crash occurs.",
+        "Durability via WAL: Before acknowledging COMMIT, the database flushes log records sequentially to stable disk (fsync), deferring random data-page writes.",
+        "Consistency Invariants: Schema constraints (FOREIGN KEY, CHECK, UNIQUE) and application rules move the database only from one valid state to another.",
+        "Crash Recovery (ARIES): After a sudden power loss, the engine replays committed WAL entries (redo) and reverses uncommitted transactions (undo)."
+      ],
+      "code_snippet": "BEGIN;\nUPDATE accounts SET balance = balance - 500 WHERE id = 101 AND balance >= 500;\nUPDATE accounts SET balance = balance + 500 WHERE id = 202;\n-- Flushed atomically to WAL on COMMIT; rolled back completely on failure\nCOMMIT;",
+      "complexity": {
+        "wal_append": "O(1) sequential disk write per commit",
+        "recovery": "O(log_since_checkpoint) redo/undo pass"
+      },
+      "interview_tip": "Explain why Durability uses sequential Write-Ahead Logging instead of flushing random B-Tree pages synchronously on every commit.",
+      "source": null,
+      "references": [
+        {
+          "title": "PostgreSQL Documentation: Transactions",
+          "url": "https://www.postgresql.org/docs/current/tutorial-transactions.html"
+        }
+      ],
+      "source_count": 1,
+      "telegram_url": "",
+      "archive_url": "",
+      "backfilled": true,
+      "read_minutes": 1
+    },
+    {
+      "id": "backfill_20261205_deadlocks",
+      "date": "2026-12-05T03:00:00+00:00",
+      "track": "Operating Systems",
+      "title": "Deadlocks & Lock Ordering Prevention",
+      "subtitle": "Breaking Coffman's circular wait condition in concurrent systems",
+      "summary": "A deadlock occurs when a set of threads or transactions permanently block because each holds a resource while waiting for another resource held by a peer in the cycle. Production kernels and databases eliminate or resolve deadlocks either by enforcing a global lock acquisition order or by detecting cycles in a wait-for graph and aborting one victim.",
+      "key_points": [
+        "Four Coffman Conditions: Mutual exclusion, hold-and-wait, no preemption, and circular wait must all hold simultaneously for a deadlock to arise.",
+        "Total Lock Ordering: Acquiring locks in a deterministic canonical order (such as ascending resource ID or memory address) breaks circular wait cleanly.",
+        "Wait-For Graph Detection: Databases like PostgreSQL periodically traverse transaction wait-for edges to detect cycles and abort the youngest or lowest-cost transaction.",
+        "Lockdep & Timeouts: Kernel lock validators track lock-order inversion before deadlocks occur, while distributed systems pair lock leases with bounded timeouts."
+      ],
+      "code_snippet": "def transfer(acct_a, acct_b, amount):\n    # Always lock lower ID first to break circular wait\n    first, second = sorted([acct_a, acct_b], key=lambda a: a.id)\n    with first.lock:\n        with second.lock:\n            acct_a.balance -= amount\n            acct_b.balance += amount",
+      "complexity": {
+        "lock_ordering": "O(1) extra runtime overhead per lock acquisition",
+        "cycle_detection": "O(V + E) traversal on the wait-for graph"
+      },
+      "interview_tip": "Name all four Coffman conditions and immediately show that imposing a strict total order on lock acquisition breaks circular wait without sacrificing concurrency.",
+      "source": null,
+      "references": [
+        {
+          "title": "PostgreSQL Documentation: Explicit Locking & Deadlocks",
+          "url": "https://www.postgresql.org/docs/current/explicit-locking.html#LOCKING-DEADLOCKS"
+        }
+      ],
+      "source_count": 1,
+      "telegram_url": "",
+      "archive_url": "",
+      "backfilled": true,
+      "read_minutes": 1
+    },
+    {
+      "id": "backfill_20261204_virtual_memory",
+      "date": "2026-12-04T03:00:00+00:00",
+      "track": "Operating Systems",
+      "title": "Virtual Memory, Paging & Page Faults",
+      "subtitle": "How the OS and MMU isolate process address spaces on shared physical RAM",
+      "summary": "Virtual memory gives each process a private contiguous virtual address space that the Memory Management Unit (MMU) translates into physical RAM frames via multi-level page tables. Pages are loaded on demand, so accessing an unmapped page triggers a hardware page fault handled transparently by the kernel.",
+      "key_points": [
+        "Address Translation & TLB: The Translation Lookaside Buffer caches recent virtual-to-physical page mappings in hardware so most memory accesses avoid multi-level page-table walks.",
+        "Minor vs. Major Page Faults: A minor fault maps an already-resident frame (e.g., copy-on-write or shared library), while a major fault must read a page from swap or disk.",
+        "Copy-on-Write (CoW): After fork(), parent and child share read-only physical frames until either writes, triggering a fault that copies only the modified 4 KB page.",
+        "Thrashing Risk: When the combined working set exceeds physical RAM, constant page eviction causes major faults to dominate CPU time."
+      ],
+      "code_snippet": "PAGE_SIZE = 4096\n\ndef translate(vaddr, page_table):\n    vpn, offset = divmod(vaddr, PAGE_SIZE)\n    entry = page_table.get(vpn)\n    if entry is None or not entry[\"present\"]:\n        raise RuntimeError(f\"PageFault at VPN {vpn}\")\n    return (entry[\"pfn\"] * PAGE_SIZE) + offset",
+      "complexity": {
+        "tlb_hit": "~1ns hardware lookup",
+        "major_fault": "Milliseconds (disk/SSD I/O latency)"
+      },
+      "interview_tip": "Explain how fork() stays fast for huge processes via Copy-on-Write and why a TLB shootdown across cores is expensive when unmapping shared memory.",
+      "source": null,
+      "references": [
+        {
+          "title": "Linux Kernel Documentation: Memory Management Concepts Overview",
+          "url": "https://www.kernel.org/doc/html/latest/admin-guide/mm/concepts.html"
+        }
+      ],
+      "source_count": 1,
+      "telegram_url": "",
+      "archive_url": "",
+      "backfilled": true,
+      "read_minutes": 1
+    },
+    {
+      "id": "backfill_20261203_http_status_codes",
+      "date": "2026-12-03T03:00:00+00:00",
+      "track": "Computer Networks",
+      "title": "HTTP Status Codes & Retry Semantics",
+      "subtitle": "How clients, proxies, and CDNs decide whether to cache, redirect, or retry",
+      "summary": "HTTP status codes communicate the outcome of a request as a three-digit machine-readable signal grouped into five classes (1xx\u20135xx). Choosing accurate status codes controls browser caching, search indexing, API client retries, and upstream circuit breakers.",
+      "key_points": [
+        "Client vs. Server Faults: 4xx codes indicate client errors (400 malformed syntax, 401 unauthenticated, 403 forbidden, 429 rate-limited) and should not be blindly retried.",
+        "Redirect Preservation: 307 and 308 preserve the HTTP method and request body, whereas legacy 302 and 301 allow clients to downgrade POST to GET.",
+        "Transient 5xx Retries: 502 Bad Gateway, 503 Service Unavailable, and 504 Gateway Timeout signal transient upstream failures suited for exponential backoff with jitter.",
+        "Conditional Caching: 304 Not Modified paired with ETag or Last-Modified headers saves bandwidth by letting clients reuse validated cached bodies."
+      ],
+      "code_snippet": "RETRYABLE_STATUS = {429, 502, 503, 504}\n\ndef should_retry(status_code, method):\n    idempotent = method in {\"GET\", \"HEAD\", \"PUT\", \"DELETE\", \"OPTIONS\"}\n    if status_code == 429:\n        return True  # Respect Retry-After header\n    return status_code in RETRYABLE_STATUS and idempotent",
+      "complexity": {
+        "classes": "1xx Info, 2xx Success, 3xx Redirect, 4xx Client, 5xx Server",
+        "retry_rule": "Retry 429/503 only with backoff + idempotency"
+      },
+      "interview_tip": "Contrast 401 Unauthorized (missing or invalid authentication credentials) with 403 Forbidden (authenticated identity lacks authorization for the resource).",
+      "source": null,
+      "references": [
+        {
+          "title": "RFC 9110: HTTP Semantics \u2014 Status Codes",
+          "url": "https://www.rfc-editor.org/rfc/rfc9110.html#name-status-codes"
+        }
+      ],
+      "source_count": 1,
+      "telegram_url": "",
+      "archive_url": "",
+      "backfilled": true,
+      "read_minutes": 1
+    },
+    {
+      "id": "backfill_20261202_binary_search",
+      "date": "2026-12-02T03:00:00+00:00",
+      "track": "DSA",
+      "title": "Binary Search & Boundary Invariants",
+      "subtitle": "Halving sorted search spaces reliably without off-by-one bugs",
+      "summary": "Binary search locates a target or predicate transition in a monotonic search space by discarding half of the remaining candidates on every comparison. Defining an explicit loop invariant (such as [lo, hi) half-open bounds) prevents infinite loops and off-by-one errors across lower_bound and search-on-answer problems.",
+      "key_points": [
+        "Monotonic Predicate: Binary search works on any array or numeric range where a boolean condition switches cleanly from False to True.",
+        "Midpoint Overflow Guard: Compute mid = lo + (hi - lo) // 2 instead of (lo + hi) // 2 in fixed-width integer languages like C++ and Java.",
+        "Lower Bound Pattern: Using hi = len(arr) with lo < hi and hi = mid converges directly on the first index where arr[idx] >= target.",
+        "Search on Answer: Apply binary search over answer bounds (such as minimum ship capacity or allocation limit) whenever feasibility is monotonic."
+      ],
+      "code_snippet": "def lower_bound(nums, target):\n    lo, hi = 0, len(nums)\n    while lo < hi:\n        mid = lo + (hi - lo) // 2\n        if nums[mid] < target:\n            lo = mid + 1\n        else:\n            hi = mid\n    return lo",
+      "complexity": {
+        "time": "O(log N) comparisons on a range of size N",
+        "space": "O(1) iterative auxiliary memory"
+      },
+      "interview_tip": "State your interval convention ([lo, hi] closed vs [lo, hi) half-open) before writing the loop so your termination condition and pointer updates stay consistent.",
+      "source": null,
+      "references": [
+        {
+          "title": "Python Standard Library: bisect \u2014 Array bisection algorithm",
+          "url": "https://docs.python.org/3/library/bisect.html"
+        }
+      ],
+      "source_count": 1,
+      "telegram_url": "",
+      "archive_url": "",
+      "backfilled": true,
       "read_minutes": 1
     },
     {
@@ -187,7 +891,7 @@
       ],
       "source_count": 1,
       "telegram_url": "https://t.me/csbites/182",
-      "archive_url": "https://github.com/akshithaaballal/bitbytes/blob/main/automation/archive/2026-10-15_2324_day_02.md",
+      "archive_url": "https://github.com/akshithaaballal/bitbytes/blob/main/automation/archive/2026-10-25_0528_day_02.md",
       "read_minutes": 1
     },
     {
@@ -217,7 +921,7 @@
       ],
       "source_count": 1,
       "telegram_url": "https://t.me/csbites/178",
-      "archive_url": "https://github.com/akshithaaballal/bitbytes/blob/main/automation/archive/2026-10-17_2150_day_01.md",
+      "archive_url": "https://github.com/akshithaaballal/bitbytes/blob/main/automation/archive/2026-10-25_0039_day_01.md",
       "read_minutes": 1
     },
     {
@@ -243,7 +947,7 @@
       "references": [],
       "source_count": 1,
       "telegram_url": "https://t.me/csbites/176",
-      "archive_url": "https://github.com/akshithaaballal/bitbytes/blob/main/automation/archive/2026-10-22_1412_day_07.md",
+      "archive_url": "https://github.com/akshithaaballal/bitbytes/blob/main/automation/archive/2026-10-24_2205_day_07.md",
       "read_minutes": 1
     },
     {
@@ -269,12 +973,12 @@
       "references": [
         {
           "title": "PostgreSQL Documentation: B-Tree Indexes",
-          "url": "https://www.postgresql.org/docs/current/btree-intro.html"
+          "url": "https://www.postgresql.org/docs/current/btree.html"
         }
       ],
       "source_count": 1,
       "telegram_url": "https://t.me/csbites/174",
-      "archive_url": "https://github.com/akshithaaballal/bitbytes/blob/main/automation/archive/2026-10-12_1222_day_06.md",
+      "archive_url": "https://github.com/akshithaaballal/bitbytes/blob/main/automation/archive/2026-10-24_1908_day_06.md",
       "read_minutes": 1
     },
     {
@@ -339,7 +1043,7 @@
       ],
       "source_count": 1,
       "telegram_url": "https://t.me/csbites/166",
-      "archive_url": "https://github.com/akshithaaballal/bitbytes/blob/main/automation/archive/2026-10-19_1129_day_04.md",
+      "archive_url": "https://github.com/akshithaaballal/bitbytes/blob/main/automation/archive/2026-10-24_1219_day_04.md",
       "read_minutes": 1
     },
     {
@@ -370,7 +1074,7 @@
       ],
       "source_count": 1,
       "telegram_url": "https://t.me/csbites/164",
-      "archive_url": "https://github.com/akshithaaballal/bitbytes/blob/main/automation/archive/2026-10-16_0206_day_03.md",
+      "archive_url": "https://github.com/akshithaaballal/bitbytes/blob/main/automation/archive/2026-10-24_0742_day_03.md",
       "read_minutes": 1
     },
     {
@@ -408,26 +1112,31 @@
       "date": "2026-11-02T03:13:13.252535",
       "track": "Core Operating Systems",
       "title": "Kernel Space vs. User Space Protection Rings",
-      "subtitle": "Hardware privilege rings (Ring 0 vs. Ring 3) and memory boundary isolation",
-      "summary": "As you might have heard recently, widespread system outages highlighted in F/OSS Comics #13: BSD Unix, Part 3 \u2013 The Beginning of BSD Unix raised questions about OS stability. But what actually is *Kernel Space vs. User Space Isolation*? Let's learn about this: modern CPUs enforce hardware privilege levels where user applications run in restricted Ring 3 without direct hardware access, while the OS kernel operates in privileged Ring 0. A crash in Ring 3 terminates only that app, but an unhandled fault in Ring 0 triggers a full system crash (BSOD or Kernel Panic).",
+      "subtitle": "Hardware privilege boundaries (Ring 0 vs. Ring 3) and controlled system call traps",
+      "summary": "Modern CPUs enforce hardware privilege levels so untrusted application code cannot directly overwrite page tables, interrupt vectors, or I/O devices. On x86-64, user applications execute in unprivileged Ring 3 (User Space), while the operating system kernel runs in privileged Ring 0 (Kernel Space). Whenever a user process needs disk I/O, sockets, or memory mappings, it invokes a system call (such as `read(2)` or `write(2)` via the `syscall` instruction), triggering a controlled mode transition into the kernel's trap handler, which validates pointers and permissions before returning to Ring 3.",
       "key_points": [
-        "Underlying Mechanism: Solves critical performance or reliability constraints without brute-force hardware overhead.",
-        "Architectural Trade-off: Balances computational throughput against state synchrony and memory footprint.",
-        "Engineering Application: Universally deployed across modern enterprise scale and high-load production systems."
+        "MMU & Privilege Enforcement: Page table entries carry supervisor bits so user-mode instructions raise a hardware fault (#PF or #GP) if they attempt to read or jump into kernel virtual addresses.",
+        "Mode Switch vs. Context Switch: A system call performs a mode switch (saving user registers/RIP, switching to the per-thread kernel stack, and elevating to Ring 0) within the same process address space, which is much faster than scheduling a different process and flushing TLBs.",
+        "Fault Isolation & KPTI Trade-offs: An unhandled crash in Ring 3 terminates only that process (`SIGSEGV`), whereas a kernel bug in Ring 0 causes a kernel panic; mitigations like Kernel Page Table Isolation (KPTI) add syscall overhead to defend against speculative side channels."
       ],
-      "code_snippet": "# User Space System Call Transition\n# In user space (Ring 3), apps cannot directly access hardware.\n# They execute a Software Interrupt / Syscall Instruction:\nimport os\ndef safe_read(file_descriptor, byte_count):\n    # os.read traps into Ring 0 kernel mode safely\n    return os.read(file_descriptor, byte_count)",
+      "code_snippet": "import os\n\ndef read_via_syscall(path: str, nbytes: int = 64) -> bytes:\n    # os.open / os.read wrap libc stubs that execute the kernel syscall trap\n    fd = os.open(path, os.O_RDONLY)\n    try:\n        # CPU switches Ring 3 -> Ring 0, copies bytes from kernel buffer, returns\n        return os.read(fd, nbytes)\n    finally:\n        os.close(fd)",
       "complexity": {
-        "time_or_memory": "Hardware context switch overhead (~100-500ns)",
-        "paradigm": "Hardware Privilege Rings"
+        "time_or_memory": "~100-500ns per syscall mode switch (higher with KPTI/mitigations)",
+        "paradigm": "Hardware Privilege Rings & System Call ABI"
       },
-      "interview_tip": "Know the difference between Context Switch (process-to-process) and Mode Switch (user-to-kernel).",
+      "interview_tip": "Be ready to contrast a mode switch (user space to kernel space on the same thread via `syscall`) with a full process context switch (changing CR3 page-table base and scheduler state), and explain how `io_uring` amortizes syscall transition cost by batching I/O submissions in shared ring buffers.",
       "source": {
-        "title": "F/OSS Comics #13: BSD Unix, Part 3 \u2013 The Beginning of BSD Unix",
-        "url": "https://fosscomics.com/posts/13.%20BSD%20Unix%20Part%203%20-%20The%20Beginning%20of%20BSD%20Unix/",
-        "domain": "fosscomics.com",
+        "title": "Linux Programmer's Manual: syscalls(2)",
+        "url": "https://man7.org/linux/man-pages/man2/syscalls.2.html",
+        "domain": "man7.org",
         "fetched_at": "2026-11-02T03:13:13.252535"
       },
-      "references": [],
+      "references": [
+        {
+          "title": "Linux Programmer's Manual: syscalls(2)",
+          "url": "https://man7.org/linux/man-pages/man2/syscalls.2.html"
+        }
+      ],
       "source_count": 1,
       "telegram_url": "",
       "archive_url": "https://github.com/akshithaaballal/bitbytes/blob/main/automation/archive/2026-11-02_0313_radar_20261102_0313.md",
@@ -438,26 +1147,35 @@
       "date": "2026-11-01T23:17:36.507752",
       "track": "Distributed Systems & Cloud",
       "title": "Distributed Idempotency & Two-Phase Locking",
-      "subtitle": "Preventing double-spend and race conditions in distributed microservices",
-      "summary": "As you might have heard recently in discussions regarding Nibnib: Image compression with extreme decompression speed, scaling distributed services reliably remains critical. But what actually is *Distributed Idempotency*? Let's learn about this: in a distributed network where requests can be retried due to packet loss, an idempotent endpoint guarantees that receiving the exact same payload multiple times produces the identical side-effect as executing it once.",
+      "subtitle": "Preventing duplicate side effects on retries and conflicting writes under concurrent transactions",
+      "summary": "Reliable distributed services combine two complementary guarantees: idempotency for safe client retries and concurrency control such as Two-Phase Locking (2PL) for serializable state updates. An idempotent endpoint attaches a client-generated idempotency key to each mutating request so retried requests caused by timeouts or packet loss return the stored result instead of executing the charge or write twice. Inside the storage or transaction layer, Two-Phase Locking ensures conflict serializability by splitting every transaction into a growing phase (acquiring shared/exclusive locks) followed strictly by a shrinking phase (releasing locks with no new acquisitions).",
       "key_points": [
-        "Underlying Mechanism: Solves critical performance or reliability constraints without brute-force hardware overhead.",
-        "Architectural Trade-off: Balances computational throughput against state synchrony and memory footprint.",
-        "Engineering Application: Universally deployed across modern enterprise scale and high-load production systems."
+        "Idempotency Keys & Atomic Deduplication: Store the idempotency key and request parameter fingerprint atomically with the operation (or in an `INSERT ... ON CONFLICT` ledger row) so concurrent retries cannot race past an unpersisted check.",
+        "Two-Phase Locking (2PL) Phases: A transaction acquires all needed Shared (read) and Exclusive (write) locks during its growing phase and cannot acquire any further lock once it releases its first lock in the shrinking phase.",
+        "Strict 2PL & Trade-offs: Holding exclusive locks until commit or abort (Strict 2PL) prevents cascading rollbacks across concurrent transactions, at the cost of lock contention and potential deadlocks that require timeouts or wait-for graph detection."
       ],
-      "code_snippet": "# Distributed Idempotency Key Pattern\ndef process_payment(redis_client, idempotency_key, amount):\n    # Atomic setnx with 60-second expiration\n    is_new = redis_client.set(f'idemp:{idempotency_key}', 'PROCESSED', nx=True, ex=60)\n    if not is_new:\n        return {'status': 'ignored_duplicate_request'}\n    return {'status': 'processed', 'amount': amount}",
+      "code_snippet": "def execute_idempotent_with_2pl(db, tx_id, idem_key, account_id, delta):\n    # Phase 1 (Growing): acquire exclusive lock on idempotency record & account row\n    db.acquire_exclusive_lock(tx_id, f\"idem:{idem_key}\")\n    db.acquire_exclusive_lock(tx_id, f\"acct:{account_id}\")\n    try:\n        cached = db.get_idempotency_result(idem_key)\n        if cached is not None:\n            return cached\n        new_balance = db.add_balance(account_id, delta)\n        result = {\"status\": \"applied\", \"balance\": new_balance}\n        db.save_idempotency_result(idem_key, result)\n        db.commit(tx_id)\n        return result\n    finally:\n        # Phase 2 (Shrinking / Strict 2PL): release all locks only at commit/abort\n        db.release_all_locks(tx_id)",
       "complexity": {
-        "time_or_memory": "O(1) atomic lock verification",
-        "paradigm": "Distributed Consensus & Idempotency"
+        "time_or_memory": "O(1) idempotency lookup; O(locks_held) lock table state per active transaction",
+        "paradigm": "At-Least-Once Retry Safety & Pessimistic Concurrency Control"
       },
-      "interview_tip": "Always highlight the trade-offs between at-least-once delivery vs exactly-once processing.",
+      "interview_tip": "Distinguish idempotency keys (which protect against duplicate client/network retries of the same logical operation) from Two-Phase Locking (which serializes distinct concurrent transactions touching overlapping records), and note why Strict 2PL holds exclusive locks until commit.",
       "source": {
-        "title": "Nibnib: Image compression with extreme decompression speed",
-        "url": "https://github.com/raphlinus/nibnib",
-        "domain": "github.com",
+        "title": "Stripe API Reference: Idempotent Requests",
+        "url": "https://docs.stripe.com/api/idempotent_requests",
+        "domain": "stripe.com",
         "fetched_at": "2026-11-01T23:17:36.507752"
       },
-      "references": [],
+      "references": [
+        {
+          "title": "Stripe API Reference: Idempotent Requests",
+          "url": "https://docs.stripe.com/api/idempotent_requests"
+        },
+        {
+          "title": "Two Phase Locking Protocol - GeeksforGeeks",
+          "url": "https://www.geeksforgeeks.org/dbms/two-phase-locking-protocol/"
+        }
+      ],
       "source_count": 1,
       "telegram_url": "",
       "archive_url": "https://github.com/akshithaaballal/bitbytes/blob/main/automation/archive/2026-11-01_2317_radar_20261101_2317.md",
@@ -468,26 +1186,31 @@
       "date": "2026-11-01T01:36:49.636198",
       "track": "AI & Machine Learning",
       "title": "Mixture-of-Experts (MoE) Architecture",
-      "subtitle": "How routing tokens to sparse subnetworks achieves 4x inference throughput",
-      "summary": "As you might have heard recently, discussions around An Italian farmer found some unknown seeds in his attic and planted them have been surging across the AI community. But what actually is *Mixture-of-Experts (MoE)*? Let's learn about this: instead of activating all billions of parameters for every single token, MoE systems use a lightweight Router Gate to dynamically dispatch each token to only top-k expert subnetworks, drastically slashing computation while maintaining high representation capacity.",
+      "subtitle": "How sparse top-k token routing scales model capacity without multiplying per-token FLOPs",
+      "summary": "Sparsely-Gated Mixture-of-Experts (MoE) layers scale neural network parameter count dramatically while keeping per-token compute nearly constant. Instead of passing every token through a single dense feed-forward network (FFN), a lightweight trainable gating network scores N parallel expert FFNs and routes each token only to the top-k experts (typically k = 1 or 2). The outputs of the selected experts are combined as a weighted sum using the normalized gate probabilities.",
       "key_points": [
-        "Underlying Mechanism: Solves critical performance or reliability constraints without brute-force hardware overhead.",
-        "Architectural Trade-off: Balances computational throughput against state synchrony and memory footprint.",
-        "Engineering Application: Universally deployed across modern enterprise scale and high-load production systems."
+        "Noisy Top-k Gating: The router computes `H(x) = x \u00b7 W_g + Normal() \u00b7 Softplus(x \u00b7 W_noise)` and keeps only the top-k logits before applying softmax, enabling differentiable sparse expert selection.",
+        "Capacity vs. Compute Trade-off: Total parameter memory grows with the number of experts N, but active FLOPs per token scale only with k/N \u2014 enabling trillion-parameter capacity at the inference cost of a much smaller dense model.",
+        "Load-Balancing Auxiliary Loss: Without regularization, the router collapses onto a few popular experts; an auxiliary importance/load loss penalizes uneven token dispatch so all experts specialize and utilize accelerator hardware evenly."
       ],
-      "code_snippet": "# Sparse Mixture of Experts (MoE) Routing\nimport torch\ndef moe_routing(tokens, router_weights, top_k=2):\n    logits = torch.matmul(tokens, router_weights) # [batch, num_experts]\n    top_weights, top_indices = torch.topk(torch.softmax(logits, dim=-1), top_k)\n    return top_weights, top_indices # Send tokens only to selected experts",
+      "code_snippet": "import torch\nimport torch.nn.functional as F\n\ndef moe_dispatch(tokens, router_weight, experts, top_k=2):\n    # tokens: [batch_tokens, d_model], router_weight: [d_model, num_experts]\n    logits = tokens @ router_weight\n    top_vals, top_idx = torch.topk(logits, top_k, dim=-1)\n    gates = F.softmax(top_vals, dim=-1)\n    out = torch.zeros_like(tokens)\n    for k in range(top_k):\n        for e_id, expert in enumerate(experts):\n            mask = top_idx[:, k] == e_id\n            if mask.any():\n                out[mask] += gates[mask, k : k + 1] * expert(tokens[mask])\n    return out",
       "complexity": {
-        "time_or_memory": "O(k / total_experts) active compute",
-        "paradigm": "Conditional Computation & Gating"
+        "time_or_memory": "O(k / N) active FFN FLOPs per token; O(N) parameter memory across experts",
+        "paradigm": "Conditional Computation & Sparse Gating"
       },
-      "interview_tip": "In AI interviews, be ready to explain how token routing load-balancing prevents expert collapse.",
+      "interview_tip": "Be ready to explain expert collapse and why MoE training adds an auxiliary load-balancing loss alongside token capacity factors (dropping or overflowing tokens when one expert receives more than its buffer allows).",
       "source": {
-        "title": "An Italian farmer found some unknown seeds in his attic and planted them",
-        "url": "https://www.smithsonianmag.com/science-nature/italian-farmer-found-unknown-seeds-attic-with-nothing-lose-planted-them-result-biblical-180989644/",
-        "domain": "smithsonianmag.com",
+        "title": "Outrageously Large Neural Networks: The Sparsely-Gated Mixture-of-Experts Layer",
+        "url": "https://arxiv.org/abs/1701.06538",
+        "domain": "arxiv.org",
         "fetched_at": "2026-11-01T01:36:49.636198"
       },
-      "references": [],
+      "references": [
+        {
+          "title": "Outrageously Large Neural Networks: The Sparsely-Gated Mixture-of-Experts Layer (arXiv:1701.06538)",
+          "url": "https://arxiv.org/abs/1701.06538"
+        }
+      ],
       "source_count": 1,
       "telegram_url": "",
       "archive_url": "https://github.com/akshithaaballal/bitbytes/blob/main/automation/archive/2026-11-01_0136_radar_20261101_0136.md",
@@ -521,66 +1244,6 @@
       "source_count": 1,
       "telegram_url": "",
       "archive_url": "https://github.com/akshithaaballal/bitbytes/blob/main/automation/archive/2026-10-25_1324_linear-attention-mechanisms-transformers.md",
-      "read_minutes": 1
-    },
-    {
-      "id": "radar_20261015_2321",
-      "date": "2026-10-15T23:21:28.671061",
-      "track": "AI & Machine Learning",
-      "title": "Neural Networks Are Already Clean",
-      "subtitle": "Key technical takeaways from trending software and research (October 2026)",
-      "summary": "Recent engineering developments highlight major improvements in ai & machine learning. This architectural shift focuses on eliminating latency bottlenecks and improving fault-tolerant state management.",
-      "key_points": [
-        "Bottleneck Elimination: Replaces legacy blocking operations with asynchronous, zero-copy primitives.",
-        "Resource Efficiency: Maximizes hardware utilization across memory hierarchy and cache lines.",
-        "Production Reliability: Embeds strict telemetry and idempotency guarantees for distributed scale."
-      ],
-      "code_snippet": "# Scalable Attention Mechanism Check\nimport torch\ndef flash_attention_block(q, k, v, mask=None):\n    # Linearized memory footprint: O(N) instead of O(N^2)\n    return torch.nn.functional.scaled_dot_product_attention(q, k, v, attn_mask=mask)",
-      "complexity": {
-        "time": "O(N) memory scaling",
-        "paradigm": "Flash Attention / Tensor Parallelism"
-      },
-      "interview_tip": "Expect questions on how KV-cache optimization prevents GPU out-of-memory errors during autoregressive decoding.",
-      "source": {
-        "title": "Neural Networks Are Already Clean",
-        "url": "https://already-clean.goodfire.com/",
-        "domain": "goodfire.com",
-        "fetched_at": "2026-10-15T23:21:28.671061"
-      },
-      "references": [],
-      "source_count": 1,
-      "telegram_url": "",
-      "archive_url": "https://github.com/akshithaaballal/bitbytes/blob/main/automation/archive/2026-10-15_2321_radar_20261015_2321.md",
-      "read_minutes": 1
-    },
-    {
-      "id": "radar_20261015_2320",
-      "date": "2026-10-15T23:20:48.224214",
-      "track": "AI & Machine Learning",
-      "title": "Simons Foundation launches $15M effort to help mathematicians navigate AI e",
-      "subtitle": "Key technical takeaways from trending software and research (October 2026)",
-      "summary": "Recent engineering developments highlight major improvements in ai & machine learning. This architectural shift focuses on eliminating latency bottlenecks and improving fault-tolerant state management.",
-      "key_points": [
-        "Bottleneck Elimination: Replaces legacy blocking operations with asynchronous, zero-copy primitives.",
-        "Resource Efficiency: Maximizes hardware utilization across memory hierarchy and cache lines.",
-        "Production Reliability: Embeds strict telemetry and idempotency guarantees for distributed scale."
-      ],
-      "code_snippet": "# Scalable Attention Mechanism Check\nimport torch\ndef flash_attention_block(q, k, v, mask=None):\n    # Linearized memory footprint: O(N) instead of O(N^2)\n    return torch.nn.functional.scaled_dot_product_attention(q, k, v, attn_mask=mask)",
-      "complexity": {
-        "time": "O(N) memory scaling",
-        "paradigm": "Flash Attention / Tensor Parallelism"
-      },
-      "interview_tip": "Expect questions on how KV-cache optimization prevents GPU out-of-memory errors during autoregressive decoding.",
-      "source": {
-        "title": "Simons Foundation launches $15M effort to help mathematicians navigate AI e",
-        "url": "https://www.simonsfoundation.org/news/simons-foundation-launches-15m-effort-to-help-mathematicians-navigate-ai-era/",
-        "domain": "simonsfoundation.org",
-        "fetched_at": "2026-10-15T23:20:48.224214"
-      },
-      "references": [],
-      "source_count": 1,
-      "telegram_url": "",
-      "archive_url": "https://github.com/akshithaaballal/bitbytes/blob/main/automation/archive/2026-10-15_2320_radar_20261015_2320.md",
       "read_minutes": 1
     }
   ]

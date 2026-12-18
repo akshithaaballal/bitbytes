@@ -7,6 +7,167 @@
     <language>en-us</language>
     <atom:link href="https://akshithaaballal.github.io/bitbytes/rss.xml" rel="self" type="application/rss+xml" />
     <item>
+      <title>Kernel-Level Packet Filtering Using eBPF Socket Filters</title>
+      <description>As you might have heard, Cloudflare implemented a protocol-specific eBPF socket filter to protect its real-time STUN and TURN infrastructure from UDP floods without impacting legitimate traffic. So what is Kernel-Level Packet Filtering Using eBPF Socket Filters? It is a technique that executes sandboxed bytecode directly inside the operating system kernel right after network routing, allowing systems to validate or drop malformed packets before they consume user-space resources. This eliminates unnecessary context switches and prevents shared global rate-limit bottlenecks from starving legitimate concurrent users.</description>
+      <link>https://github.com/akshithaaballal/bitbytes/blob/main/automation/archive/2026-12-23_0449_radar_20261223_0449.md</link>
+      <guid isPermaLink="false">radar_20261223_0449</guid>
+      <pubDate>2026-12-23T04:49:36.566742+00:00</pubDate>
+    </item>
+    <item>
+      <title>Token Bucket Rate Limiting</title>
+      <description>A Token Bucket rate limiter maintains a bucket of capacity B tokens that refills at a steady rate R tokens per second, deducting one token per admitted request. Unlike rigid fixed-window counters that suffer 2x boundary spikes, a token bucket bounds long-run throughput to R while allowing legitimate clients to burst up to B requests.</description>
+      <link>https://akshithaaballal.github.io/bitbytes/</link>
+      <guid isPermaLink="false">backfill_20261223_token_bucket_rate_limiting</guid>
+      <pubDate>2026-12-23T03:00:00+00:00</pubDate>
+    </item>
+    <item>
+      <title>Linux Containers: Namespaces &amp; Cgroups</title>
+      <description>Unlike virtual machines that boot a guest OS over virtualized hardware, Linux containers are ordinary host processes isolated by kernel features. Linux namespaces control what a process can see (PIDs, mounts, network interfaces), while control groups (cgroups v2) enforce how much CPU, memory, and I/O it can consume.</description>
+      <link>https://akshithaaballal.github.io/bitbytes/</link>
+      <guid isPermaLink="false">backfill_20261222_containers_and_namespaces</guid>
+      <pubDate>2026-12-22T03:00:00+00:00</pubDate>
+    </item>
+    <item>
+      <title>Consistent Hashing &amp; Virtual Nodes</title>
+      <description>Naive modular hashing (`hash(key) % N`) remaps almost every key whenever cluster size N changes, triggering massive cache stampedes. Consistent hashing places both servers and keys onto a fixed hash ring `[0, 2^32 - 1]`, so adding or removing one node only reassigns K/N keys on average.</description>
+      <link>https://akshithaaballal.github.io/bitbytes/</link>
+      <guid isPermaLink="false">backfill_20261221_consistent_hashing</guid>
+      <pubDate>2026-12-21T03:00:00+00:00</pubDate>
+    </item>
+    <item>
+      <title>Dynamic Programming: Memoization vs. Tabulation</title>
+      <description>Dynamic Programming (DP) solves optimization and counting problems that exhibit optimal substructure and overlapping subproblems by caching subproblem results instead of recomputing them. You can either evaluate states top-down with memoization or iteratively bottom-up with tabulation and rolling space compression.</description>
+      <link>https://akshithaaballal.github.io/bitbytes/</link>
+      <guid isPermaLink="false">backfill_20261220_dynamic_programming</guid>
+      <pubDate>2026-12-20T03:00:00+00:00</pubDate>
+    </item>
+    <item>
+      <title>TCP Congestion Control (AIMD &amp; BBR)</title>
+      <description>While TCP flow control (`rwnd`) protects the receiver's buffer, TCP congestion control (`cwnd`) prevents senders from overwhelming intermediate routers. Classic algorithms use Slow Start followed by Additive Increase Multiplicative Decrease (AIMD), whereas modern BBR estimates bottleneck bandwidth and minimum RTT directly.</description>
+      <link>https://akshithaaballal.github.io/bitbytes/</link>
+      <guid isPermaLink="false">backfill_20261219_tcp_congestion_control</guid>
+      <pubDate>2026-12-19T03:00:00+00:00</pubDate>
+    </item>
+    <item>
+      <title>Database Normalization (1NF to 3NF)</title>
+      <description>Database normalization structures relational tables to eliminate redundant facts and prevent update, insert, and delete anomalies. Progressing from First through Third Normal Form ensures every non-key attribute depends directly on the primary key — the key, the whole key, and nothing but the key.</description>
+      <link>https://akshithaaballal.github.io/bitbytes/</link>
+      <guid isPermaLink="false">backfill_20261218_normalization</guid>
+      <pubDate>2026-12-18T03:00:00+00:00</pubDate>
+    </item>
+    <item>
+      <title>JSON Web Tokens (JWT) &amp; Signing Security</title>
+      <description>A JSON Web Token (RFC 7519) packages compact JSON claims into three Base64URL-encoded segments (`header.payload.signature`) so downstream services can verify authenticity without a database lookup on every request. Because payloads are merely encoded — not encrypted — and cannot be trivially revoked before expiry, JWTs should be short-lived and verified with explicit algorithm allowlists.</description>
+      <link>https://akshithaaballal.github.io/bitbytes/</link>
+      <guid isPermaLink="false">backfill_20261217_jwt</guid>
+      <pubDate>2026-12-17T03:00:00+00:00</pubDate>
+    </item>
+    <item>
+      <title>CAP Theorem &amp; PACELC Trade-Offs</title>
+      <description>The CAP theorem proves that a distributed shared-data system cannot simultaneously guarantee Linearizable Consistency (C) and 100% Availability (A) for every non-failing node when a Network Partition (P) occurs. Because real networks experience partitions, systems must choose between CP (rejecting writes/reads on the minority side) and AP (serving potentially stale state).</description>
+      <link>https://akshithaaballal.github.io/bitbytes/</link>
+      <guid isPermaLink="false">backfill_20261216_cap_theorem</guid>
+      <pubDate>2026-12-16T03:00:00+00:00</pubDate>
+    </item>
+    <item>
+      <title>Mutex vs. Semaphore Synchronization</title>
+      <description>A mutex and a binary semaphore look similar on the surface, but encode different concurrency semantics. A mutex enforces strict thread ownership (only the locking thread may unlock it, protecting critical sections), whereas a semaphore is a counter-based signaling mechanism allowing up to N concurrent permits where one thread can `post` to wake another.</description>
+      <link>https://akshithaaballal.github.io/bitbytes/</link>
+      <guid isPermaLink="false">backfill_20261215_mutex_vs_semaphore</guid>
+      <pubDate>2026-12-15T03:00:00+00:00</pubDate>
+    </item>
+    <item>
+      <title>BFS vs. DFS Graph Traversal</title>
+      <description>Breadth-First Search (BFS) and Depth-First Search (DFS) both visit every reachable vertex and edge in O(V + E) time, yet explore graphs in fundamentally different orders. BFS expands layer by layer using a FIFO queue to guarantee shortest hop counts in unweighted graphs, while DFS plunges down paths via recursion or a stack.</description>
+      <link>https://akshithaaballal.github.io/bitbytes/</link>
+      <guid isPermaLink="false">backfill_20261214_bfs_vs_dfs</guid>
+      <pubDate>2026-12-14T03:00:00+00:00</pubDate>
+    </item>
+    <item>
+      <title>L4 vs. L7 Load Balancing &amp; Health Checks</title>
+      <description>Load balancers distribute incoming requests across healthy backend instances to scale capacity and mask node failures. Layer 4 balancers forward raw TCP/UDP flows by 5-tuple at wire speed, whereas Layer 7 reverse proxies terminate TLS and inspect HTTP paths, headers, and cookies before routing.</description>
+      <link>https://akshithaaballal.github.io/bitbytes/</link>
+      <guid isPermaLink="false">backfill_20261213_load_balancing</guid>
+      <pubDate>2026-12-13T03:00:00+00:00</pubDate>
+    </item>
+    <item>
+      <title>SQL Transaction Isolation Levels</title>
+      <description>Database isolation levels govern what concurrent transactions can observe from one another, trading off concurrency and retry rates against consistency guarantees. Under MVCC, engines such as PostgreSQL provide snapshot-based Read Committed and Repeatable Read without blocking readers, and Serializable via Serializable Snapshot Isolation (SSI).</description>
+      <link>https://akshithaaballal.github.io/bitbytes/</link>
+      <guid isPermaLink="false">backfill_20261212_isolation_levels</guid>
+      <pubDate>2026-12-12T03:00:00+00:00</pubDate>
+    </item>
+    <item>
+      <title>CPU Scheduling &amp; Virtual Runtime</title>
+      <description>An OS scheduler multiplexes runnable threads across CPU cores so batch jobs achieve high throughput while interactive tasks receive low tail latency. Linux's Completely Fair Scheduler (CFS) models an ideal multitasking CPU by tracking each task's weighted virtual runtime (`vruntime`) and dispatching the task with the smallest accumulated runtime.</description>
+      <link>https://akshithaaballal.github.io/bitbytes/</link>
+      <guid isPermaLink="false">backfill_20261211_cpu_scheduling</guid>
+      <pubDate>2026-12-11T03:00:00+00:00</pubDate>
+    </item>
+    <item>
+      <title>TLS 1.3 Handshake &amp; Forward Secrecy</title>
+      <description>TLS 1.3 (RFC 8446) overhauls HTTPS transport security by trimming the handshake from two round-trips down to one (1-RTT) and removing legacy insecure ciphers. Clients proactively send an ephemeral ECDHE key share in ClientHello so encrypted application traffic can start immediately after the server responds.</description>
+      <link>https://akshithaaballal.github.io/bitbytes/</link>
+      <guid isPermaLink="false">backfill_20261210_tls_1_3</guid>
+      <pubDate>2026-12-10T03:00:00+00:00</pubDate>
+    </item>
+    <item>
+      <title>Hash Tables &amp; Collision Resolution</title>
+      <description>Hash tables map arbitrary keys into fixed-size bucket arrays using a hash function, so collisions are inevitable by the Pigeonhole Principle. Implementations preserve O(1) average lookup using separate chaining or open addressing, paired with load-factor rehashing and randomized hashing against adversarial inputs.</description>
+      <link>https://akshithaaballal.github.io/bitbytes/</link>
+      <guid isPermaLink="false">backfill_20261209_hash_collisions</guid>
+      <pubDate>2026-12-09T03:00:00+00:00</pubDate>
+    </item>
+    <item>
+      <title>Git Rebase vs. Merge History Graphs</title>
+      <description>Both git merge and git rebase integrate changes from one branch into another, but they construct different commit DAGs. Merge preserves exact chronological branching with a two-parent merge commit, whereas rebase replays your branch commits onto a new base commit with new SHA-1 hashes for a linear history.</description>
+      <link>https://akshithaaballal.github.io/bitbytes/</link>
+      <guid isPermaLink="false">backfill_20261208_git_rebase_vs_merge</guid>
+      <pubDate>2026-12-08T03:00:00+00:00</pubDate>
+    </item>
+    <item>
+      <title>DNS Resolution, Caching &amp; TTLs</title>
+      <description>The Domain Name System (DNS) translates hostnames into IP addresses using a globally distributed hierarchy of recursive resolvers, root servers, Top-Level Domain (TLD) servers, and authoritative nameservers. Response Time-To-Live (TTL) values balance fast propagation during failovers against resolver cache hit rates.</description>
+      <link>https://akshithaaballal.github.io/bitbytes/</link>
+      <guid isPermaLink="false">backfill_20261207_dns</guid>
+      <pubDate>2026-12-07T03:00:00+00:00</pubDate>
+    </item>
+    <item>
+      <title>ACID Transactions &amp; Write-Ahead Logging</title>
+      <description>ACID (Atomicity, Consistency, Isolation, Durability) defines the correctness contract of relational database transactions. Under the hood, engines implement Atomicity and Durability using a sequential Write-Ahead Log (WAL) plus undo/redo recovery, while Isolation relies on MVCC or locking.</description>
+      <link>https://akshithaaballal.github.io/bitbytes/</link>
+      <guid isPermaLink="false">backfill_20261206_acid</guid>
+      <pubDate>2026-12-06T03:00:00+00:00</pubDate>
+    </item>
+    <item>
+      <title>Deadlocks &amp; Lock Ordering Prevention</title>
+      <description>A deadlock occurs when a set of threads or transactions permanently block because each holds a resource while waiting for another resource held by a peer in the cycle. Production kernels and databases eliminate or resolve deadlocks either by enforcing a global lock acquisition order or by detecting cycles in a wait-for graph and aborting one victim.</description>
+      <link>https://akshithaaballal.github.io/bitbytes/</link>
+      <guid isPermaLink="false">backfill_20261205_deadlocks</guid>
+      <pubDate>2026-12-05T03:00:00+00:00</pubDate>
+    </item>
+    <item>
+      <title>Virtual Memory, Paging &amp; Page Faults</title>
+      <description>Virtual memory gives each process a private contiguous virtual address space that the Memory Management Unit (MMU) translates into physical RAM frames via multi-level page tables. Pages are loaded on demand, so accessing an unmapped page triggers a hardware page fault handled transparently by the kernel.</description>
+      <link>https://akshithaaballal.github.io/bitbytes/</link>
+      <guid isPermaLink="false">backfill_20261204_virtual_memory</guid>
+      <pubDate>2026-12-04T03:00:00+00:00</pubDate>
+    </item>
+    <item>
+      <title>HTTP Status Codes &amp; Retry Semantics</title>
+      <description>HTTP status codes communicate the outcome of a request as a three-digit machine-readable signal grouped into five classes (1xx–5xx). Choosing accurate status codes controls browser caching, search indexing, API client retries, and upstream circuit breakers.</description>
+      <link>https://akshithaaballal.github.io/bitbytes/</link>
+      <guid isPermaLink="false">backfill_20261203_http_status_codes</guid>
+      <pubDate>2026-12-03T03:00:00+00:00</pubDate>
+    </item>
+    <item>
+      <title>Binary Search &amp; Boundary Invariants</title>
+      <description>Binary search locates a target or predicate transition in a monotonic search space by discarding half of the remaining candidates on every comparison. Defining an explicit loop invariant (such as [lo, hi) half-open bounds) prevents infinite loops and off-by-one errors across lower_bound and search-on-answer problems.</description>
+      <link>https://akshithaaballal.github.io/bitbytes/</link>
+      <guid isPermaLink="false">backfill_20261202_binary_search</guid>
+      <pubDate>2026-12-02T03:00:00+00:00</pubDate>
+    </item>
+    <item>
       <title>Caching Strategies: Cache-Aside vs Write-Through</title>
       <description>Caching places high-frequency data in lightning-fast in-memory stores (like Redis or Memcached) to prevent exhausting your primary database.</description>
       <link>https://github.com/akshithaaballal/bitbytes/blob/main/automation/archive/2026-10-25_0528_day_02.md</link>
@@ -64,21 +225,21 @@
     </item>
     <item>
       <title>Kernel Space vs. User Space Protection Rings</title>
-      <description>As you might have heard recently, widespread system outages highlighted in F/OSS Comics #13: BSD Unix, Part 3 – The Beginning of BSD Unix raised questions about OS stability. But what actually is *Kernel Space vs. User Space Isolation*? Let's learn about this: modern CPUs enforce hardware privilege levels where user applications run in restricted Ring 3 without direct hardware access, while the OS kernel operates in privileged Ring 0. A crash in Ring 3 terminates only that app, but an unhandled fault in Ring 0 triggers a full system crash (BSOD or Kernel Panic).</description>
+      <description>Modern CPUs enforce hardware privilege levels so untrusted application code cannot directly overwrite page tables, interrupt vectors, or I/O devices. On x86-64, user applications execute in unprivileged Ring 3 (User Space), while the operating system kernel runs in privileged Ring 0 (Kernel Space). Whenever a user process needs disk I/O, sockets, or memory mappings, it invokes a system call (such as `read(2)` or `write(2)` via the `syscall` instruction), triggering a controlled mode transition into the kernel's trap handler, which validates pointers and permissions before returning to Ring 3.</description>
       <link>https://github.com/akshithaaballal/bitbytes/blob/main/automation/archive/2026-11-02_0313_radar_20261102_0313.md</link>
       <guid isPermaLink="false">radar_20261102_0313</guid>
       <pubDate>2026-11-02T03:13:13.252535</pubDate>
     </item>
     <item>
       <title>Distributed Idempotency &amp; Two-Phase Locking</title>
-      <description>As you might have heard recently in discussions regarding Nibnib: Image compression with extreme decompression speed, scaling distributed services reliably remains critical. But what actually is *Distributed Idempotency*? Let's learn about this: in a distributed network where requests can be retried due to packet loss, an idempotent endpoint guarantees that receiving the exact same payload multiple times produces the identical side-effect as executing it once.</description>
+      <description>Reliable distributed services combine two complementary guarantees: idempotency for safe client retries and concurrency control such as Two-Phase Locking (2PL) for serializable state updates. An idempotent endpoint attaches a client-generated idempotency key to each mutating request so retried requests caused by timeouts or packet loss return the stored result instead of executing the charge or write twice. Inside the storage or transaction layer, Two-Phase Locking ensures conflict serializability by splitting every transaction into a growing phase (acquiring shared/exclusive locks) followed strictly by a shrinking phase (releasing locks with no new acquisitions).</description>
       <link>https://github.com/akshithaaballal/bitbytes/blob/main/automation/archive/2026-11-01_2317_radar_20261101_2317.md</link>
       <guid isPermaLink="false">radar_20261101_2317</guid>
       <pubDate>2026-11-01T23:17:36.507752</pubDate>
     </item>
     <item>
       <title>Mixture-of-Experts (MoE) Architecture</title>
-      <description>As you might have heard recently, discussions around An Italian farmer found some unknown seeds in his attic and planted them have been surging across the AI community. But what actually is *Mixture-of-Experts (MoE)*? Let's learn about this: instead of activating all billions of parameters for every single token, MoE systems use a lightweight Router Gate to dynamically dispatch each token to only top-k expert subnetworks, drastically slashing computation while maintaining high representation capacity.</description>
+      <description>Sparsely-Gated Mixture-of-Experts (MoE) layers scale neural network parameter count dramatically while keeping per-token compute nearly constant. Instead of passing every token through a single dense feed-forward network (FFN), a lightweight trainable gating network scores N parallel expert FFNs and routes each token only to the top-k experts (typically k = 1 or 2). The outputs of the selected experts are combined as a weighted sum using the normalized gate probabilities.</description>
       <link>https://github.com/akshithaaballal/bitbytes/blob/main/automation/archive/2026-11-01_0136_radar_20261101_0136.md</link>
       <guid isPermaLink="false">radar_20261101_0136</guid>
       <pubDate>2026-11-01T01:36:49.636198</pubDate>
@@ -89,20 +250,6 @@
       <link>https://github.com/akshithaaballal/bitbytes/blob/main/automation/archive/2026-10-25_1324_linear-attention-mechanisms-transformers.md</link>
       <guid isPermaLink="false">linear-attention-mechanisms-transformers</guid>
       <pubDate>2026-10-25T13:24:49.507639</pubDate>
-    </item>
-    <item>
-      <title>Neural Networks Are Already Clean</title>
-      <description>Recent engineering developments highlight major improvements in ai &amp; machine learning. This architectural shift focuses on eliminating latency bottlenecks and improving fault-tolerant state management.</description>
-      <link>https://github.com/akshithaaballal/bitbytes/blob/main/automation/archive/2026-10-15_2321_radar_20261015_2321.md</link>
-      <guid isPermaLink="false">radar_20261015_2321</guid>
-      <pubDate>2026-10-15T23:21:28.671061</pubDate>
-    </item>
-    <item>
-      <title>Simons Foundation launches $15M effort to help mathematicians navigate AI e</title>
-      <description>Recent engineering developments highlight major improvements in ai &amp; machine learning. This architectural shift focuses on eliminating latency bottlenecks and improving fault-tolerant state management.</description>
-      <link>https://github.com/akshithaaballal/bitbytes/blob/main/automation/archive/2026-10-15_2320_radar_20261015_2320.md</link>
-      <guid isPermaLink="false">radar_20261015_2320</guid>
-      <pubDate>2026-10-15T23:20:48.224214</pubDate>
     </item>
   </channel>
 </rss>
