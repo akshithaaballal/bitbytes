@@ -3,7 +3,8 @@ import {
   extractCoreExplanation,
   getPostHook,
   renderInlineMarkdown,
-  buildPostSlides
+  buildPostSlides,
+  isPostNew
 } from '../src/utils/slideParser.js';
 
 console.log('Testing slideParser.js utilities...');
@@ -109,7 +110,31 @@ console.log('Testing slideParser.js utilities...');
   const mentalSlide = longSlides.find(s => s.type === 'mental_model');
   assert.ok(mentalSlide.text.includes('word60'), 'Full explanation text should not be truncated at 42 words');
 
+  const multiCiteSlides = buildPostSlides({
+    ...samplePost,
+    backfilled: true,
+    telegram_url: 'https://t.me/csbites/999',
+    source: { domain: 'stripe.com', title: 'Stripe Idempotency', url: 'https://docs.stripe.com/api/idempotent_requests' },
+    references: [
+      { title: 'Stripe Idempotency', url: 'https://docs.stripe.com/api/idempotent_requests' },
+      { title: 'Two Phase Locking Protocol', url: 'https://www.geeksforgeeks.org/dbms/two-phase-locking-protocol/' },
+    ],
+  });
+  const multiSrcSlide = multiCiteSlides.find(s => s.type === 'source');
+  assert.strictEqual(multiSrcSlide.telegramUrl, '', 'Backfilled posts must omit telegramUrl');
+  assert.strictEqual(multiSrcSlide.extraReferences.length, 1);
+  assert.strictEqual(multiSrcSlide.extraReferences[0].url, 'https://www.geeksforgeeks.org/dbms/two-phase-locking-protocol/');
+
   console.log('✅ buildPostSlides passed');
+}
+
+// 5. Test isPostNew
+{
+  const now = new Date('2026-12-23T12:00:00Z').getTime();
+  assert.strictEqual(isPostNew({ date: '2026-12-23T04:49:36Z', backfilled: false }, now), true);
+  assert.strictEqual(isPostNew({ date: '2026-12-23T03:00:00Z', backfilled: true }, now), false);
+  assert.strictEqual(isPostNew({ date: '2026-12-20T03:00:00Z', backfilled: false }, now), false);
+  console.log('✅ isPostNew passed');
 }
 
 console.log('\nAll slideParser unit test cases passed successfully!');

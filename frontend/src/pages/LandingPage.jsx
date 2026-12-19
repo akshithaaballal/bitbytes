@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useMemo, useRef } from 'react';
 import { normalizeTrack, getTrackConfig, TRACK_CONFIG } from '../constants.js';
+import { isPostNew } from '../utils/slideParser.js';
 import {
   getLikedPostIds,
   togglePostLike,
@@ -309,13 +310,13 @@ export default function LandingPage({
                 </div>
               ) : (
                 <div className="vertical-feed-stream">
-                  {feedPosts.slice(0, visibleCount).map((post, idx) => (
+                  {feedPosts.slice(0, visibleCount).map((post) => (
                     <PostCard
                       key={post.id}
                       post={post}
                       isLiked={canonicalLikedSet.has(post.id)}
                       isSaved={canonicalSavedSet.has(post.id)}
-                      isNew={idx < 3}
+                      isNew={isPostNew(post)}
                       onToggleLike={handleToggleLike}
                       onToggleSave={handleToggleSave}
                     />

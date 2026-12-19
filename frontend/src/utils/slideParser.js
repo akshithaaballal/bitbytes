@@ -162,17 +162,27 @@ export function buildPostSlides(post) {
 
   // SLIDE 5: SOURCE & COMMUNITY
   const provenance = resolvePostProvenance(post);
+  const extraReferences = resolveExtraReferences(post, provenance.item?.url);
   slides.push({
     type: 'source',
     heading: 'Source & Discussion',
     sourceLabel: provenance.label,
     source: provenance.item,
-    telegramUrl: post.telegram_url || 'https://t.me/csbites',
+    extraReferences,
+    telegramUrl: post.backfilled ? '' : (post.telegram_url || 'https://t.me/csbites'),
     track: track,
     postTitle: post.title,
   });
 
   return slides;
+}
+
+export function isPostNew(post, nowMs = Date.now()) {
+  if (!post || post.backfilled || !post.date) return false;
+  const publishedMs = new Date(post.date).getTime();
+  if (!Number.isFinite(publishedMs)) return false;
+  const ageMs = nowMs - publishedMs;
+  return ageMs >= 0 && ageMs < 48 * 60 * 60 * 1000;
 }
 
 function isValidHttpUrl(value) {
@@ -234,6 +244,29 @@ function resolvePostProvenance(post) {
   }
 
   return { label: null, item: null };
+}
+
+function resolveExtraReferences(post, primaryUrl) {
+  if (!Array.isArray(post?.references)) return [];
+  const extras = [];
+  for (const ref of post.references) {
+    if (typeof ref === 'string' && isValidHttpUrl(ref)) {
+      const url = ref.trim();
+      if (url !== primaryUrl) {
+        extras.push({ domain: extractDomain(url), title: url, url });
+      }
+    } else if (ref && typeof ref === 'object' && isValidHttpUrl(ref.url)) {
+      const url = ref.url.trim();
+      if (url !== primaryUrl) {
+        extras.push({
+          domain: ref.domain || extractDomain(url),
+          title: ref.title || url,
+          url,
+        });
+      }
+    }
+  }
+  return extras;
 }
 
 /**
