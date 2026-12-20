@@ -71,15 +71,6 @@ export function DesktopLeftRail({
 
       {/* Primary Community Action */}
       <div className="rail-actions-box">
-        <a
-          href={TELEGRAM_URL}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="btn-rail-telegram"
-        >
-          Follow on Telegram <i className="fa-brands fa-telegram" aria-hidden="true"></i>
-        </a>
-
         {/* Sign in to sync (when reading as guest) */}
         {!currentUser && onOpenAuth && (
           <button
@@ -100,15 +91,6 @@ export function DesktopLeftRail({
           <i className={currentTheme === 'light' ? 'fa-regular fa-moon' : 'fa-regular fa-sun'} aria-hidden="true"></i>{' '}
           {currentTheme === 'light' ? 'Dark Mode' : 'Light Mode'}
         </button>
-
-        {/* Operator Login Gateway */}
-        <button
-          type="button"
-          className="btn-rail-operator"
-          onClick={onGoToOperator}
-        >
-          Operator Console ↗
-        </button>
       </div>
     </aside>
   );
@@ -128,7 +110,7 @@ export function DesktopRightSidebar({
       <div className="sidebar-card">
         <div className="sidebar-card-title">
           <span>🔥 Daily Streak</span>
-          <span className="streak-tag">ACTIVE</span>
+          {(streakData?.count || 0) > 0 && <span className="streak-tag">ACTIVE</span>}
         </div>
         <div className="streak-big-stat">
           <span className="streak-count-val">{streakData.count ?? 0}</span>

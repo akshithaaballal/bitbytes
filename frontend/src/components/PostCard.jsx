@@ -119,16 +119,10 @@ export default function PostCard({
   }
 
   const currentSlideData = slides[activeSlide] || slides[0];
+  const showNewBadge = Boolean(isNew) && !post.backfilled;
 
   return (
     <article className="post-card" aria-label={`Bite: ${post.title}`}>
-      {/* Rotated NEW Sticker */}
-      {isNew && (
-        <div className="post-sticker-new" aria-label="New Post">
-          NEW
-        </div>
-      )}
-
       {/* Post Chrome Header */}
       <header className="post-chrome-header">
         <div className="post-author-box">
@@ -164,14 +158,24 @@ export default function PostCard({
               >
                 {trackConfig.shortLabel}
               </span>
+              {post.backfilled && (
+                <span className="post-catchup-badge">Catch-up</span>
+              )}
             </div>
             <span className="post-timestamp">{relativeTime}</span>
           </div>
         </div>
 
-        {/* Slide Counter Pill (e.g. 1/5) */}
-        <div className="post-slide-counter">
-          {activeSlide + 1}/{slides.length}
+        {/* Right Header Status: optional NEW badge + Slide Counter Pill (non-overlapping) */}
+        <div className="post-header-right">
+          {showNewBadge && (
+            <span className="post-sticker-new" aria-label="New Post">
+              NEW
+            </span>
+          )}
+          <div className="post-slide-counter">
+            {activeSlide + 1}/{slides.length}
+          </div>
         </div>
       </header>
 
@@ -377,6 +381,22 @@ export default function PostCard({
                   <span className="source-full-title">
                     {currentSlideData.source.title}
                   </span>
+                  {Array.isArray(currentSlideData.extraReferences) && currentSlideData.extraReferences.length > 0 && (
+                    <div className="source-extra-refs">
+                      {currentSlideData.extraReferences.map((ref) => (
+                        <a
+                          key={ref.url}
+                          href={ref.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="source-extra-link"
+                          onClick={(e) => e.stopPropagation()}
+                        >
+                          {ref.title} ({ref.domain}) ↗
+                        </a>
+                      ))}
+                    </div>
+                  )}
                 </>
               ) : (
                 <>
@@ -389,16 +409,18 @@ export default function PostCard({
             </div>
 
             <div className="source-actions-group">
-              <a
-                href={currentSlideData.telegramUrl || TELEGRAM_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn-discuss-telegram"
-                style={{ backgroundColor: trackConfig.color }}
-                onClick={(e) => e.stopPropagation()}
-              >
-                Discuss on Telegram ✈
-              </a>
+              {!post.backfilled && currentSlideData.telegramUrl && (
+                <a
+                  href={currentSlideData.telegramUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn-discuss-telegram"
+                  style={{ backgroundColor: trackConfig.color }}
+                  onClick={(e) => e.stopPropagation()}
+                >
+                  Discuss on Telegram ✈
+                </a>
+              )}
 
               <button
                 type="button"
@@ -480,15 +502,17 @@ export default function PostCard({
         </div>
 
         <div className="post-actions-right">
-          <a
-            href={post.telegram_url || TELEGRAM_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="btn-telegram-link"
-            aria-label="Open note in Telegram"
-          >
-            Telegram ↗
-          </a>
+          {!post.backfilled && (
+            <a
+              href={post.telegram_url || TELEGRAM_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-telegram-link"
+              aria-label="Open note in Telegram"
+            >
+              Telegram ↗
+            </a>
+          )}
         </div>
       </div>
 

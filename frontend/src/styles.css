@@ -1066,23 +1066,40 @@ button:focus-visible, a:focus-visible, input:focus-visible {
   transition: box-shadow 160ms cubic-bezier(0.2, 0.8, 0.4, 1);
 }
 
-/* Rotated "NEW" sticker */
+/* Right-aligned header pills container (prevents NEW overlapping slide counter) */
+.post-header-right {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+/* "NEW" pill inside header */
 .post-sticker-new {
-  position: absolute;
-  top: 10px;
-  right: 12px;
-  z-index: 10;
+  display: inline-flex;
+  align-items: center;
   background-color: var(--accent);
   color: var(--accent-contrast);
   font-family: 'Space Grotesk', sans-serif;
   font-size: 10px;
   font-weight: 800;
   letter-spacing: 0.05em;
-  padding: 2px 9px;
+  padding: 2px 8px;
   border: 1px solid var(--border);
   box-shadow: var(--shadow-sm);
   border-radius: 999px;
-  transform: rotate(-5deg);
+}
+
+.post-catchup-badge {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  font-weight: 600;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background-color: var(--bg-surface-secondary);
+  color: var(--text-secondary);
+  border: 1px solid var(--border-subtle);
+  white-space: nowrap;
 }
 
 /* Chrome Header */
@@ -1090,6 +1107,7 @@ button:focus-visible, a:focus-visible, input:focus-visible {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 8px;
   padding: 12px 16px;
   border-bottom: 1px solid var(--border-subtle);
 }
@@ -1098,6 +1116,7 @@ button:focus-visible, a:focus-visible, input:focus-visible {
   display: flex;
   align-items: center;
   gap: 10px;
+  min-width: 0;
 }
 
 .post-avatar-ring {
@@ -1129,6 +1148,7 @@ button:focus-visible, a:focus-visible, input:focus-visible {
 .post-meta-line-1 {
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
   gap: 6px;
 }
 
@@ -3075,6 +3095,102 @@ button:focus-visible, a:focus-visible, input:focus-visible {
     padding: 0 8px 84px;
   }
 
+  .topbar-inner {
+    padding: 6px 12px;
+    min-height: 44px;
+  }
+
+  .profile-hero-section {
+    gap: 8px;
+    padding: 8px 2px 10px;
+  }
+
+  .profile-hero-top {
+    gap: 12px;
+  }
+
+  .profile-stats-row {
+    gap: 14px;
+  }
+
+  .profile-bio-box {
+    line-height: 1.35;
+  }
+
+  .profile-bio-text {
+    font-size: 12.5px;
+  }
+
+  .btn-primary-follow, .btn-secondary-copy {
+    min-height: 36px;
+    padding: 6px 12px;
+    font-size: 12.5px;
+    border-radius: 12px;
+  }
+
+  .drop-schedule-banner {
+    padding: 5px 10px;
+    font-size: 11px;
+    gap: 4px;
+    border-radius: 10px;
+  }
+
+  .highlights-row-strip {
+    gap: 10px;
+    padding: 2px 0 4px;
+  }
+
+  .highlight-item-btn {
+    min-width: 54px;
+    gap: 4px;
+  }
+
+  .highlight-ring {
+    width: 42px;
+    height: 42px;
+  }
+
+  .highlight-icon {
+    font-size: 17px;
+  }
+
+  .highlight-title {
+    font-size: 10px;
+  }
+
+  .stories-row-container {
+    padding: 6px 0 8px;
+    margin-bottom: 10px;
+  }
+
+  .stories-scroll-strip {
+    gap: 12px;
+    padding: 2px 2px 4px;
+  }
+
+  .story-avatar-btn {
+    min-width: 56px;
+    gap: 4px;
+  }
+
+  .story-ring-wrapper {
+    width: 54px;
+    height: 54px;
+  }
+
+  .story-inner-badge {
+    width: 42px;
+    height: 42px;
+  }
+
+  .story-badge-text {
+    font-size: 11px;
+  }
+
+  .feed-section-divider {
+    margin-bottom: 10px;
+  }
+
   .post-card {
     border-radius: 14px;
   }
@@ -3093,21 +3209,25 @@ button:focus-visible, a:focus-visible, input:focus-visible {
   }
 
   .profile-avatar-outer {
-    width: 66px;
-    height: 66px;
+    width: 52px;
+    height: 52px;
   }
 
   .profile-avatar-inner {
-    width: 56px;
-    height: 56px;
+    width: 44px;
+    height: 44px;
+  }
+
+  .profile-avatar-glyph {
+    font-size: 22px;
   }
 
   .profile-handle {
-    font-size: 20px;
+    font-size: 18px;
   }
 
   .stat-num {
-    font-size: 15px;
+    font-size: 14px;
   }
 
   .explore-square-grid {
@@ -3383,6 +3503,55 @@ button:focus-visible, a:focus-visible, input:focus-visible {
   flex-direction: column;
   gap: 16px;
   margin-top: 12px;
+}
+
+.calendar-demo-banner {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 8px 12px;
+  background: var(--bg-surface-secondary);
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+  font-size: 12px;
+}
+
+.calendar-demo-chip {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--accent-contrast);
+  border: 1px solid var(--border);
+}
+
+.calendar-demo-note {
+  color: var(--text-secondary);
+}
+
+.drawer-date-label {
+  font-weight: 500;
+  color: var(--text-muted);
+  font-size: 12px;
+}
+
+.source-extra-refs {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.source-extra-link {
+  font-size: 12px;
+  color: var(--text-secondary);
+  text-decoration: underline;
+  word-break: break-word;
 }
 
 .calendar-metrics-strip {

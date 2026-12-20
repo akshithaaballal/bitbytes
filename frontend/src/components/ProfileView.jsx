@@ -244,15 +244,6 @@ export default function ProfileView({
             <span>★ Star BitBytes on GitHub</span>
             <span className="ext-arrow">↗</span>
           </a>
-
-          <button
-            type="button"
-            className="profile-operator-btn"
-            onClick={onGoToOperator}
-          >
-            <span>🔐 Operator Console (Pipeline & Broadcast)</span>
-            <span className="ext-arrow">→</span>
-          </button>
         </div>
       </div>
 
