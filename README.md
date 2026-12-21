@@ -9,7 +9,7 @@ BitBytes reimagines technical learning for Gen Z students: bite-sized systems en
 ┌────────────────────────────────────────────────────────┐
 │                   Reader Clients                       │
 │    Mobile & Desktop Web (React / Vite Static App)      │
-│  - Mandatory Reader Login / Signup Gate                │
+│  - Guest Reading by Default + Optional Sync Sign-In    │
 │  - Cross-device Progress & Streak Sync                 │
 │  - Calendar Activity View & Offline Event Queue        │
 └───────────────┬────────────────────────┬───────────────┘
@@ -40,7 +40,7 @@ BitBytes reimagines technical learning for Gen Z students: bite-sized systems en
 
 ## Reader Accounts & Progress Sync Architecture
 
-BitBytes features a private, cross-device reading tracker for students. Readers authenticate via a privacy-compliant account gate with seamless activity synchronization.
+BitBytes features a private, cross-device reading tracker for students. Readers can browse and read immediately as guests (with progress saved locally) or optionally sign in via a privacy-compliant account modal for cross-device activity synchronization.
 
 ```mermaid
 sequenceDiagram
@@ -83,7 +83,7 @@ sequenceDiagram
 
 ### Static `feed.json` Gating Caveat
 > [!NOTE]
-> `feed.json` and note archives are distributed as static files for high performance and CDN caching. The reader login modal is a client-side personalization, streak tracking, and engagement gate. It does not provide cryptographic DRM or server-side paywalling of static educational content.
+> `feed.json` and note archives are distributed as static files for high performance and CDN caching. The optional reader sign-in modal enables cross-device personalization, streak tracking, and progress sync (guests can read all content without signing in). It does not provide cryptographic DRM or server-side paywalling of static educational content.
 
 ### DPDP Act Compliance & Data Sovereignty
 - **Consent:** Explicit consent checkbox acknowledging privacy practices under India's Digital Personal Data Protection (DPDP) Act 2023.
@@ -98,11 +98,11 @@ sequenceDiagram
 1. **Automation Pipeline (`automation/`)**:
    - **Cadence:** Scheduled checks twice daily (03:00 and 15:00 UTC) via GitHub Actions (`.github/workflows/daily_btech_post.yml`); publishes only when a fresh lesson passes grounding review.
    - **Discovery:** Firecrawl Search and Hacker News (Algolia single-request front page) in Tier 1, followed by trusted engineering RSS/Atom feeds in Tier 2, and arXiv in Tier 3.
-   - **Source Filter:** Whitelisted engineering publications in `automation/sources.json` matched via word-boundary regex and domain matching (`host == d or host.endswith("." + d)`).
-   - **Honest Mention Clustering:** Clusters candidate stories by normalized token Jaccard similarity ($\ge 0.5$). `source_count` measures distinct registrable domains over the trailing 7 days. Topics graduate to publication only after independent cross-domain validation.
-   - **Grounded LLM Curator:** Uses Gemini (`gemini-flash-lite-latest` with `gemini-3-flash-preview` fallback) to distill teachable systems engineering concepts strictly grounded in fetched articles ($800+$ clean characters, up to 12,000 characters analyzed).
-   - **Multi-channel Publishing:** Broadcasts high-resolution 1080x1080 PNG social cards via `sendPhoto` and complete educational lessons via `sendMessage` to Telegram ([@csbites](https://t.me/csbites)), commits YAML front-matter Markdown to `automation/archive/`, and generates `frontend/public/feed.json`.
-   - **Evergreen Fallback:** If live discovery exhausts all tiers, rotates through `automation/content_bank/day_*.json` choosing the post posted longest ago or never, complete with canonical engineering references (e.g. RFC 9293).
+   - **Source Filter:** Filters candidate stories using `is_verified_source()` against `automation/sources.json`: first rejects any title containing word-boundary `negative_keywords`, then requires either a whitelisted domain (`host == d or host.endswith("." + d)`) or an organization in `allowed_github_orgs`, plus at least 3 title words matching word-boundary `tech_keywords` (or already from a verified domain/GitHub org).
+   - **Deduplication & Grounding Gate:** Suppresses near-duplicate topics via normalized title-token Jaccard similarity ($\ge 0.70$) against the last 30 published entries in `automation/history.json` (plus exact URL checks), then validates LLM output in `validate_grounding()` (rejection flag, `relevance.score >= 0.7`, 1–3 verbatim `source_claims` quotes $\le 25$ words present in the fetched article text, and Python `ast.parse` check on code snippets).
+   - **Grounded LLM Curator:** Uses Gemini (`gemini-flash-lite-latest` with `gemini-3-flash-preview` fallback, or optional OpenAI/Groq if configured) to distill teachable systems engineering concepts strictly grounded in fetched articles ($800+$ clean characters, up to 12,000 characters analyzed).
+   - **Multi-channel Publishing:** Broadcasts high-resolution 1080x1080 PNG social cards via `sendPhoto` and complete educational lessons via `sendMessage` to Telegram ([@csbites](https://t.me/csbites)), commits YAML front-matter Markdown to `automation/archive/`, and generates `frontend/public/feed.json` (merging any catch-up entries in `automation/backfill.json`).
+   - **Skip Behavior & Manual Content Bank:** When live radar mode (`USE_AI_RADAR=true`) exhausts all discovery tiers without a grounded lesson, the pipeline skips publication rather than automatically repeating an older content-bank lesson. The rotational templates in `automation/content_bank/day_*.json` are used only when explicitly requested (`--evergreen` / `--post`) or when radar mode is disabled (`USE_AI_RADAR=false`).
 
 2. **Cosmitude Bridge Telemetry & Research Reports (`automation/publishers/bridge_reporter.py`)**:
    - **Structured Reports:** Whenever the pipeline runs (whether published, skipped, or failed), a complete structured report is dispatched to Cosmitude Bridge (`BitBytesData_DataProcessing` flow).
@@ -171,7 +171,9 @@ sequenceDiagram
 | `OPERATOR_TOKEN_SECRET` | Secret key used to sign HMAC tokens (8h) | Required (no fallback) |
 | `USER_TOKEN_SECRET` | Secret key used to sign reader session tokens | 32+ character random string |
 | `COOKIE_DOMAIN` | Optional cookie domain for subdomains | Empty (host-only) |
-| `DATABASE_PATH` | Path to persistent SQLite database | `data/bitbytes.db` |
+| `DATABASE_PATH` | Path to local SQLite database file (or mounted disk path such as `/var/data/bitbytes.db`) | `data/bitbytes.db` |
+| `TURSO_DATABASE_URL` | Persistent remote Turso/libSQL URL (`libsql://...` or `https://...`, required on ephemeral hosts like Render free tier) | Empty (local SQLite) |
+| `TURSO_AUTH_TOKEN` | Auth token for `TURSO_DATABASE_URL` | Empty |
 | `TRUST_PROXY` | Enable reverse proxy IP resolution | `false` |
 | `FRONTEND_ORIGIN` | Allowed CORS origins (comma-separated) | `http://localhost:5180` |
 

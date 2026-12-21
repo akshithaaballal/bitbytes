@@ -35,9 +35,14 @@ If the workflow logs show all candidate leads were rejected:
 - **Quote Verification**: The LLM hallucinated quotes or exceeded the 25-word verbatim ceiling.
 - **Syntax Check**: The generated Python snippet failed `ast.parse`.
 - **Relevance Score**: The returned relevance score was below `0.70`.
-- **Automatic Evergreen Fallback**: The pipeline will automatically fall back to `automation/content_bank/` and publish the longest-unposted evergreen lesson.
+- **Skip Behavior (No Automatic Evergreen Fallback)**: In radar mode (`USE_AI_RADAR=true`), the pipeline does **not** fall back to `automation/content_bank/` when live discovery or curation fails. Instead, it skips publication, records the skip reason in `automation/history.json` and `automation/status.json`, and increments `consecutive_non_fresh_runs` so the next scheduled run retries cleanly. Use `--evergreen` or `--post day_XX` only for manual recovery or testing.
 
-### Scenario C: Heartbeat Alert (Stall > 36h)
+### Scenario C: `No LLM API key configured` (`api_failure`)
+1. **Symptoms**: Every T2/T3 attempt in `automation/history.json` fails with `api_failure: No LLM API key configured (GEMINI_API_KEY/OPENAI_API_KEY)`, and `automation/status.json` reports `outcome: "skipped"`.
+2. **Root Cause**: Neither `GEMINI_API_KEY` nor `OPENAI_API_KEY` is populated in the runtime environment (for example, an empty or missing GitHub Actions repository secret).
+3. **Resolution**: Add a valid `GEMINI_API_KEY` (or `OPENAI_API_KEY`) under GitHub **Settings → Secrets and variables → Actions** for CI, or in `automation/.env` for local runs, then re-run the workflow via **Actions → Run workflow**.
+
+### Scenario D: Heartbeat Alert (Stall > 36h)
 1. Navigate to repository **Actions** tab.
 2. Check the most recent `daily_btech_post.yml` run log for git push rebase collisions or API rate limit responses.
 3. Trigger a manual dispatch:
