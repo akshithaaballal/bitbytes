@@ -30,13 +30,13 @@ const SIGNUP_MAX_PER_IP = 10;
 router.post('/signup', verifyCsrf, async (req, res) => {
   const ip = req.ip || req.socket.remoteAddress || 'unknown';
   const signupIpKey = `signup:ip:${ip}`;
-  const ipLimit = checkRateLimit(signupIpKey, SIGNUP_MAX_PER_IP);
+  const ipLimit = await checkRateLimit(signupIpKey, SIGNUP_MAX_PER_IP);
   if (!ipLimit.allowed) {
     return res.status(429).json({
       error: { code: 'RATE_LIMITED', message: `Too many signup attempts from this IP. Try again in ${ipLimit.waitMinutes} minutes.` },
     });
   }
-  recordFailedAttempt(signupIpKey, SIGNUP_MAX_PER_IP);
+  await recordFailedAttempt(signupIpKey, SIGNUP_MAX_PER_IP);
 
   const { username, password, consent, rememberMe } = req.body || {};
 
@@ -66,9 +66,9 @@ router.post('/signup', verifyCsrf, async (req, res) => {
   }
 
   try {
-    const user = createUser(cleanUsername, password);
+    const user = await createUser(cleanUsername, password);
     const accessToken = createAccessToken(user);
-    const { rawToken } = createSession(user.id, Boolean(rememberMe));
+    const { rawToken } = await createSession(user.id, Boolean(rememberMe));
 
     setAuthCookies(res, {
       accessToken,
@@ -122,9 +122,9 @@ router.post('/login', verifyCsrf, async (req, res) => {
   const ipRateKey = `login:ip:${ip}`;
 
   // Check rate limits on (username + IP), username (cross-IP), and IP (higher threshold)
-  const userIpLimit = checkRateLimit(userIpRateKey, LOGIN_MAX_PER_USER_IP);
-  const userLimit = checkRateLimit(userRateKey, LOGIN_MAX_PER_USER);
-  const ipLimit = checkRateLimit(ipRateKey, LOGIN_MAX_PER_IP);
+  const userIpLimit = await checkRateLimit(userIpRateKey, LOGIN_MAX_PER_USER_IP);
+  const userLimit = await checkRateLimit(userRateKey, LOGIN_MAX_PER_USER);
+  const ipLimit = await checkRateLimit(ipRateKey, LOGIN_MAX_PER_IP);
 
   if (!userIpLimit.allowed || !userLimit.allowed || !ipLimit.allowed) {
     const wait = Math.max(userIpLimit.waitMinutes || 0, userLimit.waitMinutes || 0, ipLimit.waitMinutes || 0);
@@ -133,24 +133,24 @@ router.post('/login', verifyCsrf, async (req, res) => {
     });
   }
 
-  const user = findUserByUsername(normUser);
+  const user = await findUserByUsername(normUser);
   const isValid = user ? verifyPassword(password, user.password_hash) : false;
 
   if (!isValid) {
-    recordFailedAttempt(userIpRateKey, LOGIN_MAX_PER_USER_IP);
-    recordFailedAttempt(userRateKey, LOGIN_MAX_PER_USER);
-    recordFailedAttempt(ipRateKey, LOGIN_MAX_PER_IP);
+    await recordFailedAttempt(userIpRateKey, LOGIN_MAX_PER_USER_IP);
+    await recordFailedAttempt(userRateKey, LOGIN_MAX_PER_USER);
+    await recordFailedAttempt(ipRateKey, LOGIN_MAX_PER_IP);
     return res.status(401).json({
       error: { code: 'INVALID_CREDENTIALS', message: 'Invalid username or password.' },
     });
   }
 
   // Clear per-user failed attempt counters on successful authentication
-  clearFailedAttempts(userIpRateKey);
-  clearFailedAttempts(userRateKey);
+  await clearFailedAttempts(userIpRateKey);
+  await clearFailedAttempts(userRateKey);
 
   const accessToken = createAccessToken(user);
-  const { rawToken } = createSession(user.id, Boolean(rememberMe));
+  const { rawToken } = await createSession(user.id, Boolean(rememberMe));
 
   setAuthCookies(res, {
     accessToken,
@@ -181,7 +181,7 @@ router.post('/refresh', async (req, res) => {
     });
   }
 
-  const result = rotateSession(rawToken);
+  const result = await rotateSession(rawToken);
 
   if (!result) {
     clearAuthCookies(res);
@@ -220,10 +220,10 @@ router.post('/refresh', async (req, res) => {
 // -------------------------------------------------------------
 // POST /api/auth/logout
 // -------------------------------------------------------------
-router.post('/logout', (req, res) => {
+router.post('/logout', async (req, res) => {
   const rawToken = req.cookies?.bitbytes_refresh || req.body?.refreshToken;
   if (rawToken) {
-    revokeSession(rawToken);
+    await revokeSession(rawToken);
   }
   clearAuthCookies(res);
   return res.json({ ok: true, message: 'Logged out successfully.' });
@@ -232,8 +232,8 @@ router.post('/logout', (req, res) => {
 // -------------------------------------------------------------
 // GET /api/auth/me
 // -------------------------------------------------------------
-router.get('/me', requireReaderAuth, (req, res) => {
-  const user = findUserById(req.reader.id);
+router.get('/me', requireReaderAuth, async (req, res) => {
+  const user = await findUserById(req.reader.id);
   if (!user) {
     clearAuthCookies(res);
     return res.status(404).json({ error: { code: 'USER_NOT_FOUND', message: 'User not found.' } });
@@ -258,7 +258,7 @@ router.delete('/delete-account', requireReaderAuth, verifyCsrf, async (req, res)
   const username = req.reader.username;
 
   try {
-    deleteUserAccount(userId);
+    await deleteUserAccount(userId);
     clearAuthCookies(res);
 
     // Asynchronously notify agent wrapper of deletion
@@ -274,8 +274,8 @@ router.delete('/delete-account', requireReaderAuth, verifyCsrf, async (req, res)
 // -------------------------------------------------------------
 // GET /api/auth/export-my-data
 // -------------------------------------------------------------
-router.get('/export-my-data', requireReaderAuth, (req, res) => {
-  const data = exportUserData(req.reader.id);
+router.get('/export-my-data', requireReaderAuth, async (req, res) => {
+  const data = await exportUserData(req.reader.id);
   if (!data) {
     return res.status(404).json({ error: { code: 'USER_NOT_FOUND', message: 'User data not found.' } });
   }

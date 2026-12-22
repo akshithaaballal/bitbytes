@@ -3,18 +3,15 @@ import { db } from '../db.js';
 
 export const ACTIVITY_QUALIFYING_CRITERIA = 'Finishing a lesson (read event) or viewing a story slide';
 
-export function recordEvents(userId, events) {
+export async function recordEvents(userId, events) {
   if (!Array.isArray(events) || events.length === 0) return { inserted: 0 };
 
-  const insertStmt = db.prepare(`
+  const insertSql = `
     INSERT INTO reader_progress (id, user_id, post_id, type, timestamp, tz, created_at)
     VALUES (?, ?, ?, ?, ?, ?, ?)
     ON CONFLICT(user_id, post_id, type) DO NOTHING
-  `);
-
-  const deleteStmt = db.prepare(`
-    DELETE FROM reader_progress WHERE user_id = ? AND post_id = ? AND type = ?
-  `);
+  `;
+  const deleteSql = `DELETE FROM reader_progress WHERE user_id = ? AND post_id = ? AND type = ?`;
 
   let inserted = 0;
   const now = new Date().toISOString();
@@ -27,12 +24,12 @@ export function recordEvents(userId, events) {
       continue;
     }
     if (ev.type === 'unlike') {
-      deleteStmt.run(userId, ev.postId, 'like');
+      await db.run(deleteSql, userId, ev.postId, 'like');
       inserted++;
       continue;
     }
     if (ev.type === 'unsave') {
-      deleteStmt.run(userId, ev.postId, 'save');
+      await db.run(deleteSql, userId, ev.postId, 'save');
       inserted++;
       continue;
     }
@@ -41,16 +38,19 @@ export function recordEvents(userId, events) {
     const timestamp = ev.timestamp || now;
     const tz = ev.tz || 'Asia/Kolkata';
 
-    insertStmt.run(id, userId, ev.postId, ev.type, timestamp, tz, now);
+    await db.run(insertSql, id, userId, ev.postId, ev.type, timestamp, tz, now);
     inserted++;
   }
 
   return { inserted };
 }
 
-export function getUserProgress(userId) {
-  const user = db.prepare('SELECT preferences FROM readers WHERE id = ?').get(userId);
-  const rows = db.prepare('SELECT post_id, type, timestamp, tz FROM reader_progress WHERE user_id = ? ORDER BY timestamp DESC').all(userId);
+export async function getUserProgress(userId) {
+  const user = await db.get('SELECT preferences FROM readers WHERE id = ?', userId);
+  const rows = await db.all(
+    'SELECT post_id, type, timestamp, tz FROM reader_progress WHERE user_id = ? ORDER BY timestamp DESC',
+    userId
+  );
 
   const likes = new Set();
   const saves = new Set();
@@ -97,8 +97,8 @@ export function getUserProgress(userId) {
   };
 }
 
-export function updateUserPreferences(userId, newPrefs) {
-  const current = db.prepare('SELECT preferences FROM readers WHERE id = ?').get(userId);
+export async function updateUserPreferences(userId, newPrefs) {
+  const current = await db.get('SELECT preferences FROM readers WHERE id = ?', userId);
   let merged = {};
   try {
     merged = JSON.parse(current?.preferences || '{}');
@@ -110,7 +110,8 @@ export function updateUserPreferences(userId, newPrefs) {
   }
 
   const updatedStr = JSON.stringify(merged);
-  db.prepare('UPDATE readers SET preferences = ?, updated_at = ? WHERE id = ?').run(
+  await db.run(
+    'UPDATE readers SET preferences = ?, updated_at = ? WHERE id = ?',
     updatedStr,
     new Date().toISOString(),
     userId

@@ -73,7 +73,7 @@ export function hashRefreshToken(rawToken) {
   return createHash('sha256').update(rawToken).digest('hex');
 }
 
-export function createSession(userId, rememberMe) {
+export async function createSession(userId, rememberMe) {
   const rawToken = generateRefreshToken();
   const tokenHash = hashRefreshToken(rawToken);
   const sessionId = randomBytes(16).toString('hex');
@@ -83,20 +83,26 @@ export function createSession(userId, rememberMe) {
   const expiresAt = new Date(Date.now() + ttl).toISOString();
   const now = new Date().toISOString();
 
-  const stmt = db.prepare(`
-    INSERT INTO reader_sessions (id, user_id, token_hash, family_id, is_revoked, remember_me, expires_at, created_at)
-    VALUES (?, ?, ?, ?, 0, ?, ?, ?)
-  `);
-  stmt.run(sessionId, userId, tokenHash, familyId, isRemembered ? 1 : 0, expiresAt, now);
+  await db.run(
+    `INSERT INTO reader_sessions (id, user_id, token_hash, family_id, is_revoked, remember_me, expires_at, created_at)
+     VALUES (?, ?, ?, ?, 0, ?, ?, ?)`,
+    sessionId,
+    userId,
+    tokenHash,
+    familyId,
+    isRemembered ? 1 : 0,
+    expiresAt,
+    now
+  );
 
   return { rawToken, expiresAt, rememberMe: isRemembered };
 }
 
-export function rotateSession(rawToken) {
+export async function rotateSession(rawToken) {
   if (!rawToken) return null;
   const tokenHash = hashRefreshToken(rawToken);
 
-  const session = db.prepare('SELECT * FROM reader_sessions WHERE token_hash = ?').get(tokenHash);
+  const session = await db.get('SELECT * FROM reader_sessions WHERE token_hash = ?', tokenHash);
 
   if (!session) {
     return null;
@@ -105,18 +111,18 @@ export function rotateSession(rawToken) {
   // Token reuse detected! Revoke the whole token family
   if (session.is_revoked === 1) {
     console.warn(`[Security Alert] Refresh token reuse detected for family ${session.family_id}. Revoking family.`);
-    db.prepare('UPDATE reader_sessions SET is_revoked = 1 WHERE family_id = ?').run(session.family_id);
+    await db.run('UPDATE reader_sessions SET is_revoked = 1 WHERE family_id = ?', session.family_id);
     return { reuseDetected: true };
   }
 
   // Check expiry
   if (new Date(session.expires_at).getTime() < Date.now()) {
-    db.prepare('UPDATE reader_sessions SET is_revoked = 1 WHERE id = ?').run(session.id);
+    await db.run('UPDATE reader_sessions SET is_revoked = 1 WHERE id = ?', session.id);
     return null;
   }
 
   // Revoke current token
-  db.prepare('UPDATE reader_sessions SET is_revoked = 1 WHERE id = ?').run(session.id);
+  await db.run('UPDATE reader_sessions SET is_revoked = 1 WHERE id = ?', session.id);
 
   // Issue new token in the same family, preserving the original rememberMe choice
   const isRemembered = session.remember_me !== 0;
@@ -127,12 +133,19 @@ export function rotateSession(rawToken) {
   const newExpiresAt = new Date(Date.now() + ttl).toISOString();
   const now = new Date().toISOString();
 
-  db.prepare(`
-    INSERT INTO reader_sessions (id, user_id, token_hash, family_id, is_revoked, remember_me, expires_at, created_at)
-    VALUES (?, ?, ?, ?, 0, ?, ?, ?)
-  `).run(newSessionId, session.user_id, newTokenHash, session.family_id, isRemembered ? 1 : 0, newExpiresAt, now);
+  await db.run(
+    `INSERT INTO reader_sessions (id, user_id, token_hash, family_id, is_revoked, remember_me, expires_at, created_at)
+     VALUES (?, ?, ?, ?, 0, ?, ?, ?)`,
+    newSessionId,
+    session.user_id,
+    newTokenHash,
+    session.family_id,
+    isRemembered ? 1 : 0,
+    newExpiresAt,
+    now
+  );
 
-  const user = db.prepare('SELECT id, username, created_at, preferences FROM readers WHERE id = ?').get(session.user_id);
+  const user = await db.get('SELECT id, username, created_at, preferences FROM readers WHERE id = ?', session.user_id);
   if (!user) return null;
 
   return {
@@ -143,18 +156,18 @@ export function rotateSession(rawToken) {
   };
 }
 
-export function revokeSession(rawToken) {
+export async function revokeSession(rawToken) {
   if (!rawToken) return;
   const tokenHash = hashRefreshToken(rawToken);
-  db.prepare('UPDATE reader_sessions SET is_revoked = 1 WHERE token_hash = ?').run(tokenHash);
+  await db.run('UPDATE reader_sessions SET is_revoked = 1 WHERE token_hash = ?', tokenHash);
 }
 
 // -------------------------------------------------------------
 // 4. Rate Limiting & Temporary Lockout
 // -------------------------------------------------------------
-export function checkRateLimit(key, maxAttempts = MAX_FAILED_ATTEMPTS, windowMs = LOCKOUT_DURATION_MS) {
+export async function checkRateLimit(key, maxAttempts = MAX_FAILED_ATTEMPTS, windowMs = LOCKOUT_DURATION_MS) {
   const now = Date.now();
-  const row = db.prepare('SELECT * FROM login_attempts WHERE key = ?').get(key);
+  const row = await db.get('SELECT * FROM login_attempts WHERE key = ?', key);
 
   if (!row) {
     return { allowed: true, remaining: maxAttempts };
@@ -167,31 +180,34 @@ export function checkRateLimit(key, maxAttempts = MAX_FAILED_ATTEMPTS, windowMs 
       return { allowed: false, waitMinutes };
     } else {
       // Lockout expired, reset
-      db.prepare('DELETE FROM login_attempts WHERE key = ?').run(key);
+      await db.run('DELETE FROM login_attempts WHERE key = ?', key);
       return { allowed: true, remaining: maxAttempts };
     }
   }
 
   // Reset stale counter if outside the sliding window
   if (row.last_attempt && now - new Date(row.last_attempt).getTime() > windowMs) {
-    db.prepare('DELETE FROM login_attempts WHERE key = ?').run(key);
+    await db.run('DELETE FROM login_attempts WHERE key = ?', key);
     return { allowed: true, remaining: maxAttempts };
   }
 
   return { allowed: true, remaining: Math.max(0, maxAttempts - row.failed_count) };
 }
 
-export function recordFailedAttempt(key, maxAttempts = MAX_FAILED_ATTEMPTS, windowMs = LOCKOUT_DURATION_MS) {
+export async function recordFailedAttempt(key, maxAttempts = MAX_FAILED_ATTEMPTS, windowMs = LOCKOUT_DURATION_MS) {
   const now = new Date();
-  const row = db.prepare('SELECT * FROM login_attempts WHERE key = ?').get(key);
+  const row = await db.get('SELECT * FROM login_attempts WHERE key = ?', key);
 
   if (!row || (row.last_attempt && now.getTime() - new Date(row.last_attempt).getTime() > windowMs)) {
     const lockedUntil = maxAttempts <= 1 ? new Date(now.getTime() + windowMs).toISOString() : null;
-    db.prepare(`
-      INSERT INTO login_attempts (key, failed_count, locked_until, last_attempt)
-      VALUES (?, 1, ?, ?)
-      ON CONFLICT(key) DO UPDATE SET failed_count = 1, locked_until = excluded.locked_until, last_attempt = excluded.last_attempt
-    `).run(key, lockedUntil, now.toISOString());
+    await db.run(
+      `INSERT INTO login_attempts (key, failed_count, locked_until, last_attempt)
+       VALUES (?, 1, ?, ?)
+       ON CONFLICT(key) DO UPDATE SET failed_count = 1, locked_until = excluded.locked_until, last_attempt = excluded.last_attempt`,
+      key,
+      lockedUntil,
+      now.toISOString()
+    );
     return;
   }
 
@@ -201,7 +217,8 @@ export function recordFailedAttempt(key, maxAttempts = MAX_FAILED_ATTEMPTS, wind
     lockedUntil = new Date(now.getTime() + windowMs).toISOString();
   }
 
-  db.prepare('UPDATE login_attempts SET failed_count = ?, locked_until = ?, last_attempt = ? WHERE key = ?').run(
+  await db.run(
+    'UPDATE login_attempts SET failed_count = ?, locked_until = ?, last_attempt = ? WHERE key = ?',
     newCount,
     lockedUntil,
     now.toISOString(),
@@ -209,18 +226,21 @@ export function recordFailedAttempt(key, maxAttempts = MAX_FAILED_ATTEMPTS, wind
   );
 }
 
-export function clearFailedAttempts(key) {
-  db.prepare('DELETE FROM login_attempts WHERE key = ?').run(key);
+export async function clearFailedAttempts(key) {
+  await db.run('DELETE FROM login_attempts WHERE key = ?', key);
 }
 
 // -------------------------------------------------------------
 // 5. User Operations
 // -------------------------------------------------------------
-export function findUserByUsername(username) {
+export async function findUserByUsername(username) {
   if (!username || typeof username !== 'string') return undefined;
   const clean = username.trim().toLowerCase();
   try {
-    const row = db.prepare('SELECT id, username, password_hash, created_at, updated_at, preferences FROM readers WHERE LOWER(username) = ?').get(clean);
+    const row = await db.get(
+      'SELECT id, username, password_hash, created_at, updated_at, preferences FROM readers WHERE LOWER(username) = ?',
+      clean
+    );
     if (!row || typeof row !== 'object' || !row.id || !row.username) return undefined;
     if (String(row.username).toLowerCase() !== clean) return undefined;
     return row;
@@ -230,10 +250,10 @@ export function findUserByUsername(username) {
   }
 }
 
-export function findUserById(id) {
+export async function findUserById(id) {
   if (!id || typeof id !== 'string') return undefined;
   try {
-    const row = db.prepare('SELECT id, username, created_at, preferences FROM readers WHERE id = ?').get(id.trim());
+    const row = await db.get('SELECT id, username, created_at, preferences FROM readers WHERE id = ?', id.trim());
     if (!row || typeof row !== 'object' || !row.id) return undefined;
     return row;
   } catch (err) {
@@ -242,12 +262,12 @@ export function findUserById(id) {
   }
 }
 
-export function createUser(username, password) {
+export async function createUser(username, password) {
   if (!username || typeof username !== 'string') {
     throw new Error('Invalid username');
   }
   const clean = username.trim().toLowerCase();
-  const existing = findUserByUsername(clean);
+  const existing = await findUserByUsername(clean);
   if (existing) {
     throw new Error('Username already taken');
   }
@@ -257,24 +277,40 @@ export function createUser(username, password) {
   const now = new Date().toISOString();
   const defaultPrefs = JSON.stringify({ theme: 'dark', timezone: 'Asia/Kolkata' });
 
-  db.prepare(`
-    INSERT INTO readers (id, username, password_hash, created_at, updated_at, preferences)
-    VALUES (?, ?, ?, ?, ?, ?)
-  `).run(id, clean, passwordHash, now, now, defaultPrefs);
+  try {
+    await db.run(
+      `INSERT INTO readers (id, username, password_hash, created_at, updated_at, preferences)
+       VALUES (?, ?, ?, ?, ?, ?)`,
+      id,
+      clean,
+      passwordHash,
+      now,
+      now,
+      defaultPrefs
+    );
+  } catch (err) {
+    if (String(err?.message || '').includes('UNIQUE')) {
+      throw new Error('Username already taken');
+    }
+    throw err;
+  }
 
   return { id, username: clean, created_at: now, preferences: defaultPrefs };
 }
 
-export function deleteUserAccount(userId) {
+export async function deleteUserAccount(userId) {
   // Cascades to sessions and progress via foreign keys
-  db.prepare('DELETE FROM readers WHERE id = ?').run(userId);
+  await db.run('DELETE FROM readers WHERE id = ?', userId);
 }
 
-export function exportUserData(userId) {
-  const user = findUserById(userId);
+export async function exportUserData(userId) {
+  const user = await findUserById(userId);
   if (!user) return null;
 
-  const progress = db.prepare('SELECT post_id, type, timestamp, tz, created_at FROM reader_progress WHERE user_id = ?').all(userId);
+  const progress = await db.all(
+    'SELECT post_id, type, timestamp, tz, created_at FROM reader_progress WHERE user_id = ?',
+    userId
+  );
 
   return {
     user: {
