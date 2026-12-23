@@ -5260,5 +5260,71 @@
       "path": "archive/2026-12-23_0449_radar_20261223_0449.md"
     },
     "skipped_reason": null
+  },
+  {
+    "id": "radar_20261223_0924",
+    "timestamp": "2026-12-23T09:23:42.238904+00:00",
+    "track": "Systems",
+    "title": "Sched-Ext and Proxy Execution in Operating Systems",
+    "subtitle": "Understanding how extensible kernel schedulers manage thread priority inversion and execution delegation.",
+    "summary": "The Linux kernel 7.4 release introduces support for lazy preemption and proxy execution within sched-ext schedulers. Operating system schedulers allocate CPU time slices to runnable threads based on policies, but priority inversions occur when a high-priority thread waits for a resource held by a low-priority thread. Proxy execution allows the scheduler to temporarily boost or lend execution properties to the thread holding the resource, preventing bottlenecks in extensible scheduling frameworks.",
+    "source": {
+      "title": "The 7.4 kernel has been released",
+      "url": "https://lwn.net/Articles/1115143",
+      "domain": "lwn.net",
+      "fetched_at": "2026-12-23T09:24:07.272736+00:00"
+    },
+    "references": [],
+    "source_count": 1,
+    "engine": "t2_rssfeeds (direct_http)",
+    "fallback_used": false,
+    "fallback_reason": null,
+    "attempts": [
+      {
+        "url": "https://mistral.ai/news/mistral-discovery/",
+        "domain": "mistral.ai",
+        "engine": "direct_http",
+        "chars": 12000,
+        "reject_reason": "grounding_failure: Quote hallucinated (not found in article text): 'In Discovery, we will build novel simulation metho...'"
+      },
+      {
+        "url": "https://blog.cloudflare.com/defending-against-ai-powered-cyber-attacks/",
+        "domain": "cloudflare.com",
+        "engine": "direct_http",
+        "chars": 12000,
+        "reject_reason": "grounding_failure: Quote hallucinated (not found in article text): 'By early December, we observed that multiple threa...'"
+      },
+      {
+        "url": "https://blog.cloudflare.com/open-sourcing-infire/",
+        "domain": "cloudflare.com",
+        "engine": "direct_http",
+        "chars": 12000,
+        "reject_reason": "grounding_failure: Quote too long (30 words > 25 max): 'Infire relies on Mooncake\u00e2\u20ac\u2122s Transfer Engine to t...'"
+      },
+      {
+        "url": "https://lwn.net/Articles/1114209/",
+        "domain": "lwn.net",
+        "engine": "direct_http",
+        "chars": 0,
+        "reject_reason": "scrape_failed"
+      },
+      {
+        "url": "https://lwn.net/Articles/1115143/",
+        "domain": "lwn.net",
+        "engine": "direct_http",
+        "chars": 863,
+        "reject_reason": null
+      }
+    ],
+    "telegram": {
+      "ok": true,
+      "message_id": 188,
+      "url": "https://t.me/csbites/188"
+    },
+    "git": {
+      "ok": true,
+      "path": "archive/2026-12-23_0924_radar_20261223_0924.md"
+    },
+    "skipped_reason": null
   }
 ]

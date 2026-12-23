@@ -136,3 +136,4 @@
 | 2026-11-30 12:41 | **Monday** | DSA Bite | [Mastering the Two-Pointer Technique](archive/2026-10-17_2150_day_01.md) | Content Bank |
 | 2026-12-01 05:20 | **Tuesday** | System Design 101 | [Caching Strategies: Cache-Aside vs Write-Through](archive/2026-10-19_0035_day_02.md) | Content Bank |
 | 2026-12-23 04:49 | **Wednesday** | systems | [Kernel-Level Packet Filtering Using eBPF Socket Filters](archive/2026-12-23_0449_radar_20261223_0449.md) | [cloudflare.com](https://blog.cloudflare.com/dos-protection-stun-turn) |
+| 2026-12-23 09:24 | **Wednesday** | Systems | [Sched-Ext and Proxy Execution in Operating Systems](archive/2026-12-23_0924_radar_20261223_0924.md) | [lwn.net](https://lwn.net/Articles/1115143) |

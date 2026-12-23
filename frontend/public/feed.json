@@ -1,6 +1,6 @@
 {
-  "total": 35,
-  "generated_at": "2026-12-23T05:15:10.859483+00:00",
+  "total": 36,
+  "generated_at": "2026-12-23T09:24:09.913529+00:00",
   "id_aliases": {
     "day_02": "day_02_202612010520",
     "day_01": "day_01_202611301241",
@@ -130,6 +130,36 @@
     "day_01_202610112221": "day_01_202611301241"
   },
   "posts": [
+    {
+      "id": "radar_20261223_0924",
+      "date": "2026-12-23T09:23:42.238904+00:00",
+      "track": "Systems",
+      "title": "Sched-Ext and Proxy Execution in Operating Systems",
+      "subtitle": "Understanding how extensible kernel schedulers manage thread priority inversion and execution delegation.",
+      "summary": "The Linux kernel 7.4 release introduces support for lazy preemption and proxy execution within sched-ext schedulers. Operating system schedulers allocate CPU time slices to runnable threads based on policies, but priority inversions occur when a high-priority thread waits for a resource held by a low-priority thread. Proxy execution allows the scheduler to temporarily boost or lend execution properties to the thread holding the resource, preventing bottlenecks in extensible scheduling frameworks.",
+      "key_points": [
+        "Extensible scheduling frameworks (sched-ext) allow implementing custom CPU scheduling policies in BPF without recompiling the core kernel.",
+        "Proxy execution addresses priority inversion by letting a blocked high-priority task delegate execution context to the resource owner.",
+        "Lazy preemption defers context switches until safety points or explicit preemption checks to minimize unnecessary scheduler overhead."
+      ],
+      "code_snippet": "def proxy_execution_sched(high_priority_task, low_priority_task, shared_resource):\n    if high_priority_task.is_waiting_for(shared_resource):\n        holder = shared_resource.current_owner\n        if holder.priority < high_priority_task.priority:\n            # Temporarily elevate holder priority to prevent inversion\n            holder.effective_priority = high_priority_task.priority\n            schedule_on_cpu(holder)\n",
+      "complexity": {
+        "time_or_memory": "O(1) scheduling decision overhead per thread state transition",
+        "paradigm": "Operating Systems & Concurrency Control"
+      },
+      "interview_tip": "Be prepared to explain priority inversion and how priority inheritance or proxy execution solves it in real-time operating systems.",
+      "source": {
+        "title": "The 7.4 kernel has been released",
+        "url": "https://lwn.net/Articles/1115143",
+        "domain": "lwn.net",
+        "fetched_at": "2026-12-23T09:24:07.272736+00:00"
+      },
+      "references": [],
+      "source_count": 1,
+      "telegram_url": "https://t.me/csbites/188",
+      "archive_url": "https://github.com/akshithaaballal/bitbytes/blob/main/automation/archive/2026-12-23_0924_radar_20261223_0924.md",
+      "read_minutes": 1
+    },
     {
       "id": "radar_20261223_0449",
       "date": "2026-12-23T04:49:36.566742+00:00",
@@ -891,7 +921,7 @@
       ],
       "source_count": 1,
       "telegram_url": "https://t.me/csbites/182",
-      "archive_url": "https://github.com/akshithaaballal/bitbytes/blob/main/automation/archive/2026-10-25_0528_day_02.md",
+      "archive_url": "https://github.com/akshithaaballal/bitbytes/blob/main/automation/archive/2026-10-15_2324_day_02.md",
       "read_minutes": 1
     },
     {
@@ -921,7 +951,7 @@
       ],
       "source_count": 1,
       "telegram_url": "https://t.me/csbites/178",
-      "archive_url": "https://github.com/akshithaaballal/bitbytes/blob/main/automation/archive/2026-10-25_0039_day_01.md",
+      "archive_url": "https://github.com/akshithaaballal/bitbytes/blob/main/automation/archive/2026-10-17_2150_day_01.md",
       "read_minutes": 1
     },
     {
@@ -947,7 +977,7 @@
       "references": [],
       "source_count": 1,
       "telegram_url": "https://t.me/csbites/176",
-      "archive_url": "https://github.com/akshithaaballal/bitbytes/blob/main/automation/archive/2026-10-24_2205_day_07.md",
+      "archive_url": "https://github.com/akshithaaballal/bitbytes/blob/main/automation/archive/2026-10-22_1412_day_07.md",
       "read_minutes": 1
     },
     {
@@ -978,7 +1008,7 @@
       ],
       "source_count": 1,
       "telegram_url": "https://t.me/csbites/174",
-      "archive_url": "https://github.com/akshithaaballal/bitbytes/blob/main/automation/archive/2026-10-24_1908_day_06.md",
+      "archive_url": "https://github.com/akshithaaballal/bitbytes/blob/main/automation/archive/2026-10-12_1222_day_06.md",
       "read_minutes": 1
     },
     {
@@ -1043,7 +1073,7 @@
       ],
       "source_count": 1,
       "telegram_url": "https://t.me/csbites/166",
-      "archive_url": "https://github.com/akshithaaballal/bitbytes/blob/main/automation/archive/2026-10-24_1219_day_04.md",
+      "archive_url": "https://github.com/akshithaaballal/bitbytes/blob/main/automation/archive/2026-10-19_1129_day_04.md",
       "read_minutes": 1
     },
     {
@@ -1074,7 +1104,7 @@
       ],
       "source_count": 1,
       "telegram_url": "https://t.me/csbites/164",
-      "archive_url": "https://github.com/akshithaaballal/bitbytes/blob/main/automation/archive/2026-10-24_0742_day_03.md",
+      "archive_url": "https://github.com/akshithaaballal/bitbytes/blob/main/automation/archive/2026-10-16_0206_day_03.md",
       "read_minutes": 1
     },
     {
