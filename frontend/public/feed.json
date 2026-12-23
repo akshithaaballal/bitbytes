@@ -1,6 +1,6 @@
 {
-  "total": 14,
-  "generated_at": "2026-12-22T20:38:22.702202+00:00",
+  "total": 15,
+  "generated_at": "2026-12-23T04:49:56.394654+00:00",
   "id_aliases": {
     "day_02": "day_02_202612010520",
     "day_01": "day_01_202611301241",
@@ -130,6 +130,36 @@
     "day_01_202610112221": "day_01_202611301241"
   },
   "posts": [
+    {
+      "id": "radar_20261223_0449",
+      "date": "2026-12-23T04:49:36.566742+00:00",
+      "track": "systems",
+      "title": "Kernel-Level Packet Filtering Using eBPF Socket Filters",
+      "subtitle": "How low-level kernel hooks defend edge networks against UDP floods without adding user-space latency.",
+      "summary": "As you might have heard, Cloudflare implemented a protocol-specific eBPF socket filter to protect its real-time STUN and TURN infrastructure from UDP floods without impacting legitimate traffic. So what is Kernel-Level Packet Filtering Using eBPF Socket Filters? It is a technique that executes sandboxed bytecode directly inside the operating system kernel right after network routing, allowing systems to validate or drop malformed packets before they consume user-space resources. This eliminates unnecessary context switches and prevents shared global rate-limit bottlenecks from starving legitimate concurrent users.",
+      "key_points": [
+        "Positioning eBPF filters at the socket layer rather than pre-routing XDP avoids running heavy validation logic on every single interface packet while still catching malicious traffic early.",
+        "Stateless protocols like STUN can be validated via header inspection against RFC specifications, whereas stateful protocols like TURN require verifying that packets map to an active session allocation.",
+        "A key trade-off of kernel-level filtering is balancing deep packet inspection complexity against execution time limits enforced by the eBPF verifier to prevent kernel panics or CPU starvation."
+      ],
+      "code_snippet": "from bpfcc import BPF\n\nprog = \"\"\"\nint socket_filter_prog(struct __sk_buff *skb) {\n    // Inspect incoming packet headers at the socket level\n    // Return 0 to drop the packet, or the packet length to let it pass\n    return 0;\n}\n\"\"\"\nb = BPF(text=prog)\n",
+      "complexity": {
+        "time_or_memory": "O(1) time complexity per packet inspected within strict kernel instruction limits",
+        "paradigm": "Kernel-Space Event-Driven Packet Filtering"
+      },
+      "interview_tip": "Be prepared to explain when to use XDP vs. socket-level BPF hooks. XDP runs earliest at the NIC driver level for maximum throughput but lacks routing context, whereas socket filters execute post-routing, granting access to socket state at the expense of a later drop point.",
+      "source": {
+        "title": "How we built UDP flood protection for Cloudflare Realtime",
+        "url": "https://blog.cloudflare.com/dos-protection-stun-turn",
+        "domain": "cloudflare.com",
+        "fetched_at": "2026-12-23T04:49:53.197714+00:00"
+      },
+      "references": [],
+      "source_count": 1,
+      "telegram_url": "https://t.me/csbites/186",
+      "archive_url": "https://github.com/akshithaaballal/bitbytes/blob/main/automation/archive/2026-12-23_0449_radar_20261223_0449.md",
+      "read_minutes": 1
+    },
     {
       "id": "day_02_202612010520",
       "date": "2026-12-01T05:20:38.326826+00:00",

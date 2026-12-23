@@ -135,3 +135,4 @@
 | 2026-11-29 21:58 | **Sunday** | Weekly Recap & Puzzle | [Weekly Challenge: The 25 Horses Puzzle](archive/2026-10-17_1948_day_07.md) | Content Bank |
 | 2026-11-30 12:41 | **Monday** | DSA Bite | [Mastering the Two-Pointer Technique](archive/2026-10-17_2150_day_01.md) | Content Bank |
 | 2026-12-01 05:20 | **Tuesday** | System Design 101 | [Caching Strategies: Cache-Aside vs Write-Through](archive/2026-10-19_0035_day_02.md) | Content Bank |
+| 2026-12-23 04:49 | **Wednesday** | systems | [Kernel-Level Packet Filtering Using eBPF Socket Filters](archive/2026-12-23_0449_radar_20261223_0449.md) | [cloudflare.com](https://blog.cloudflare.com/dos-protection-stun-turn) |

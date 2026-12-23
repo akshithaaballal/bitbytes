@@ -5190,5 +5190,50 @@
         "reject_reason": "api_failure: No LLM API key configured (GEMINI_API_KEY/OPENAI_API_KEY)"
       }
     ]
+  },
+  {
+    "id": "radar_20261223_0449",
+    "timestamp": "2026-12-23T04:49:36.566742+00:00",
+    "track": "systems",
+    "title": "Kernel-Level Packet Filtering Using eBPF Socket Filters",
+    "subtitle": "How low-level kernel hooks defend edge networks against UDP floods without adding user-space latency.",
+    "summary": "As you might have heard, Cloudflare implemented a protocol-specific eBPF socket filter to protect its real-time STUN and TURN infrastructure from UDP floods without impacting legitimate traffic. So what is Kernel-Level Packet Filtering Using eBPF Socket Filters? It is a technique that executes sandboxed bytecode directly inside the operating system kernel right after network routing, allowing systems to validate or drop malformed packets before they consume user-space resources. This eliminates unnecessary context switches and prevents shared global rate-limit bottlenecks from starving legitimate concurrent users.",
+    "source": {
+      "title": "How we built UDP flood protection for Cloudflare Realtime",
+      "url": "https://blog.cloudflare.com/dos-protection-stun-turn",
+      "domain": "cloudflare.com",
+      "fetched_at": "2026-12-23T04:49:53.197714+00:00"
+    },
+    "references": [],
+    "source_count": 1,
+    "engine": "t2_rssfeeds (direct_http)",
+    "fallback_used": false,
+    "fallback_reason": null,
+    "attempts": [
+      {
+        "url": "https://mistral.ai/news/mistral-discovery/",
+        "domain": "mistral.ai",
+        "engine": "direct_http",
+        "chars": 12000,
+        "reject_reason": "grounding_failure: Quote hallucinated (not found in article text): 'In Discovery, we will build novel simulation metho...'"
+      },
+      {
+        "url": "https://blog.cloudflare.com/dos-protection-stun-turn/",
+        "domain": "cloudflare.com",
+        "engine": "direct_http",
+        "chars": 12000,
+        "reject_reason": null
+      }
+    ],
+    "telegram": {
+      "ok": true,
+      "message_id": 186,
+      "url": "https://t.me/csbites/186"
+    },
+    "git": {
+      "ok": true,
+      "path": "archive/2026-12-23_0449_radar_20261223_0449.md"
+    },
+    "skipped_reason": null
   }
 ]
