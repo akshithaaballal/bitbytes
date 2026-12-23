@@ -1,6 +1,6 @@
 {
-  "total": 36,
-  "generated_at": "2026-12-23T09:24:09.913529+00:00",
+  "total": 37,
+  "generated_at": "2026-12-23T20:23:40.283115+00:00",
   "id_aliases": {
     "day_02": "day_02_202612010520",
     "day_01": "day_01_202611301241",
@@ -130,6 +130,36 @@
     "day_01_202610112221": "day_01_202611301241"
   },
   "posts": [
+    {
+      "id": "radar_20261223_2023",
+      "date": "2026-12-23T20:20:24.077995+00:00",
+      "track": "Cybersecurity",
+      "title": "Agentic Offensive Frameworks and Adaptive Exploitation",
+      "subtitle": "Automating the Cyberattack Lifecycle with AI Agents",
+      "summary": "The article reports a 3,000% surge in incident response calls driven by threat actors using Agentic Offensive Frameworks (AOFs) to automate cyberattacks. These frameworks utilize autonomous AI agents to interpret system feedback, such as HTTP error codes, as a reinforcement signal to iteratively refine attack payloads. By chaining logic flaws like Broken Object Level Authorization (BOLA), AOFs can autonomously navigate complex authentication flows and exfiltrate data without human intervention.",
+      "key_points": [
+        "Feedback-Driven Payload Refinement: AOFs analyze server responses (e.g., 415 Unsupported Media Type) to iteratively correct request headers and body structures until a successful execution (200 OK) or a backend crash (500) is achieved.",
+        "Automated Vulnerability Chaining: Agents can link disparate minor flaws, such as using a CSRF token from a legacy endpoint to maintain a 'half-authenticated' state while brute-forcing sequential IDs in a BOLA attack.",
+        "Identity and Origin Obfuscation: To bypass rate limits and Browser Integrity Checks, AOFs dynamically rotate TLS fingerprints (JA4), User-Agent strings, and route traffic through serverless relays or Tor exit nodes."
+      ],
+      "code_snippet": "def agent_exploit(target_url, data):\n    headers = {'User-Agent': 'Bot/1.0'}\n    for _ in range(10): # Max adaptation steps\n        resp = session.post(target_url, json=data, headers=headers)\n        if resp.status_code == 200: return 'Success'\n        if resp.status_code == 403: # WAF Blocked\n            headers['User-Agent'] = 'Mozilla/5.0 (Chrome/120.0)'\n        elif resp.status_code == 415: # Media Mismatch\n            headers['Content-Type'] = 'application/json'\n        elif resp.status_code == 400: # Schema Error\n            data.update({'userId': 'admin_id'})",
+      "complexity": {
+        "time_or_memory": "O(N) iterations per attack vector",
+        "paradigm": "Autonomous Agents / Reinforcement Learning"
+      },
+      "interview_tip": "Explain the difference between signature-based WAFs, which look for known patterns like SQL injection strings, and anomaly-based WAFs, which detect deviations from a baseline behavior to catch adaptive AI agents.",
+      "source": {
+        "title": "Lessons from the\u00a0front lines: Defending against AI-powered cyber attacks",
+        "url": "https://blog.cloudflare.com/defending-against-ai-powered-cyber-attacks",
+        "domain": "cloudflare.com",
+        "fetched_at": "2026-12-23T20:23:37.832167+00:00"
+      },
+      "references": [],
+      "source_count": 1,
+      "telegram_url": "https://t.me/csbites/190",
+      "archive_url": "https://github.com/akshithaaballal/bitbytes/blob/main/automation/archive/2026-12-23_2023_radar_20261223_2023.md",
+      "read_minutes": 1
+    },
     {
       "id": "radar_20261223_0924",
       "date": "2026-12-23T09:23:42.238904+00:00",

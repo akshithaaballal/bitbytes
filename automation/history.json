@@ -5326,5 +5326,43 @@
       "path": "archive/2026-12-23_0924_radar_20261223_0924.md"
     },
     "skipped_reason": null
+  },
+  {
+    "id": "radar_20261223_2023",
+    "timestamp": "2026-12-23T20:20:24.077995+00:00",
+    "track": "Cybersecurity",
+    "title": "Agentic Offensive Frameworks and Adaptive Exploitation",
+    "subtitle": "Automating the Cyberattack Lifecycle with AI Agents",
+    "summary": "The article reports a 3,000% surge in incident response calls driven by threat actors using Agentic Offensive Frameworks (AOFs) to automate cyberattacks. These frameworks utilize autonomous AI agents to interpret system feedback, such as HTTP error codes, as a reinforcement signal to iteratively refine attack payloads. By chaining logic flaws like Broken Object Level Authorization (BOLA), AOFs can autonomously navigate complex authentication flows and exfiltrate data without human intervention.",
+    "source": {
+      "title": "Lessons from the\u00a0front lines: Defending against AI-powered cyber attacks",
+      "url": "https://blog.cloudflare.com/defending-against-ai-powered-cyber-attacks",
+      "domain": "cloudflare.com",
+      "fetched_at": "2026-12-23T20:23:37.832167+00:00"
+    },
+    "references": [],
+    "source_count": 1,
+    "engine": "t2_rssfeeds (direct_http)",
+    "fallback_used": false,
+    "fallback_reason": null,
+    "attempts": [
+      {
+        "url": "https://blog.cloudflare.com/defending-against-ai-powered-cyber-attacks/",
+        "domain": "cloudflare.com",
+        "engine": "direct_http",
+        "chars": 12000,
+        "reject_reason": null
+      }
+    ],
+    "telegram": {
+      "ok": true,
+      "message_id": 190,
+      "url": "https://t.me/csbites/190"
+    },
+    "git": {
+      "ok": true,
+      "path": "archive/2026-12-23_2023_radar_20261223_2023.md"
+    },
+    "skipped_reason": null
   }
 ]
