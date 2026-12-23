@@ -26,6 +26,7 @@ export default function ProfileView({
   onLogout,
   onDeleteAccount,
   onSelectPost,
+  onOpenCollection,
 }) {
   const percentRead = Math.min(100, Math.round((readCount / Math.max(1, totalBites)) * 100));
   const [showAvatarPicker, setShowAvatarPicker] = useState(false);
@@ -134,29 +135,44 @@ export default function ProfileView({
             <span className="metric-label">Daily Streak</span>
           </div>
 
-          <div className="metric-box">
+          <button
+            type="button"
+            className="metric-box metric-box-btn"
+            onClick={() => onOpenCollection?.('read')}
+            aria-label={`View ${readCount} read bites`}
+          >
             <span className="metric-icon">
               <i className="fa-solid fa-book-open theme-icon" aria-hidden="true"></i>
             </span>
             <span className="metric-val">{readCount}</span>
             <span className="metric-label">Bites Read</span>
-          </div>
+          </button>
 
-          <div className="metric-box">
+          <button
+            type="button"
+            className="metric-box metric-box-btn"
+            onClick={() => onOpenCollection?.('saved')}
+            aria-label={`View ${savedCount} saved bites`}
+          >
             <span className="metric-icon">
               <i className="fa-regular fa-bookmark theme-icon" aria-hidden="true"></i>
             </span>
             <span className="metric-val">{savedCount}</span>
             <span className="metric-label">Saved</span>
-          </div>
+          </button>
 
-          <div className="metric-box">
+          <button
+            type="button"
+            className="metric-box metric-box-btn"
+            onClick={() => onOpenCollection?.('liked')}
+            aria-label={`View ${likedCount} liked bites`}
+          >
             <span className="metric-icon">
               <i className="fa-regular fa-heart theme-icon" aria-hidden="true"></i>
             </span>
             <span className="metric-val">{likedCount}</span>
             <span className="metric-label">Liked</span>
-          </div>
+          </button>
         </div>
 
         {/* Reading Progress Bar */}

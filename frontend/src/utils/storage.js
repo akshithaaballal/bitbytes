@@ -10,6 +10,7 @@ export const STORAGE_KEYS = {
   SAVES: 'bitbytes_saved_posts',
   READ_POSTS: 'bitbytes_read_posts',
   STREAK: 'bitbytes_streak_data',
+  STREAK_CELEBRATED_DATE: 'bitbytes_streak_celebrated_date',
   THEME: 'bitbytes_theme_mode',
   AVATAR: 'bitbytes_reader_avatar',
   OWNER: 'bitbytes_storage_owner',
@@ -181,6 +182,7 @@ export function clearReaderAccountData() {
     localStorage.removeItem(STORAGE_KEYS.SAVES);
     localStorage.removeItem(STORAGE_KEYS.READ_POSTS);
     localStorage.removeItem(STORAGE_KEYS.STREAK);
+    localStorage.removeItem(STORAGE_KEYS.STREAK_CELEBRATED_DATE);
     localStorage.removeItem(STORAGE_KEYS.GUEST_ACTIVITY);
     localStorage.removeItem(STORAGE_KEYS.QUEUE);
     for (const k of LEGACY_KEYS) {
@@ -317,6 +319,21 @@ export function getStreakData() {
 
 export function setStreakDataFromServer(count, lastDate = '') {
   safeSet(STORAGE_KEYS.STREAK, { count: Number(count) || 0, lastDate });
+}
+
+export function getCelebratedStreakDate() {
+  try {
+    return localStorage.getItem(STORAGE_KEYS.STREAK_CELEBRATED_DATE) || '';
+  } catch {
+    return '';
+  }
+}
+
+export function markStreakCelebratedToday(dateStr = toLocalDateString()) {
+  if (isDemoMode() || !dateStr) return;
+  try {
+    localStorage.setItem(STORAGE_KEYS.STREAK_CELEBRATED_DATE, dateStr);
+  } catch {}
 }
 
 // THEME

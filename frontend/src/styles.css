@@ -2379,6 +2379,53 @@ button:focus-visible, a:focus-visible, input:focus-visible {
   padding: 12px 0 24px;
 }
 
+.saved-section-tabs {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.saved-section-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background-color: var(--bg-surface);
+  color: var(--text-secondary);
+  border: var(--border-width) solid var(--border);
+  box-shadow: var(--shadow-sm);
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  min-height: 38px;
+  transition: all 150ms cubic-bezier(0.2, 0.8, 0.4, 1);
+}
+
+.saved-section-pill:hover {
+  background-color: var(--bg-surface-secondary);
+  color: var(--text-primary);
+  transform: translateY(-1px);
+}
+
+.saved-section-pill.is-active {
+  background-color: var(--accent);
+  color: var(--accent-contrast);
+  box-shadow: var(--shadow-offset);
+}
+
+.saved-pill-count {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background-color: rgba(0, 0, 0, 0.08);
+}
+
+[data-theme='dark'] .saved-section-pill:not(.is-active) .saved-pill-count {
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
 .saved-header-banner {
   display: flex;
   justify-content: space-between;
@@ -2595,6 +2642,17 @@ button:focus-visible, a:focus-visible, input:focus-visible {
   text-align: center;
   gap: 4px;
   box-shadow: var(--shadow-sm);
+}
+
+.metric-box-btn {
+  cursor: pointer;
+  transition: transform 140ms ease, box-shadow 140ms ease, border-color 140ms ease;
+}
+
+.metric-box-btn:hover {
+  transform: translateY(-1px);
+  border-color: var(--border);
+  box-shadow: var(--shadow-offset);
 }
 
 .metric-icon {
@@ -4157,6 +4215,249 @@ button:focus-visible, a:focus-visible, input:focus-visible {
   padding: 4px;
   border: var(--border-width) solid var(--border);
   box-shadow: var(--shadow-sm);
+}
+
+/* ==========================================================================
+   Day 2+ Streak Counter Celebration Widget (Dribbble Gamified Widget)
+   ========================================================================== */
+.streak-celebration-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  background-color: rgba(24, 23, 21, 0.56);
+  backdrop-filter: blur(5px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  animation: streakBackdropFadeIn 220ms ease-out forwards;
+}
+
+.streak-celebration-card {
+  position: relative;
+  width: min(352px, calc(100vw - 32px));
+  height: 226px;
+  border-radius: 28px;
+  background: linear-gradient(218deg, #FF3D00 0%, #FF6B00 56%, #FFA400 100%);
+  box-shadow:
+    0 24px 48px -12px rgba(255, 78, 0, 0.42),
+    0 12px 24px rgba(0, 0, 0, 0.22);
+  padding: 28px 26px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  color: #FFFFFF;
+  animation: streakCardEnter 320ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.streak-celebration-left {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  max-width: 64%;
+}
+
+.streak-counter-stage {
+  position: relative;
+  height: 68px;
+  display: flex;
+  align-items: center;
+}
+
+.streak-odometer-window {
+  height: 68px;
+  overflow: hidden;
+  position: relative;
+  z-index: 2;
+}
+
+.streak-odometer-reel {
+  display: flex;
+  flex-direction: column;
+  transition: transform 700ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.streak-odometer-digit {
+  height: 68px;
+  line-height: 68px;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 62px;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  color: #FFFFFF;
+  font-variant-numeric: tabular-nums;
+  user-select: none;
+}
+
+.streak-number-burst {
+  position: absolute;
+  top: 50%;
+  left: 20px;
+  width: 96px;
+  height: 96px;
+  transform: translate(-50%, -50%) scale(0.45);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.streak-celebration-card.is-settled .streak-number-burst {
+  animation: streakBurstRing 520ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.streak-celebration-label {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 20px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.96);
+  margin: 2px 0 16px;
+  letter-spacing: -0.01em;
+}
+
+.streak-celebration-cta {
+  padding: 10px 26px;
+  border-radius: 999px;
+  background-color: #FFFFFF;
+  color: #FF4D00;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  box-shadow: 0 8px 18px rgba(154, 42, 0, 0.24);
+  opacity: 0;
+  transform: translateY(10px) scale(0.92);
+  pointer-events: none;
+  transition:
+    opacity 280ms ease-out 140ms,
+    transform 340ms cubic-bezier(0.34, 1.56, 0.64, 1) 140ms,
+    box-shadow 160ms ease;
+}
+
+.streak-celebration-card.is-settled .streak-celebration-cta {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  pointer-events: auto;
+}
+
+.streak-celebration-cta:hover {
+  transform: translateY(-1px) scale(1.03);
+  box-shadow: 0 10px 22px rgba(154, 42, 0, 0.32);
+}
+
+.streak-celebration-cta:focus-visible {
+  outline: 2px solid #FFFFFF;
+  outline-offset: 3px;
+}
+
+.streak-flame-svg {
+  position: absolute;
+  right: -12px;
+  bottom: -14px;
+  width: 158px;
+  height: 174px;
+  z-index: 2;
+  pointer-events: none;
+  filter: drop-shadow(0 0 14px rgba(255, 250, 240, 0.5));
+  opacity: 0;
+  transform: translateY(42px) scale(0.68);
+  transform-origin: 70% 100%;
+  transition:
+    opacity 320ms ease-out,
+    transform 460ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.streak-celebration-card.is-settled .streak-flame-svg {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.streak-sparkles-svg {
+  position: absolute;
+  top: 8px;
+  right: 46px;
+  width: 122px;
+  height: 104px;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0;
+}
+
+.streak-sparkles-svg .sparkle-rays {
+  stroke: rgba(255, 250, 240, 0.85);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+}
+
+.streak-sparkles-svg .sparkle-dots {
+  fill: rgba(255, 250, 240, 0.9);
+}
+
+.streak-celebration-card.is-settled .streak-sparkles-svg {
+  animation: streakSparklesPop 720ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes streakBackdropFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes streakCardEnter {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes streakBurstRing {
+  0% {
+    opacity: 0.95;
+    transform: translate(-50%, -50%) scale(0.45) rotate(-12deg);
+  }
+  65% {
+    opacity: 0.85;
+    transform: translate(-50%, -50%) scale(1.08) rotate(8deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(1.32) rotate(14deg);
+  }
+}
+
+@keyframes streakSparklesPop {
+  0% {
+    opacity: 0;
+    transform: scale(0.4) rotate(-8deg);
+  }
+  45% {
+    opacity: 1;
+    transform: scale(1.06) rotate(4deg);
+  }
+  100% {
+    opacity: 0.55;
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .streak-celebration-backdrop,
+  .streak-celebration-card,
+  .streak-celebration-card.is-settled .streak-number-burst,
+  .streak-celebration-card.is-settled .streak-sparkles-svg {
+    animation: none !important;
+  }
+
+  .streak-odometer-reel,
+  .streak-celebration-cta,
+  .streak-flame-svg {
+    transition: none !important;
+  }
 }
 
 

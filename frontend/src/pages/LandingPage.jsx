@@ -9,6 +9,9 @@ import {
   getReadPostIds,
   markPostAsRead,
   getStreakData,
+  getCelebratedStreakDate,
+  markStreakCelebratedToday,
+  toLocalDateString,
   getStoredTheme,
   setStoredTheme,
   getStoredAvatar,
@@ -30,6 +33,7 @@ import ProfileView from '../components/ProfileView.jsx';
 import BottomTabBar from '../components/BottomTabBar.jsx';
 import { DesktopLeftRail, DesktopRightSidebar } from '../components/DesktopNavAndSidebar.jsx';
 import PostDetailModal from '../components/PostDetailModal.jsx';
+import StreakCelebrationModal from '../components/StreakCelebrationModal.jsx';
 
 const INITIAL_PAGE_SIZE = 8;
 const PAGE_STEP = 8;
@@ -46,6 +50,7 @@ export default function LandingPage({
   const [idAliases, setIdAliases] = useState({});
   const [feedLoading, setFeedLoading] = useState(true);
   const [activeTab, setActiveTab] = useState('feed');
+  const [savedSection, setSavedSection] = useState('saved');
   const [visibleCount, setVisibleCount] = useState(INITIAL_PAGE_SIZE);
 
   const demoMode = useMemo(() => checkDemoMode(), []);
@@ -69,6 +74,8 @@ export default function LandingPage({
   const [activePostId, setActivePostId] = useState(() => {
     return window.location.hash.startsWith('#p/') ? window.location.hash.slice(3) : null;
   });
+  const [celebratingStreakCount, setCelebratingStreakCount] = useState(null);
+  const demoCelebratedRef = useRef(false);
 
   const loadMoreSentinelRef = useRef(null);
 
@@ -157,6 +164,26 @@ export default function LandingPage({
     };
   }, []);
 
+  // Show the streak celebration animation from the second day onwards when returning
+  useEffect(() => {
+    if (demoProgress && demoProgress.currentStreak >= 2) {
+      if (!demoCelebratedRef.current) {
+        demoCelebratedRef.current = true;
+        setCelebratingStreakCount(demoProgress.currentStreak);
+      }
+      return;
+    }
+
+    const activeCount = Number(streakData?.count) || 0;
+    if (activeCount < 2) return;
+
+    const todayStr = toLocalDateString();
+    if (getCelebratedStreakDate() !== todayStr) {
+      markStreakCelebratedToday(todayStr);
+      setCelebratingStreakCount(activeCount);
+    }
+  }, [demoProgress, streakData?.count]);
+
   // Infinite scroll intersection observer for vertical feed
   useEffect(() => {
     if (activeTab !== 'feed') return;
@@ -220,10 +247,22 @@ export default function LandingPage({
     );
   }, [activePostId, feedPosts, idAliases]);
 
-  // Saved posts list
+  // Saved, Liked, and Read posts lists
   const savedPosts = useMemo(() => {
     return feedPosts.filter((p) => canonicalSavedSet.has(p.id));
   }, [feedPosts, canonicalSavedSet]);
+
+  const likedPosts = useMemo(() => {
+    return feedPosts.filter((p) => canonicalLikedSet.has(p.id));
+  }, [feedPosts, canonicalLikedSet]);
+
+  const readPosts = useMemo(() => {
+    const realReads = feedPosts.filter((p) => canonicalReadSet.has(p.id));
+    if (demoProgress && realReads.length === 0) {
+      return feedPosts.slice(0, Math.min(displayReadCount, feedPosts.length));
+    }
+    return realReads;
+  }, [feedPosts, canonicalReadSet, demoProgress, displayReadCount]);
 
   // Handlers for likes and saves (purely in-memory during ?demo=1)
   function handleToggleLike(postId) {
@@ -304,6 +343,12 @@ export default function LandingPage({
     if (window.location.hash.startsWith('#p/')) {
       window.location.hash = '';
     }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function handleOpenCollection(section = 'saved') {
+    setSavedSection(section);
+    setActiveTab('saved');
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
@@ -419,15 +464,19 @@ export default function LandingPage({
             />
           )}
 
-          {/* TAB 3: SAVED BOOKMARKS */}
+          {/* TAB 3: SAVED, LIKED & READ LIBRARY */}
           {activeTab === 'saved' && (
             <SavedView
+              activeSection={savedSection}
+              onSectionChange={setSavedSection}
               savedPosts={savedPosts}
+              likedPosts={likedPosts}
+              readPosts={readPosts}
               likedSet={canonicalLikedSet}
               savedSet={canonicalSavedSet}
               onToggleLike={handleToggleLike}
               onToggleSave={handleToggleSave}
-              onGoToFeed={() => setActiveTab('feed')}
+              onGoToFeed={handleGoHome}
             />
           )}
 
@@ -451,6 +500,7 @@ export default function LandingPage({
               onGoToOperator={onGoToOperator}
               onLogout={onLogout}
               onDeleteAccount={onDeleteAccount}
+              onOpenCollection={handleOpenCollection}
               onSelectPost={(id) => {
                 setActivePostId(id);
                 window.location.hash = `#p/${id}`;
@@ -494,6 +544,19 @@ export default function LandingPage({
           onClose={handleCloseModal}
           onToggleLike={handleToggleLike}
           onToggleSave={handleToggleSave}
+        />
+      )}
+
+      {/* Day 2+ Returning Streak Counter Celebration */}
+      {celebratingStreakCount && !modalPost && !activeStoryTrack && (
+        <StreakCelebrationModal
+          streakCount={celebratingStreakCount}
+          onClose={() => {
+            setCelebratingStreakCount(null);
+            if (!demoMode) {
+              markStreakCelebratedToday();
+            }
+          }}
         />
       )}
     </div>
