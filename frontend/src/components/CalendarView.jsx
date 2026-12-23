@@ -1,69 +1,26 @@
 import React, { useState, useEffect, useMemo, useRef } from 'react';
 import { getProgress } from '../services/readerAuth.js';
 import {
+  buildDecemberDemoProgress,
+  computeLongestStreak,
   getGuestActivityByDate,
   getReadPostIds,
   getUserTimeZone,
-  prevCalendarDay,
+  isDemoMode as checkDemoMode,
   toLocalDateString,
 } from '../utils/storage.js';
 import { getTrackConfig } from '../constants.js';
 
 const WEEKDAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
 
-function computeLongestStreak(activityByDate = {}, currentStreak = 0) {
-  const activeDates = Object.keys(activityByDate)
-    .filter((d) => /^\d{4}-\d{2}-\d{2}$/.test(d) && Number(activityByDate[d]) > 0)
-    .sort();
-  let best = 0;
-  let run = 0;
-  let prev = null;
-  for (const d of activeDates) {
-    if (prev && prevCalendarDay(d) === prev) {
-      run += 1;
-    } else {
-      run = 1;
-    }
-    if (run > best) best = run;
-    prev = d;
-  }
-  return Math.max(best, Number(currentStreak) || 0);
-}
-
-function buildDecemberDemoProgress(year, tz) {
-  const pad = (n) => `${year}-12-${String(n).padStart(2, '0')}`;
-  const activityByDate = {
-    [pad(2)]: 1,
-    [pad(3)]: 2,
-    [pad(5)]: 1,
-    [pad(8)]: 3,
-    [pad(9)]: 1,
-    [pad(12)]: 2,
-    [pad(14)]: 4,
-    [pad(18)]: 1,
-    [pad(19)]: 2,
-    [pad(20)]: 3,
-    [pad(21)]: 2,
-    [pad(22)]: 1,
-    [pad(23)]: 2,
-  };
-  const totalReads = Object.values(activityByDate).reduce((sum, n) => sum + n, 0);
-  const longestStreak = computeLongestStreak(activityByDate, 6);
-  return {
-    activityByDate,
-    readPostIds: [],
-    totalReads,
-    currentStreak: 6,
-    longestStreak,
-    preferences: { timezone: tz },
-  };
-}
-
-export default function CalendarView({ allPosts = [], onSelectPost, currentUser = null, streakData = { count: 0 } }) {
-  const isDemoMode = useMemo(() => {
-    if (typeof window === 'undefined') return false;
-    return new URLSearchParams(window.location.search).get('demo') === '1';
-  }, []);
+export default function CalendarView({
+  allPosts = [],
+  onSelectPost,
+  currentUser = null,
+  streakData = { count: 0 },
+  demoProgress = null,
+}) {
+  const isDemoMode = useMemo(() => Boolean(demoProgress) || checkDemoMode(), [demoProgress]);
 
   const [loading, setLoading] = useState(Boolean(currentUser) && !isDemoMode);
   const [progressData, setProgressData] = useState(null);
@@ -78,7 +35,7 @@ export default function CalendarView({ allPosts = [], onSelectPost, currentUser 
     if (isDemoMode) {
       // Purely in-memory December sample data: never write to storage or call the server
       const tz = getUserTimeZone();
-      setProgressData(buildDecemberDemoProgress(new Date().getFullYear(), tz));
+      setProgressData(demoProgress || buildDecemberDemoProgress(new Date().getFullYear(), tz));
       setLoading(false);
       return;
     }
@@ -113,7 +70,7 @@ export default function CalendarView({ allPosts = [], onSelectPost, currentUser 
         if (mounted) setLoading(false);
       });
     return () => { mounted = false; };
-  }, [currentUser, streakData?.count, isDemoMode]);
+  }, [currentUser, streakData?.count, isDemoMode, demoProgress]);
 
   const tz = progressData?.preferences?.timezone || 'Asia/Kolkata';
   const activityByDate = progressData?.activityByDate || {};
@@ -245,15 +202,21 @@ export default function CalendarView({ allPosts = [], onSelectPost, currentUser 
       {/* Metrics Banner */}
       <div className="calendar-metrics-strip">
         <div className="metric-box">
-          <span className="metric-num">🔥 {progressData?.currentStreak || 0}</span>
+          <span className="metric-num">
+            <i className="fa-solid fa-fire theme-icon" aria-hidden="true"></i> {progressData?.currentStreak || 0}
+          </span>
           <span className="metric-label">day streak</span>
         </div>
         <div className="metric-box">
-          <span className="metric-num">⚡ {progressData?.longestStreak || 0}</span>
+          <span className="metric-num">
+            <i className="fa-solid fa-burst theme-icon" aria-hidden="true"></i> {progressData?.longestStreak || 0}
+          </span>
           <span className="metric-label">longest streak</span>
         </div>
         <div className="metric-box">
-          <span className="metric-num">📚 {progressData?.totalReads || 0}</span>
+          <span className="metric-num">
+            <i className="fa-solid fa-circle-check theme-icon" aria-hidden="true"></i> {progressData?.totalReads || 0}
+          </span>
           <span className="metric-label">bites completed</span>
         </div>
       </div>

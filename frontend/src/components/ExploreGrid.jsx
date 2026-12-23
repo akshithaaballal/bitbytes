@@ -158,7 +158,11 @@ export default function ExploreGrid({
 
                 {/* Bottom Tile Meta */}
                 <div className="tile-bottom-bar">
-                  {isLiked && <span className="tile-heart-glyph">❤️</span>}
+                  {isLiked && (
+                    <span className="tile-heart-glyph">
+                      <i className="fa-solid fa-heart is-liked-heart" aria-hidden="true"></i>
+                    </span>
+                  )}
                   <span className="tile-read-time">{post.read_minutes || 1}m</span>
                 </div>
               </button>

@@ -14,6 +14,7 @@ import {
   setStreakDataFromServer,
   setStoredTheme,
   toLocalDateString,
+  isDemoMode,
 } from './storage.js';
 
 export const ACTIVITY_QUALIFYING_CRITERIA = 'Finishing a lesson (read event) or viewing a story slide';
@@ -34,6 +35,7 @@ function getQueue() {
 }
 
 function saveQueue(queue) {
+  if (isDemoMode()) return;
   try {
     localStorage.setItem(STORAGE_KEYS.QUEUE, JSON.stringify(queue));
   } catch {}
@@ -149,7 +151,7 @@ export async function flushBeforeLogout() {
  * - Replay pending events, fetch server progress, and notify UI to update without reload.
  */
 export async function initialSyncOnLogin(userId) {
-  if (!userId) return null;
+  if (!userId || isDemoMode()) return null;
   const targetOwner = `user:${userId}`;
   const prevOwner = getStorageOwner();
 

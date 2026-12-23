@@ -244,13 +244,14 @@ button:focus-visible, a:focus-visible, input:focus-visible {
   justify-content: center;
   width: 32px;
   height: 32px;
-  background-color: var(--accent);
+  background-color: #FFFFFF;
   color: var(--accent-contrast);
   font-weight: 700;
   font-size: 16px;
   border: var(--border-width) solid var(--border);
   box-shadow: var(--shadow-sm);
-  border-radius: 9px;
+  border-radius: 50%;
+  padding: 3px;
 }
 
 .brand-logo-text {
@@ -570,15 +571,16 @@ button:focus-visible, a:focus-visible, input:focus-visible {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 26px;
-  height: 26px;
-  background-color: var(--accent);
+  width: 28px;
+  height: 28px;
+  background-color: #FFFFFF;
   color: var(--accent-contrast);
   font-weight: 700;
   font-size: 14px;
   border: 1.5px solid var(--border);
-  border-radius: 8px;
+  border-radius: 50%;
   box-shadow: var(--shadow-sm);
+  padding: 2px;
 }
 
 .logo-text {
@@ -669,10 +671,12 @@ button:focus-visible, a:focus-visible, input:focus-visible {
   height: 68px;
   border-radius: 50%;
   border: 1.5px solid var(--border);
-  background-color: var(--bg-surface);
+  background-color: #FFFFFF;
   display: flex;
   align-items: center;
   justify-content: center;
+  overflow: hidden;
+  padding: 6px;
 }
 
 .profile-avatar-glyph {
@@ -1134,9 +1138,12 @@ button:focus-visible, a:focus-visible, input:focus-visible {
   width: 100%;
   height: 100%;
   border-radius: 50%;
+  background-color: #FFFFFF;
   display: flex;
   align-items: center;
   justify-content: center;
+  overflow: hidden;
+  padding: 2px;
   font-size: 14px;
 }
 
@@ -1701,6 +1708,22 @@ button:focus-visible, a:focus-visible, input:focus-visible {
 
 .btn-action-icon.active .action-icon-glyph {
   animation: heartSquish 250ms ease-out;
+}
+
+.theme-icon {
+  color: #000000;
+}
+
+[data-theme='dark'] .theme-icon {
+  color: #FFFFFF;
+}
+
+.btn-surprise-me .theme-icon {
+  color: var(--accent-contrast);
+}
+
+.is-liked-heart {
+  color: var(--danger);
 }
 
 @keyframes heartSquish {
@@ -3216,6 +3239,7 @@ button:focus-visible, a:focus-visible, input:focus-visible {
   .profile-avatar-inner {
     width: 44px;
     height: 44px;
+    padding: 4px;
   }
 
   .profile-avatar-glyph {
@@ -3680,17 +3704,20 @@ button:focus-visible, a:focus-visible, input:focus-visible {
   box-shadow: 0 0 0 2px var(--border) inset;
 }
 
-.calendar-day-btn.activity-level-0 {
+.calendar-day-btn.activity-level-0,
+.legend-cell.activity-level-0 {
   background: var(--bg-surface-secondary);
 }
 
-.calendar-day-btn.activity-level-1 {
+.calendar-day-btn.activity-level-1,
+.legend-cell.activity-level-1 {
   background: rgba(207, 239, 43, 0.35);
   color: var(--text-primary);
   font-weight: 600;
 }
 
-.calendar-day-btn.activity-level-3 {
+.calendar-day-btn.activity-level-3,
+.legend-cell.activity-level-3 {
   background: var(--accent);
   color: var(--accent-contrast);
   font-weight: 700;
@@ -3716,10 +3743,12 @@ button:focus-visible, a:focus-visible, input:focus-visible {
 }
 
 .legend-cell {
+  display: inline-block;
+  flex-shrink: 0;
   width: 12px;
   height: 12px;
   border-radius: 3px;
-  border: 1px solid var(--border-subtle);
+  border: 1px solid var(--border-light);
 }
 
 .calendar-day-detail-drawer {
@@ -3982,12 +4011,24 @@ button:focus-visible, a:focus-visible, input:focus-visible {
 .brand-logo-img {
   display: block;
   object-fit: contain;
+  border-radius: 50%;
+  background-color: #FFFFFF;
   flex-shrink: 0;
 }
 
+.post-avatar-inner .brand-logo-img,
 .profile-avatar-glyph.brand-logo-img {
-  width: 44px;
-  height: 44px;
+  width: 100%;
+  height: 100%;
+}
+
+.auth-badge-glyph.brand-logo-img {
+  width: 48px;
+  height: 48px;
+  margin: 0 auto 4px;
+  padding: 4px;
+  border: var(--border-width) solid var(--border);
+  box-shadow: var(--shadow-sm);
 }
 
 

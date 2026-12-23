@@ -12,6 +12,7 @@ export default function ProfileView({
   readCount = 0,
   savedCount = 0,
   likedCount = 0,
+  demoProgress = null,
   currentTheme = 'light',
   currentUser = null,
   onOpenAuth,
@@ -82,27 +83,33 @@ export default function ProfileView({
         {/* 4 Core Metrics */}
         <div className="visitor-metrics-grid">
           <div className="metric-box">
-            <span className="metric-icon">🔥</span>
+            <span className="metric-icon">
+              <i className="fa-solid fa-fire theme-icon" aria-hidden="true"></i>
+            </span>
             <span className="metric-val">{streakData.count ?? 0} Days</span>
             <span className="metric-label">Daily Streak</span>
           </div>
 
           <div className="metric-box">
-            <span className="metric-icon">📖</span>
+            <span className="metric-icon">
+              <i className="fa-solid fa-book-open theme-icon" aria-hidden="true"></i>
+            </span>
             <span className="metric-val">{readCount}</span>
             <span className="metric-label">Bites Read</span>
           </div>
 
           <div className="metric-box">
             <span className="metric-icon">
-              <i className="fa-regular fa-bookmark" aria-hidden="true"></i>
+              <i className="fa-regular fa-bookmark theme-icon" aria-hidden="true"></i>
             </span>
             <span className="metric-val">{savedCount}</span>
             <span className="metric-label">Saved</span>
           </div>
 
           <div className="metric-box">
-            <span className="metric-icon">❤️</span>
+            <span className="metric-icon">
+              <i className="fa-regular fa-heart theme-icon" aria-hidden="true"></i>
+            </span>
             <span className="metric-val">{likedCount}</span>
             <span className="metric-label">Liked</span>
           </div>
@@ -111,7 +118,9 @@ export default function ProfileView({
         {/* Reading Progress Bar */}
         <div className="reading-progress-wrap">
           <div className="progress-labels">
-            <span>Curriculum Progress</span>
+            <span>
+              <i className="fa-solid fa-bars-progress theme-icon" aria-hidden="true"></i> Curriculum Progress
+            </span>
             <strong className="progress-percent">{percentRead}% complete</strong>
           </div>
           <div className="progress-track-bar">
@@ -129,7 +138,7 @@ export default function ProfileView({
             className="btn-surprise-me"
             onClick={onSurpriseMe}
           >
-            🎲 Surprise Me (Random Bite)
+            <i className="fa-solid fa-dice theme-icon" aria-hidden="true"></i> Surprise Me (Random Bite)
           </button>
         </div>
       </div>
@@ -137,7 +146,13 @@ export default function ProfileView({
       {/* PHASE 4: Interactive Activity Calendar */}
       <div className="profile-calendar-section">
         <h3 className="section-title">Reading Activity & Streaks</h3>
-        <CalendarView allPosts={allPosts} onSelectPost={onSelectPost} currentUser={currentUser} streakData={streakData} />
+        <CalendarView
+          allPosts={allPosts}
+          onSelectPost={onSelectPost}
+          currentUser={currentUser}
+          streakData={streakData}
+          demoProgress={demoProgress}
+        />
       </div>
 
       {/* Account Management & Security Card */}

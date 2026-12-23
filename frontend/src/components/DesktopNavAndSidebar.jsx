@@ -109,7 +109,9 @@ export function DesktopRightSidebar({
       {/* Daily Streak Card */}
       <div className="sidebar-card">
         <div className="sidebar-card-title">
-          <span>🔥 Daily Streak</span>
+          <span>
+            <i className="fa-solid fa-fire theme-icon" aria-hidden="true"></i> Daily Streak
+          </span>
           {(streakData?.count || 0) > 0 && <span className="streak-tag">ACTIVE</span>}
         </div>
         <div className="streak-big-stat">
@@ -124,7 +126,9 @@ export function DesktopRightSidebar({
       {/* Curriculum Completion */}
       <div className="sidebar-card">
         <div className="sidebar-card-title">
-          <span>📖 Curriculum Progress</span>
+          <span>
+            <i className="fa-solid fa-bars-progress theme-icon" aria-hidden="true"></i> Curriculum Progress
+          </span>
           <span className="progress-badge">{percentRead}%</span>
         </div>
         <div className="sidebar-progress-bar">
@@ -142,7 +146,9 @@ export function DesktopRightSidebar({
       {/* Surprise Me Widget */}
       <div className="sidebar-card surprise-widget-card">
         <div className="sidebar-card-title">
-          <span>🎲 Surprise Me</span>
+          <span>
+            <i className="fa-solid fa-dice theme-icon" aria-hidden="true"></i> Surprise Me
+          </span>
         </div>
         <p className="sidebar-note-text">
           Jump straight into an unread engineering concept picked at random.

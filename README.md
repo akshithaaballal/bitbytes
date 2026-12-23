@@ -17,17 +17,18 @@ BitBytes reimagines technical learning for Gen Z students: bite-sized systems en
                 ▼                        ▼
 ┌───────────────────────────────┐ ┌──────────────────────────────────────┐
 │  Static Assets & Archive (GH) │ │         Express Middleware           │
-│  frontend/public/feed.json    │ │  - SQLite ACID Store (WAL Mode)      │
+│  frontend/public/feed.json    │ │  - Turso HTTP / SQLite ACID Store    │
 │  automation/archive/*.md      │ │  - Scrypt Password Hashing           │
 └───────────────▲───────────────┘ │  - Refresh Token Rotation & Families │
                 │ Updates feed    │  - Rate Limiting & Lockout Guard     │
-┌───────────────┴───────────────┐ └──────────────────┬───────────────────┘
-│  Twice-Daily Pipeline (GHA)   │                    │ Best-Effort Mirror
-│  Search/RSS/arXiv -> Telegram │                    ▼
-│  Social Card Renderer         │ ┌──────────────────────────────────────┐
-│  Cosmitude Bridge Telemetry   │ │  Python Agent Wrapper (/reader/*)    │
-└───────────────────────────────┘ │  In-Memory Cache Only (Not Durable)  │
-                                  └──────────────────────────────────────┘
+┌───────────────┴───────────────┐ └──────────┬─────────────────┬─────────┘
+│  Twice-Daily Pipeline (GHA)   │            │ Auth & Progress │ Best-Effort
+│  Search/RSS/arXiv -> Telegram │            ▼                 │ Mirror
+│  Social Card Renderer         │ ┌──────────────────┐ ┌───────▼───────────┐
+│  Cosmitude Bridge Telemetry   │ │  Turso (libSQL)  │ │ Python Agent      │
+└───────────────────────────────┘ │  or Local SQLite │ │ Wrapper (/reader) │
+                                  └──────────────────┘ │ (In-Memory Only)  │
+                                                       └───────────────────┘
 
 ┌────────────────────────────────────────────────────────┐
 │                   Operator Portal                      │
@@ -47,7 +48,7 @@ sequenceDiagram
     autonumber
     actor Reader as Reader Client (Browser)
     participant MW as Express Middleware (Auth API)
-    participant DB as SQLite DB (Local Source of Truth)
+    participant DB as Turso (libSQL HTTP) / Local SQLite DB
     participant Wrapper as Python Agent Wrapper
     participant Bridge as Cosmitude Bridge
 
@@ -70,9 +71,9 @@ sequenceDiagram
     MW-->>Reader: Return reading history, streaks & active dates
 ```
 
-### Storage Decision: Local SQLite + In-Memory Wrapper Mirror
-- **Analysis:** The Cosmitude Bridge operates via a ~10-second polling client loop (`syncUserData` / `clienntSync`) optimized for forum message flows rather than low-latency, transactional CRUD operations. Synchronous auth flows require sub-100ms response times.
-- **Implementation:** BitBytes uses **Local SQLite** (`node:sqlite` in WAL mode) as the sole persistent source of truth for reader credentials, sessions, and activity logs. User creations, progress events, and deletions are asynchronously forwarded to the Python Agent Wrapper (`/reader/users`, `/reader/progress`), which currently stores them only in Python in-memory dictionaries (not persisted to disk and not replicated to Cosmitude Bridge).
+### Storage Decision: Persistent Turso (libSQL HTTP) / Local SQLite + In-Memory Wrapper Mirror
+- **Analysis:** The Cosmitude Bridge operates via a ~10-second polling client loop (`syncUserData` / `clienntSync`) optimized for forum message flows rather than low-latency, transactional CRUD operations. Synchronous auth flows require sub-100ms response times, while ephemeral container disks (such as Render free tier) wipe local files on redeploy or sleep restarts.
+- **Implementation:** BitBytes uses **Turso (`libSQL`)** over its `/v2/pipeline` HTTP API via Node's built-in `fetch` when `TURSO_DATABASE_URL` and `TURSO_AUTH_TOKEN` are configured (persistent across restarts and redeploys with zero extra npm dependencies), and falls back cleanly to **Local SQLite** (`node:sqlite` in WAL mode, e.g. `DATABASE_PATH` or a mounted disk) for local development or single-host deployments. User creations, progress events, and deletions are asynchronously forwarded to the Python Agent Wrapper (`/reader/users`, `/reader/progress`), which holds only an in-memory dictionary cache (not persisted to disk and not replicated to Cosmitude Bridge).
 
 ### Session Management & "Remember Me"
 - **Access Tokens:** Short-lived HMAC-SHA256 tokens (15-minute expiration) delivered in `httpOnly`, `Secure` (in production), `SameSite=Lax` cookies (`bitbytes_access`).
@@ -89,7 +90,7 @@ sequenceDiagram
 - **Consent:** Explicit consent checkbox acknowledging privacy practices under India's Digital Personal Data Protection (DPDP) Act 2023.
 - **Minimal Collection:** No personal identifiable information (PII) required—readers register with a handle and password only.
 - **Export My Data:** Complete self-service JSON data export via `GET /api/auth/export-my-data`.
-- **Right to Erasure:** Complete account and progress deletion via `DELETE /api/auth/delete-account`, with cascading removal from local SQLite and deletion of the in-memory copy on the Python Agent Wrapper if configured.
+- **Right to Erasure:** Complete account and progress deletion via `DELETE /api/auth/delete-account`, with cascading removal from Turso/SQLite and deletion of the in-memory copy on the Python Agent Wrapper if configured.
 
 ---
 

@@ -190,7 +190,7 @@ export default function PostCard({
         {/* Heart Pop on Double Tap */}
         {showHeartPop && (
           <div className="heart-pop-burst" aria-hidden="true">
-            ❤️
+            <i className="fa-solid fa-heart is-liked-heart" aria-hidden="true"></i>
           </div>
         )}
 
@@ -464,7 +464,12 @@ export default function PostCard({
             onClick={() => onToggleLike(post.id)}
             aria-label={isLiked ? 'Unlike note' : 'Like note'}
           >
-            <span className="action-icon-glyph">{isLiked ? '❤️' : '🤍'}</span>
+            <span className="action-icon-glyph">
+              <i
+                className={isLiked ? 'fa-solid fa-heart is-liked-heart' : 'fa-regular fa-heart theme-icon'}
+                aria-hidden="true"
+              ></i>
+            </span>
           </button>
 
           {/* Save / Bookmark Button */}
@@ -475,7 +480,7 @@ export default function PostCard({
             aria-label={isSaved ? 'Unsave note' : 'Save note'}
           >
             <span className="action-icon-glyph">
-              <i className={isSaved ? 'fa-solid fa-bookmark' : 'fa-regular fa-bookmark'} aria-hidden="true"></i>
+              <i className={`${isSaved ? 'fa-solid fa-bookmark' : 'fa-regular fa-bookmark'} theme-icon`} aria-hidden="true"></i>
             </span>
           </button>
 

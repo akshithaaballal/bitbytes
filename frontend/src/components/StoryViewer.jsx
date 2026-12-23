@@ -228,7 +228,7 @@ export default function StoryViewer({
           {/* Heart Pop Animation on Double-Tap */}
           {showHeartPop && (
             <div className="story-heart-pop" aria-hidden="true">
-              ❤️
+              <i className="fa-solid fa-heart is-liked-heart" aria-hidden="true"></i>
             </div>
           )}
 
@@ -283,7 +283,10 @@ export default function StoryViewer({
             }}
             aria-label={liked ? 'Unlike note' : 'Like note'}
           >
-            {liked ? '❤️' : '🤍'}
+            <i
+              className={liked ? 'fa-solid fa-heart is-liked-heart' : 'fa-regular fa-heart theme-icon'}
+              aria-hidden="true"
+            ></i>
           </button>
 
           <button

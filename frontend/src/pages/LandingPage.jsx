@@ -11,6 +11,9 @@ import {
   getStreakData,
   getStoredTheme,
   setStoredTheme,
+  isDemoMode as checkDemoMode,
+  buildDecemberDemoProgress,
+  getUserTimeZone,
 } from '../utils/storage.js';
 
 import StickyTopBar from '../components/StickyTopBar.jsx';
@@ -42,6 +45,12 @@ export default function LandingPage({
   const [activeTab, setActiveTab] = useState('feed');
   const [visibleCount, setVisibleCount] = useState(INITIAL_PAGE_SIZE);
 
+  const demoMode = useMemo(() => checkDemoMode(), []);
+  const demoProgress = useMemo(
+    () => (demoMode ? buildDecemberDemoProgress(new Date().getFullYear(), getUserTimeZone()) : null),
+    [demoMode]
+  );
+
   // Storage states
   const [likedSet, setLikedSet] = useState(() => getLikedPostIds());
   const [savedSet, setSavedSet] = useState(() => getSavedPostIds());
@@ -59,11 +68,13 @@ export default function LandingPage({
 
   const loadMoreSentinelRef = useRef(null);
 
-  // Apply theme class to document body / root
+  // Apply theme class to document body / root (skip persisting in ?demo=1 mode)
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', currentTheme);
-    setStoredTheme(currentTheme);
-  }, [currentTheme]);
+    if (!demoMode) {
+      setStoredTheme(currentTheme);
+    }
+  }, [currentTheme, demoMode]);
 
   function handleToggleTheme() {
     setCurrentTheme((prev) => (prev === 'light' ? 'dark' : 'light'));
@@ -156,6 +167,12 @@ export default function LandingPage({
   const canonicalSavedSet = useMemo(() => new Set(Array.from(savedSet).map(resolveId)), [savedSet, idAliases]);
   const canonicalReadSet = useMemo(() => new Set(Array.from(readSet).map(resolveId)), [readSet, idAliases]);
 
+  const displayStreakData = useMemo(
+    () => (demoProgress ? { count: demoProgress.currentStreak } : streakData),
+    [demoProgress, streakData]
+  );
+  const displayReadCount = demoProgress ? demoProgress.totalReads : canonicalReadSet.size;
+
   // Compute track metadata for Story avatars with unread counts
   const tracksMetadata = useMemo(() => {
     const keys = Object.keys(TRACK_CONFIG);
@@ -193,13 +210,31 @@ export default function LandingPage({
     return feedPosts.filter((p) => canonicalSavedSet.has(p.id));
   }, [feedPosts, canonicalSavedSet]);
 
-  // Handlers for likes and saves
+  // Handlers for likes and saves (purely in-memory during ?demo=1)
   function handleToggleLike(postId) {
+    if (demoMode) {
+      setLikedSet((prev) => {
+        const next = new Set(prev);
+        if (next.has(postId)) next.delete(postId);
+        else next.add(postId);
+        return next;
+      });
+      return;
+    }
     togglePostLike(postId);
     setLikedSet(new Set(getLikedPostIds()));
   }
 
   function handleToggleSave(postId) {
+    if (demoMode) {
+      setSavedSet((prev) => {
+        const next = new Set(prev);
+        if (next.has(postId)) next.delete(postId);
+        else next.add(postId);
+        return next;
+      });
+      return;
+    }
     togglePostSave(postId);
     setSavedSet(new Set(getSavedPostIds()));
   }
@@ -371,10 +406,11 @@ export default function LandingPage({
           {activeTab === 'profile' && (
             <ProfileView
               totalBites={feedPosts.length}
-              streakData={streakData}
-              readCount={canonicalReadSet.size}
+              streakData={displayStreakData}
+              readCount={displayReadCount}
               savedCount={savedPosts.length}
               likedCount={canonicalLikedSet.size}
+              demoProgress={demoProgress}
               currentTheme={currentTheme}
               currentUser={currentUser}
               onOpenAuth={onOpenAuth}
@@ -394,9 +430,9 @@ export default function LandingPage({
 
         {/* Column 3: Desktop Right Utility Sidebar */}
         <DesktopRightSidebar
-          streakData={streakData}
+          streakData={displayStreakData}
           totalBites={feedPosts.length}
-          readCount={canonicalReadSet.size}
+          readCount={displayReadCount}
           onSurpriseMe={handleSurpriseMe}
         />
       </div>

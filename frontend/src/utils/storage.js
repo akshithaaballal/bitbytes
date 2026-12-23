@@ -18,6 +18,15 @@ export const STORAGE_KEYS = {
 
 const LEGACY_KEYS = ['bitbytes_likes', 'bitbytes_saved'];
 
+export function isDemoMode() {
+  if (typeof window === 'undefined') return false;
+  try {
+    return new URLSearchParams(window.location.search).get('demo') === '1';
+  } catch {
+    return false;
+  }
+}
+
 export function getUserTimeZone() {
   try {
     return Intl.DateTimeFormat().resolvedOptions().timeZone || 'Asia/Kolkata';
@@ -40,6 +49,54 @@ export function prevCalendarDay(dateStr) {
   return dt.toISOString().slice(0, 10);
 }
 
+export function computeLongestStreak(activityByDate = {}, currentStreak = 0) {
+  const activeDates = Object.keys(activityByDate)
+    .filter((d) => /^\d{4}-\d{2}-\d{2}$/.test(d) && Number(activityByDate[d]) > 0)
+    .sort();
+  let best = 0;
+  let run = 0;
+  let prev = null;
+  for (const d of activeDates) {
+    if (prev && prevCalendarDay(d) === prev) {
+      run += 1;
+    } else {
+      run = 1;
+    }
+    if (run > best) best = run;
+    prev = d;
+  }
+  return Math.max(best, Number(currentStreak) || 0);
+}
+
+export function buildDecemberDemoProgress(year = new Date().getFullYear(), tz = getUserTimeZone()) {
+  const pad = (n) => `${year}-12-${String(n).padStart(2, '0')}`;
+  const activityByDate = {
+    [pad(2)]: 1,
+    [pad(3)]: 2,
+    [pad(5)]: 1,
+    [pad(8)]: 3,
+    [pad(9)]: 1,
+    [pad(12)]: 2,
+    [pad(14)]: 4,
+    [pad(18)]: 1,
+    [pad(19)]: 2,
+    [pad(20)]: 3,
+    [pad(21)]: 2,
+    [pad(22)]: 1,
+    [pad(23)]: 2,
+  };
+  const totalReads = Object.values(activityByDate).reduce((sum, n) => sum + n, 0);
+  const longestStreak = computeLongestStreak(activityByDate, 6);
+  return {
+    activityByDate,
+    readPostIds: [],
+    totalReads,
+    currentStreak: 6,
+    longestStreak,
+    preferences: { timezone: tz },
+  };
+}
+
 function safeGet(key, fallback) {
   try {
     const raw = localStorage.getItem(key);
@@ -51,6 +108,7 @@ function safeGet(key, fallback) {
 }
 
 function safeSet(key, value) {
+  if (isDemoMode()) return;
   try {
     localStorage.setItem(key, JSON.stringify(value));
   } catch (err) {
@@ -67,6 +125,7 @@ export function getStorageOwner() {
 }
 
 export function setStorageOwner(owner) {
+  if (isDemoMode()) return;
   try {
     localStorage.setItem(STORAGE_KEYS.OWNER, owner);
   } catch {}
@@ -77,6 +136,7 @@ export function setStorageOwner(owner) {
  * ownership is guest/unset; otherwise discard them to prevent cross-account leaks.
  */
 export function migrateLegacyKeysIfSafe(currentOwner) {
+  if (isDemoMode()) return;
   try {
     const oldLikesRaw = localStorage.getItem('bitbytes_likes');
     const oldSavesRaw = localStorage.getItem('bitbytes_saved');
@@ -112,6 +172,7 @@ export function migrateLegacyKeysIfSafe(currentOwner) {
  * Clear all reader account/session data while preserving theme preference.
  */
 export function clearReaderAccountData() {
+  if (isDemoMode()) return;
   try {
     localStorage.removeItem(STORAGE_KEYS.LIKES);
     localStorage.removeItem(STORAGE_KEYS.SAVES);
@@ -140,12 +201,16 @@ export function togglePostLike(postId) {
   const set = getLikedPostIds();
   if (set.has(postId)) {
     set.delete(postId);
-    safeSet(STORAGE_KEYS.LIKES, Array.from(set));
-    recordActivity(postId, 'unlike');
+    if (!isDemoMode()) {
+      safeSet(STORAGE_KEYS.LIKES, Array.from(set));
+      recordActivity(postId, 'unlike');
+    }
   } else {
     set.add(postId);
-    safeSet(STORAGE_KEYS.LIKES, Array.from(set));
-    recordActivity(postId, 'like');
+    if (!isDemoMode()) {
+      safeSet(STORAGE_KEYS.LIKES, Array.from(set));
+      recordActivity(postId, 'like');
+    }
   }
   return set.has(postId);
 }
@@ -164,12 +229,16 @@ export function togglePostSave(postId) {
   const set = getSavedPostIds();
   if (set.has(postId)) {
     set.delete(postId);
-    safeSet(STORAGE_KEYS.SAVES, Array.from(set));
-    recordActivity(postId, 'unsave');
+    if (!isDemoMode()) {
+      safeSet(STORAGE_KEYS.SAVES, Array.from(set));
+      recordActivity(postId, 'unsave');
+    }
   } else {
     set.add(postId);
-    safeSet(STORAGE_KEYS.SAVES, Array.from(set));
-    recordActivity(postId, 'save');
+    if (!isDemoMode()) {
+      safeSet(STORAGE_KEYS.SAVES, Array.from(set));
+      recordActivity(postId, 'save');
+    }
   }
   return set.has(postId);
 }
@@ -190,7 +259,7 @@ export function getGuestActivityByDate() {
 }
 
 export function markPostAsRead(postId) {
-  if (!postId) return;
+  if (!postId || isDemoMode()) return;
   const set = getReadPostIds();
   if (!set.has(postId)) {
     set.add(postId);
@@ -259,6 +328,7 @@ export function getStoredTheme() {
 }
 
 export function setStoredTheme(theme) {
+  if (isDemoMode()) return;
   try {
     localStorage.setItem(STORAGE_KEYS.THEME, theme);
   } catch {}
