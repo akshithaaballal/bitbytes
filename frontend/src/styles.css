@@ -1413,6 +1413,7 @@ button:focus-visible, a:focus-visible, input:focus-visible {
   line-height: 1.6;
   color: var(--text-primary);
   margin-bottom: 16px;
+  padding-right: 4px;
   max-height: 220px;
   overflow-y: auto;
   touch-action: pan-y;
@@ -4215,6 +4216,56 @@ button:focus-visible, a:focus-visible, input:focus-visible {
   padding: 4px;
   border: var(--border-width) solid var(--border);
   box-shadow: var(--shadow-sm);
+}
+
+.post-card *,
+.post-modal-container,
+.story-card-body,
+.story-summary-text {
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-light) transparent;
+}
+
+.post-card *::-webkit-scrollbar,
+.post-modal-container::-webkit-scrollbar,
+.story-card-body::-webkit-scrollbar,
+.story-summary-text::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+.post-card *::-webkit-scrollbar-track,
+.post-modal-container::-webkit-scrollbar-track,
+.story-card-body::-webkit-scrollbar-track,
+.story-summary-text::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.post-card *::-webkit-scrollbar-thumb,
+.post-modal-container::-webkit-scrollbar-thumb,
+.story-card-body::-webkit-scrollbar-thumb,
+.story-summary-text::-webkit-scrollbar-thumb {
+  background-color: var(--border-light);
+  border-radius: 999px;
+}
+
+.post-card *::-webkit-scrollbar-thumb:hover,
+.post-modal-container::-webkit-scrollbar-thumb:hover,
+.story-card-body::-webkit-scrollbar-thumb:hover,
+.story-summary-text::-webkit-scrollbar-thumb:hover {
+  background-color: var(--border);
+}
+
+.post-card .slide-code-block {
+  scrollbar-color: rgba(245, 242, 235, 0.25) transparent;
+}
+
+.post-card .slide-code-block::-webkit-scrollbar-thumb {
+  background-color: rgba(245, 242, 235, 0.25);
+}
+
+.post-card .slide-code-block::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(245, 242, 235, 0.45);
 }
 
 /* ==========================================================================
