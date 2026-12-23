@@ -1778,6 +1778,38 @@ button:focus-visible, a:focus-visible, input:focus-visible {
   color: var(--danger);
 }
 
+.stat-icon-orange {
+  color: #FF5722;
+}
+
+.stat-icon-blue {
+  color: #3B82F6;
+}
+
+.stat-icon-yellow {
+  color: #CA8A04;
+}
+
+[data-theme='dark'] .stat-icon-yellow {
+  color: #FACC15;
+}
+
+.stat-icon-pink {
+  color: #EC4899;
+}
+
+.stat-icon-purple {
+  color: #8B5CF6;
+}
+
+[data-theme='dark'] .stat-icon-purple {
+  color: #A78BFA;
+}
+
+.stat-icon-green {
+  color: #10B981;
+}
+
 @keyframes heartSquish {
   0% { transform: scale(1); }
   50% { transform: scale(1.35); }

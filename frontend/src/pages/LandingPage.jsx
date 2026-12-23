@@ -164,9 +164,9 @@ export default function LandingPage({
     };
   }, []);
 
-  // Show the streak celebration animation from the second day onwards when returning
+  // Show the streak celebration animation from Day 1 onwards
   useEffect(() => {
-    if (demoProgress && demoProgress.currentStreak >= 2) {
+    if (demoProgress && demoProgress.currentStreak >= 1) {
       if (!demoCelebratedRef.current) {
         demoCelebratedRef.current = true;
         setCelebratingStreakCount(demoProgress.currentStreak);
@@ -175,7 +175,7 @@ export default function LandingPage({
     }
 
     const activeCount = Number(streakData?.count) || 0;
-    if (activeCount < 2) return;
+    if (activeCount < 1) return;
 
     const todayStr = toLocalDateString();
     if (getCelebratedStreakDate() !== todayStr) {

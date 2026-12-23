@@ -129,7 +129,7 @@ export default function ProfileView({
         <div className="visitor-metrics-grid">
           <div className="metric-box">
             <span className="metric-icon">
-              <i className="fa-solid fa-fire theme-icon" aria-hidden="true"></i>
+              <i className="fa-solid fa-fire stat-icon-orange" aria-hidden="true"></i>
             </span>
             <span className="metric-val">{streakData.count ?? 0} Days</span>
             <span className="metric-label">Daily Streak</span>
@@ -142,7 +142,7 @@ export default function ProfileView({
             aria-label={`View ${readCount} read bites`}
           >
             <span className="metric-icon">
-              <i className="fa-solid fa-book-open theme-icon" aria-hidden="true"></i>
+              <i className="fa-solid fa-book-open stat-icon-blue" aria-hidden="true"></i>
             </span>
             <span className="metric-val">{readCount}</span>
             <span className="metric-label">Bites Read</span>
@@ -155,7 +155,7 @@ export default function ProfileView({
             aria-label={`View ${savedCount} saved bites`}
           >
             <span className="metric-icon">
-              <i className="fa-regular fa-bookmark theme-icon" aria-hidden="true"></i>
+              <i className="fa-regular fa-bookmark stat-icon-yellow" aria-hidden="true"></i>
             </span>
             <span className="metric-val">{savedCount}</span>
             <span className="metric-label">Saved</span>
@@ -168,7 +168,7 @@ export default function ProfileView({
             aria-label={`View ${likedCount} liked bites`}
           >
             <span className="metric-icon">
-              <i className="fa-regular fa-heart theme-icon" aria-hidden="true"></i>
+              <i className="fa-regular fa-heart stat-icon-pink" aria-hidden="true"></i>
             </span>
             <span className="metric-val">{likedCount}</span>
             <span className="metric-label">Liked</span>

@@ -2,8 +2,8 @@ import React, { useEffect, useMemo, useState } from 'react';
 
 const MAX_REEL_STEPS = 7;
 
-export default function StreakCelebrationModal({ streakCount = 2, onClose }) {
-  const safeCount = Math.max(2, Number(streakCount) || 2);
+export default function StreakCelebrationModal({ streakCount = 1, onClose }) {
+  const safeCount = Math.max(1, Number(streakCount) || 1);
 
   const prefersReducedMotion = useMemo(() => {
     if (typeof window === 'undefined' || !window.matchMedia) return false;
@@ -11,7 +11,7 @@ export default function StreakCelebrationModal({ streakCount = 2, onClose }) {
   }, []);
 
   const reelNumbers = useMemo(() => {
-    const start = Math.max(1, safeCount - (MAX_REEL_STEPS - 1));
+    const start = Math.max(0, safeCount - (MAX_REEL_STEPS - 1));
     const nums = [];
     for (let n = start; n <= safeCount; n++) {
       nums.push(n);

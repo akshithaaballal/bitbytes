@@ -203,19 +203,19 @@ export default function CalendarView({
       <div className="calendar-metrics-strip">
         <div className="metric-box">
           <span className="metric-num">
-            <i className="fa-solid fa-fire theme-icon" aria-hidden="true"></i> {progressData?.currentStreak || 0}
+            <i className="fa-solid fa-fire stat-icon-orange" aria-hidden="true"></i> {progressData?.currentStreak || 0}
           </span>
           <span className="metric-label">day streak</span>
         </div>
         <div className="metric-box">
           <span className="metric-num">
-            <i className="fa-solid fa-burst theme-icon" aria-hidden="true"></i> {progressData?.longestStreak || 0}
+            <i className="fa-solid fa-burst stat-icon-purple" aria-hidden="true"></i> {progressData?.longestStreak || 0}
           </span>
           <span className="metric-label">longest streak</span>
         </div>
         <div className="metric-box">
           <span className="metric-num">
-            <i className="fa-solid fa-circle-check theme-icon" aria-hidden="true"></i> {progressData?.totalReads || 0}
+            <i className="fa-solid fa-circle-check stat-icon-green" aria-hidden="true"></i> {progressData?.totalReads || 0}
           </span>
           <span className="metric-label">bites completed</span>
         </div>
