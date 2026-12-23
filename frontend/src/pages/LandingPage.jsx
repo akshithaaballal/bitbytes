@@ -515,6 +515,7 @@ export default function LandingPage({
           totalBites={feedPosts.length}
           readCount={displayReadCount}
           onSurpriseMe={handleSurpriseMe}
+          isCelebratingStreak={Boolean(celebratingStreakCount && !modalPost && !activeStoryTrack)}
         />
       </div>
 

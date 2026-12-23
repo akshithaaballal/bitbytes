@@ -1,5 +1,6 @@
 import React from 'react';
 import { TELEGRAM_URL } from '../constants.js';
+import { StreakWidgetCard } from './StreakCelebrationModal.jsx';
 
 export function DesktopLeftRail({
   activeTab = 'feed',
@@ -107,26 +108,41 @@ export function DesktopRightSidebar({
   totalBites = 100,
   readCount = 0,
   onSurpriseMe,
+  isCelebratingStreak = false,
 }) {
   const percentRead = Math.min(100, Math.round((readCount / Math.max(1, totalBites)) * 100));
+  const activeStreakCount = streakData?.count ?? 0;
 
   return (
     <aside className="desktop-right-sidebar" aria-label="Reading telemetry">
-      {/* Daily Streak Card */}
-      <div className="sidebar-card">
-        <div className="sidebar-card-title">
-          <span>
-            <i className="fa-solid fa-fire theme-icon" aria-hidden="true"></i> Daily Streak
-          </span>
-          {(streakData?.count || 0) > 0 && <span className="streak-tag">ACTIVE</span>}
-        </div>
-        <div className="streak-big-stat">
-          <span className="streak-count-val">{streakData.count ?? 0}</span>
-          <span className="streak-days-label">days in a row</span>
-        </div>
-        <p className="sidebar-note-text">
-          Read at least one bite each day to maintain your engineering momentum.
-        </p>
+      {/* Daily Streak Card / Docked Streak Animation Widget */}
+      <div className="sidebar-streak-slot">
+        {activeStreakCount > 0 && !isCelebratingStreak ? (
+          <StreakWidgetCard
+            streakCount={activeStreakCount}
+            variant="sidebar"
+            rolling
+            settled
+            showActiveTag
+            className="streak-sidebar-widget"
+          />
+        ) : (
+          <div className="sidebar-card">
+            <div className="sidebar-card-title">
+              <span>
+                <i className="fa-solid fa-fire theme-icon" aria-hidden="true"></i> Daily Streak
+              </span>
+              {activeStreakCount > 0 && <span className="streak-tag">ACTIVE</span>}
+            </div>
+            <div className="streak-big-stat">
+              <span className="streak-count-val">{activeStreakCount}</span>
+              <span className="streak-days-label">days in a row</span>
+            </div>
+            <p className="sidebar-note-text">
+              Read at least one bite each day to maintain your engineering momentum.
+            </p>
+          </div>
+        )}
       </div>
 
       {/* Curriculum Completion */}
