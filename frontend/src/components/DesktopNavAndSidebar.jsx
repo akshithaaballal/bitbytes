@@ -4,6 +4,7 @@ import { TELEGRAM_URL } from '../constants.js';
 export function DesktopLeftRail({
   activeTab = 'feed',
   onTabChange,
+  onLogoClick,
   savedCount = 0,
   currentTheme = 'light',
   onToggleTheme,
@@ -38,7 +39,12 @@ export function DesktopLeftRail({
   return (
     <aside className="desktop-left-rail" aria-label="Desktop Navigation">
       {/* Brand Wordmark */}
-      <div className="rail-brand-header">
+      <button
+        type="button"
+        className="rail-brand-header"
+        onClick={() => (onLogoClick ? onLogoClick() : onTabChange('feed'))}
+        aria-label="BitBytes Home"
+      >
         <img
           src={`${import.meta.env.BASE_URL}bitbytes-logo.jpg`}
           alt=""
@@ -47,7 +53,7 @@ export function DesktopLeftRail({
           height="28"
         />
         <span className="brand-logo-text">bitbytes</span>
-      </div>
+      </button>
 
       <nav className="rail-nav-menu">
         {navItems.map((item) => {
@@ -166,7 +172,7 @@ export function DesktopRightSidebar({
       <div className="sidebar-card qr-widget-card">
         <span className="qr-widget-title">Read on your phone</span>
         <img
-          src={`${import.meta.env.BASE_URL}telegram_qr_official.png`}
+          src={`${import.meta.env.BASE_URL}telegram_qr.png`}
           alt="Telegram QR"
           className="sidebar-qr-img"
           width="110"

@@ -97,6 +97,8 @@ export async function getUserProgress(userId) {
   };
 }
 
+const ALLOWED_AVATARS = new Set(['user', 'ghost', 'fish', 'bug', 'flower', 'mushroom', 'skull']);
+
 export async function updateUserPreferences(userId, newPrefs) {
   const current = await db.get('SELECT preferences FROM readers WHERE id = ?', userId);
   let merged = {};
@@ -107,6 +109,9 @@ export async function updateUserPreferences(userId, newPrefs) {
   if (typeof newPrefs === 'object' && newPrefs !== null) {
     if (newPrefs.theme) merged.theme = newPrefs.theme;
     if (newPrefs.timezone) merged.timezone = newPrefs.timezone;
+    if (typeof newPrefs.avatar === 'string' && ALLOWED_AVATARS.has(newPrefs.avatar)) {
+      merged.avatar = newPrefs.avatar;
+    }
   }
 
   const updatedStr = JSON.stringify(merged);

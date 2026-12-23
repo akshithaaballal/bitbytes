@@ -11,10 +11,13 @@ export const STORAGE_KEYS = {
   READ_POSTS: 'bitbytes_read_posts',
   STREAK: 'bitbytes_streak_data',
   THEME: 'bitbytes_theme_mode',
+  AVATAR: 'bitbytes_reader_avatar',
   OWNER: 'bitbytes_storage_owner',
   GUEST_ACTIVITY: 'bitbytes_guest_activity_dates',
   QUEUE: 'bitbytes_offline_event_queue',
 };
+
+export const VALID_AVATARS = ['user', 'ghost', 'fish', 'bug', 'flower', 'mushroom', 'skull'];
 
 const LEGACY_KEYS = ['bitbytes_likes', 'bitbytes_saved'];
 
@@ -331,5 +334,23 @@ export function setStoredTheme(theme) {
   if (isDemoMode()) return;
   try {
     localStorage.setItem(STORAGE_KEYS.THEME, theme);
+  } catch {}
+}
+
+// PROFILE AVATAR
+export function getStoredAvatar() {
+  try {
+    const stored = localStorage.getItem(STORAGE_KEYS.AVATAR);
+    if (stored && VALID_AVATARS.includes(stored)) return stored;
+    return 'user';
+  } catch {
+    return 'user';
+  }
+}
+
+export function setStoredAvatar(avatar) {
+  if (isDemoMode() || !VALID_AVATARS.includes(avatar)) return;
+  try {
+    localStorage.setItem(STORAGE_KEYS.AVATAR, avatar);
   } catch {}
 }

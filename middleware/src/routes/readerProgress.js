@@ -64,10 +64,10 @@ router.post('/events', requireReaderAuth, verifyCsrf, async (req, res) => {
 // -------------------------------------------------------------
 router.put('/preferences', requireReaderAuth, verifyCsrf, async (req, res) => {
   const userId = req.reader.id;
-  const { theme, timezone } = req.body || {};
+  const { theme, timezone, avatar } = req.body || {};
 
   try {
-    const updated = await updateUserPreferences(userId, { theme, timezone });
+    const updated = await updateUserPreferences(userId, { theme, timezone, avatar });
     return res.json({ ok: true, preferences: updated });
   } catch (err) {
     console.error('[progress/preferences]', err);

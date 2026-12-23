@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import CalendarView from './CalendarView.jsx';
+import { PIXEL_AVATARS, PixelAvatar } from './PixelAvatars.jsx';
 import { exportMyData } from '../services/readerAuth.js';
 import {
   TELEGRAM_URL,
@@ -14,6 +15,8 @@ export default function ProfileView({
   likedCount = 0,
   demoProgress = null,
   currentTheme = 'light',
+  currentAvatar = 'user',
+  onSelectAvatar,
   currentUser = null,
   onOpenAuth,
   allPosts = [],
@@ -25,6 +28,7 @@ export default function ProfileView({
   onSelectPost,
 }) {
   const percentRead = Math.min(100, Math.round((readCount / Math.max(1, totalBites)) * 100));
+  const [showAvatarPicker, setShowAvatarPicker] = useState(false);
   const [showDeleteModal, setShowDeleteModal] = useState(false);
   const [confirmInput, setConfirmInput] = useState('');
   const [deleteError, setDeleteError] = useState('');
@@ -67,9 +71,16 @@ export default function ProfileView({
       {/* Visitor / Reader Identity Card */}
       <div className="visitor-card">
         <div className="visitor-card-header">
-          <div className="visitor-avatar">
-            <span>⚡</span>
-          </div>
+          <button
+            type="button"
+            className="visitor-avatar"
+            onClick={() => setShowAvatarPicker((prev) => !prev)}
+            aria-label="Customize profile avatar"
+            aria-expanded={showAvatarPicker}
+            title="Choose profile icon"
+          >
+            <PixelAvatar name={currentAvatar} size={26} />
+          </button>
           <div className="visitor-identity">
             <h2 className="visitor-name">
               {currentUser ? `@${currentUser.username}` : 'B.Tech Engineer'}
@@ -78,7 +89,40 @@ export default function ProfileView({
               {currentUser ? 'Signed-in Reader • Cloud Sync' : 'Anonymous Learner • Local Storage'}
             </span>
           </div>
+          <button
+            type="button"
+            className="avatar-customize-btn"
+            onClick={() => setShowAvatarPicker((prev) => !prev)}
+            aria-expanded={showAvatarPicker}
+          >
+            <i className="fa-solid fa-pen theme-icon" aria-hidden="true"></i>
+          </button>
         </div>
+
+        {showAvatarPicker && (
+          <div className="avatar-picker-tray" role="radiogroup" aria-label="Choose profile icon">
+            {PIXEL_AVATARS.map((item) => {
+              const selected = currentAvatar === item.id;
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  role="radio"
+                  aria-checked={selected}
+                  aria-label={item.label}
+                  title={item.label}
+                  className={`avatar-picker-option ${selected ? 'is-selected' : ''}`}
+                  onClick={() => {
+                    if (onSelectAvatar) onSelectAvatar(item.id);
+                    setShowAvatarPicker(false);
+                  }}
+                >
+                  <PixelAvatar name={item.id} size={20} />
+                </button>
+              );
+            })}
+          </div>
+        )}
 
         {/* 4 Core Metrics */}
         <div className="visitor-metrics-grid">
@@ -170,7 +214,13 @@ export default function ProfileView({
               onClick={handleExport}
               disabled={exporting}
             >
-              {exporting ? 'Exporting...' : '📥 Export My Data (JSON)'}
+              {exporting ? (
+                'Exporting...'
+              ) : (
+                <>
+                  <i className="fa-solid fa-file-arrow-down theme-icon" aria-hidden="true"></i> Export My Data (JSON)
+                </>
+              )}
             </button>
 
             <button

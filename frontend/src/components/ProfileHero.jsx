@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import {
   TELEGRAM_URL,
   TELEGRAM_CHANNEL_HANDLE,
@@ -13,6 +13,17 @@ export default function ProfileHero({
 }) {
   const [copySuccess, setCopySuccess] = useState(false);
   const [showQrPopover, setShowQrPopover] = useState(false);
+
+  useEffect(() => {
+    if (!showQrPopover) return;
+    function handleKeyDown(e) {
+      if (e.key === 'Escape') {
+        setShowQrPopover(false);
+      }
+    }
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [showQrPopover]);
 
   // Calculate real days running from launch date
   const daysRunning = Math.max(
@@ -89,38 +100,48 @@ export default function ProfileHero({
           {copySuccess ? '✓ Copied' : 'Copy link'}
         </button>
 
-        {/* Desktop QR Scan Button (hidden on mobile) */}
+        {/* Desktop QR Button (hidden on mobile) */}
         <button
           type="button"
           className="btn-desktop-scan"
           onClick={() => setShowQrPopover(!showQrPopover)}
-          aria-label="Scan QR code to read on phone"
+          aria-label="Show QR code to read on phone"
+          aria-expanded={showQrPopover}
         >
-          Scan
+          Show QR
         </button>
       </div>
 
-      {/* Desktop QR Popover */}
+      {/* Centered Desktop QR Modal */}
       {showQrPopover && (
-        <div className="qr-popover-card">
-          <div className="qr-popover-header">
-            <span>Scan to read on your phone</span>
-            <button
-              type="button"
-              className="qr-close-btn"
-              onClick={() => setShowQrPopover(false)}
-            >
-              ✕
-            </button>
+        <div
+          className="qr-popover-backdrop"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="qr-dialog-title"
+          onClick={() => setShowQrPopover(false)}
+        >
+          <div className="qr-popover-card" onClick={(e) => e.stopPropagation()}>
+            <div className="qr-popover-header">
+              <span id="qr-dialog-title">Scan to read on your phone</span>
+              <button
+                type="button"
+                className="qr-close-btn"
+                onClick={() => setShowQrPopover(false)}
+                aria-label="Close QR dialog"
+              >
+                ✕
+              </button>
+            </div>
+            <img
+              src={`${import.meta.env.BASE_URL}telegram_qr.png`}
+              alt="Telegram Channel QR Code"
+              className="qr-popover-image"
+              width="160"
+              height="160"
+            />
+            <span className="qr-popover-sub">t.me/csbites</span>
           </div>
-          <img
-            src={`${import.meta.env.BASE_URL}telegram_qr_official.png`}
-            alt="Telegram Channel QR Code"
-            className="qr-popover-image"
-            width="140"
-            height="140"
-          />
-          <span className="qr-popover-sub">t.me/csbites</span>
         </div>
       )}
 

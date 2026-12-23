@@ -13,6 +13,7 @@ import {
   migrateLegacyKeysIfSafe,
   setStreakDataFromServer,
   setStoredTheme,
+  setStoredAvatar,
   toLocalDateString,
   isDemoMode,
 } from './storage.js';
@@ -207,6 +208,9 @@ export async function initialSyncOnLogin(userId) {
 
     if (progress.preferences?.theme) {
       setStoredTheme(progress.preferences.theme);
+    }
+    if (progress.preferences?.avatar) {
+      setStoredAvatar(progress.preferences.avatar);
     }
 
     if (typeof window !== 'undefined') {

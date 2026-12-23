@@ -11,10 +11,13 @@ import {
   getStreakData,
   getStoredTheme,
   setStoredTheme,
+  getStoredAvatar,
+  setStoredAvatar,
   isDemoMode as checkDemoMode,
   buildDecemberDemoProgress,
   getUserTimeZone,
 } from '../utils/storage.js';
+import { updatePreferences } from '../services/readerAuth.js';
 
 import StickyTopBar from '../components/StickyTopBar.jsx';
 import ProfileHero from '../components/ProfileHero.jsx';
@@ -57,6 +60,7 @@ export default function LandingPage({
   const [readSet, setReadSet] = useState(() => getReadPostIds());
   const [streakData, setStreakData] = useState(() => getStreakData());
   const [currentTheme, setCurrentTheme] = useState(() => getStoredTheme());
+  const [currentAvatar, setCurrentAvatar] = useState(() => getStoredAvatar());
 
   // Active Story Viewer
   const [activeStoryTrack, setActiveStoryTrack] = useState(null);
@@ -78,6 +82,16 @@ export default function LandingPage({
 
   function handleToggleTheme() {
     setCurrentTheme((prev) => (prev === 'light' ? 'dark' : 'light'));
+  }
+
+  function handleSelectAvatar(avatarId) {
+    setCurrentAvatar(avatarId);
+    if (!demoMode) {
+      setStoredAvatar(avatarId);
+      if (currentUser) {
+        updatePreferences({ avatar: avatarId }).catch(() => {});
+      }
+    }
   }
 
   // Load feed.json
@@ -133,6 +147,7 @@ export default function LandingPage({
       setReadSet(new Set(getReadPostIds()));
       setStreakData(getStreakData());
       setCurrentTheme(getStoredTheme());
+      setCurrentAvatar(getStoredAvatar());
     }
     window.addEventListener('bitbytes:post-read', handlePostRead);
     window.addEventListener('bitbytes:progress-synced', handleProgressSynced);
@@ -282,6 +297,25 @@ export default function LandingPage({
     }
   }
 
+  function handleGoHome() {
+    setActiveTab('feed');
+    setActiveStoryTrack(null);
+    setActivePostId(null);
+    if (window.location.hash.startsWith('#p/')) {
+      window.location.hash = '';
+    }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function handleSelectTab(tab) {
+    if (tab === 'feed') {
+      handleGoHome();
+      return;
+    }
+    setActiveTab(tab);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
   return (
     <div className="instagram-layout-root">
       {/* Sticky Mobile Topbar */}
@@ -290,10 +324,7 @@ export default function LandingPage({
         onToggleTheme={handleToggleTheme}
         currentUser={currentUser}
         onOpenAuth={onOpenAuth}
-        onLogoClick={() => {
-          setActiveTab('feed');
-          window.scrollTo({ top: 0, behavior: 'smooth' });
-        }}
+        onLogoClick={handleGoHome}
       />
 
       {/* Main 3-Column Desktop Grid Layout */}
@@ -301,10 +332,8 @@ export default function LandingPage({
         {/* Column 1: Desktop Left Navigation Rail */}
         <DesktopLeftRail
           activeTab={activeTab}
-          onTabChange={(tab) => {
-            setActiveTab(tab);
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-          }}
+          onTabChange={handleSelectTab}
+          onLogoClick={handleGoHome}
           savedCount={savedPosts.length}
           currentTheme={currentTheme}
           onToggleTheme={handleToggleTheme}
@@ -412,6 +441,8 @@ export default function LandingPage({
               likedCount={canonicalLikedSet.size}
               demoProgress={demoProgress}
               currentTheme={currentTheme}
+              currentAvatar={currentAvatar}
+              onSelectAvatar={handleSelectAvatar}
               currentUser={currentUser}
               onOpenAuth={onOpenAuth}
               allPosts={feedPosts}
@@ -440,10 +471,7 @@ export default function LandingPage({
       {/* Mobile Sticky Bottom Tab Bar */}
       <BottomTabBar
         activeTab={activeTab}
-        onTabChange={(tab) => {
-          setActiveTab(tab);
-          window.scrollTo({ top: 0, behavior: 'smooth' });
-        }}
+        onTabChange={handleSelectTab}
         savedCount={savedPosts.length}
       />
 

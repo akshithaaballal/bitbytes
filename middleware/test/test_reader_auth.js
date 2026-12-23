@@ -149,9 +149,10 @@ if (existingAlice) {
   assert.ok(progress.longestStreak >= 3, 'Longest streak computed from activity dates');
 
   // Update preferences
-  await updateUserPreferences(user.id, { theme: 'light', timezone: 'UTC' });
+  await updateUserPreferences(user.id, { theme: 'light', timezone: 'UTC', avatar: 'ghost' });
   const updatedProg = await getUserProgress(user.id);
   assert.strictEqual(updatedProg.preferences.theme, 'light', 'Preference updated');
+  assert.strictEqual(updatedProg.preferences.avatar, 'ghost', 'Avatar preference updated');
 
   // Unlike & unsave ordering: like -> unlike removes; save -> unsave -> save keeps
   await recordEvents(user.id, [

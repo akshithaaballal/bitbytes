@@ -30,7 +30,7 @@ export default function PostDetailModal({
       onClick={onClose}
     >
       <div
-        className="post-modal-container"
+        className="post-modal-shell"
         onClick={(e) => e.stopPropagation()}
       >
         <button
@@ -42,13 +42,15 @@ export default function PostDetailModal({
           ✕
         </button>
 
-        <PostCard
-          post={post}
-          isLiked={isLiked}
-          isSaved={isSaved}
-          onToggleLike={onToggleLike}
-          onToggleSave={onToggleSave}
-        />
+        <div className="post-modal-container">
+          <PostCard
+            post={post}
+            isLiked={isLiked}
+            isSaved={isSaved}
+            onToggleLike={onToggleLike}
+            onToggleSave={onToggleSave}
+          />
+        </div>
       </div>
     </div>
   );
