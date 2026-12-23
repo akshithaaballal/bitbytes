@@ -151,7 +151,6 @@ export default function PostCard({
               <span
                 className="post-track-badge"
                 style={{
-                  color: trackConfig.color,
                   backgroundColor: trackConfig.bgTint,
                   borderColor: trackConfig.color,
                 }}
@@ -166,11 +165,11 @@ export default function PostCard({
           </div>
         </div>
 
-        {/* Right Header Status: optional NEW badge + Slide Counter Pill (non-overlapping) */}
+        {/* Right Header Status: optional New badge + Slide Counter Pill (non-overlapping) */}
         <div className="post-header-right">
           {showNewBadge && (
-            <span className="post-sticker-new" aria-label="New Post">
-              NEW
+            <span className="post-sticker-new" aria-label="New post">
+              New
             </span>
           )}
           <div className="post-slide-counter">
@@ -226,8 +225,14 @@ export default function PostCard({
             </div>
 
             <div className="slide-hook-tagline">
-              <span className="hook-pill" style={{ backgroundColor: trackConfig.color }}>
-                THE HOOK
+              <span
+                className="hook-pill"
+                style={{
+                  backgroundColor: trackConfig.bgTint,
+                  borderColor: trackConfig.color,
+                }}
+              >
+                The hook
               </span>
               <span className="hook-est-time">{post.read_minutes || 1} min read</span>
             </div>
@@ -237,13 +242,13 @@ export default function PostCard({
             </h3>
 
             <div className="slide-hook-topic-box">
-              <span className="topic-prefix">TOPIC:</span>
+              <span className="topic-prefix">Topic:</span>
               <span className="topic-name">{post.title}</span>
             </div>
 
             <div className="slide-hook-swipe-hint">
               <span>Swipe to unpack</span>
-              <span className="arrow-pulse">→</span>
+              <span className="arrow-pulse" aria-hidden="true">→</span>
             </div>
           </div>
         )}
@@ -252,8 +257,14 @@ export default function PostCard({
         {currentSlideData.type === 'mental_model' && (
           <div className="slide-content slide-mental-model">
             <div className="slide-section-header">
-              <span className="section-pill" style={{ color: trackConfig.color }}>
-                MENTAL MODEL
+              <span
+                className="section-pill"
+                style={{
+                  backgroundColor: trackConfig.bgTint,
+                  borderColor: trackConfig.color,
+                }}
+              >
+                Mental model
               </span>
             </div>
 
@@ -272,8 +283,8 @@ export default function PostCard({
         {currentSlideData.type === 'code' && (
           <div className="slide-content slide-code">
             <div className="slide-code-topbar">
-              <span className="code-lang-tag" style={{ color: trackConfig.color }}>
-                // PRODUCTION PATTERN
+              <span className="code-lang-tag" style={{ borderColor: trackConfig.color }}>
+                Production pattern
               </span>
               <button
                 type="button"
@@ -305,15 +316,21 @@ export default function PostCard({
         {currentSlideData.type === 'key_points' && (
           <div className="slide-content slide-points">
             <div className="slide-section-header">
-              <span className="section-pill" style={{ color: trackConfig.color }}>
-                ARCHITECTURAL MECHANISM
+              <span
+                className="section-pill"
+                style={{
+                  backgroundColor: trackConfig.bgTint,
+                  borderColor: trackConfig.color,
+                }}
+              >
+                Architectural mechanism
               </span>
             </div>
 
             <ul className="slide-points-list">
               {currentSlideData.points.map((pt, idx) => (
                 <li key={idx} className="slide-point-item">
-                  <span className="point-bullet" style={{ color: trackConfig.color }}>
+                  <span className="point-bullet">
                     0{idx + 1}
                   </span>
                   <span className="point-text">{renderInlineMarkdown(pt)}</span>
@@ -327,8 +344,14 @@ export default function PostCard({
         {currentSlideData.type === 'complexity' && (
           <div className="slide-content slide-complexity">
             <div className="slide-section-header">
-              <span className="section-pill" style={{ color: trackConfig.color }}>
-                SYSTEMS COMPLEXITY
+              <span
+                className="section-pill"
+                style={{
+                  backgroundColor: trackConfig.bgTint,
+                  borderColor: trackConfig.color,
+                }}
+              >
+                Systems complexity
               </span>
             </div>
 
@@ -337,7 +360,7 @@ export default function PostCard({
                 {currentSlideData.complexityEntries.map(([k, v]) => (
                   <div key={k} className="complexity-cell">
                     <span className="complexity-key">{k.replace(/_/g, ' ')}</span>
-                    <span className="complexity-val" style={{ color: trackConfig.color }}>
+                    <span className="complexity-val">
                       {String(v)}
                     </span>
                   </div>
@@ -347,8 +370,14 @@ export default function PostCard({
 
             {currentSlideData.interviewTip && (
               <div className="interview-tip-box" style={{ borderColor: trackConfig.color }}>
-                <span className="tip-badge" style={{ backgroundColor: trackConfig.color }}>
-                  INTERVIEW MENTAL MODEL
+                <span
+                  className="tip-badge"
+                  style={{
+                    backgroundColor: trackConfig.bgTint,
+                    borderColor: trackConfig.color,
+                  }}
+                >
+                  Interview mental model
                 </span>
                 <p className="tip-text">"{currentSlideData.interviewTip}"</p>
               </div>
@@ -360,15 +389,21 @@ export default function PostCard({
         {currentSlideData.type === 'source' && (
           <div className="slide-content slide-source">
             <div className="slide-section-header">
-              <span className="section-pill" style={{ color: trackConfig.color }}>
-                SOURCE & DISCUSSION
+              <span
+                className="section-pill"
+                style={{
+                  backgroundColor: trackConfig.bgTint,
+                  borderColor: trackConfig.color,
+                }}
+              >
+                Source &amp; discussion
               </span>
             </div>
 
             <div className="source-domain-card">
               {currentSlideData.source ? (
                 <>
-                  <span className="source-label">{currentSlideData.sourceLabel || 'SOURCE'}:</span>
+                  <span className="source-label">{currentSlideData.sourceLabel || 'Source'}:</span>
                   <a
                     href={currentSlideData.source.url}
                     target="_blank"
@@ -400,7 +435,7 @@ export default function PostCard({
                 </>
               ) : (
                 <>
-                  <span className="source-label">SOURCE</span>
+                  <span className="source-label">Source</span>
                   <span className="source-full-title">
                     No source is available for this bite.
                   </span>
@@ -415,10 +450,10 @@ export default function PostCard({
                   target="_blank"
                   rel="noopener noreferrer"
                   className="btn-discuss-telegram"
-                  style={{ backgroundColor: trackConfig.color }}
                   onClick={(e) => e.stopPropagation()}
                 >
-                  Discuss on Telegram ✈
+                  <span>Discuss on Telegram</span>
+                  <span aria-hidden="true">↗</span>
                 </a>
               )}
 
@@ -431,7 +466,8 @@ export default function PostCard({
                 }}
                 disabled={storyExporting}
               >
-                {storyExporting ? 'Generating...' : 'Share as Story (PNG) ⇪'}
+                <span>{storyExporting ? 'Generating...' : 'Share as Story (PNG)'}</span>
+                <span aria-hidden="true">⇪</span>
               </button>
             </div>
           </div>

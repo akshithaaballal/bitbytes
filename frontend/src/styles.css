@@ -1,35 +1,10 @@
 /* ==========================================================================
-   BitBytes — Instagram for Technical Concepts Design System
-   Aesthetic: Tactile Risograph Paper, 2px Ink Borders, Neo-Brutalist Hard Shadows.
-   Typography: Space Grotesk (Display), IBM Plex Sans (Body), JetBrains Mono (Code).
-   No blue-purple gradients, no glassmorphism, no AI sheen.
+   BitBytes — Technical Concepts Feed Design System
+   Aesthetic: Tactile Risograph Paper, Subtle Ink Borders, Flat Color Tokens.
+   Typography: IBM Plex Sans (UI & Display), JetBrains Mono (Code only).
    ========================================================================== */
 
 /* Self-hosted Latin Fonts */
-@font-face {
-  font-family: 'Space Grotesk';
-  font-style: normal;
-  font-weight: 500;
-  font-display: swap;
-  src: url('/fonts/space-grotesk-500.woff2') format('woff2');
-}
-
-@font-face {
-  font-family: 'Space Grotesk';
-  font-style: normal;
-  font-weight: 600;
-  font-display: swap;
-  src: url('/fonts/space-grotesk-600.woff2') format('woff2');
-}
-
-@font-face {
-  font-family: 'Space Grotesk';
-  font-style: normal;
-  font-weight: 700;
-  font-display: swap;
-  src: url('/fonts/space-grotesk-700.woff2') format('woff2');
-}
-
 @font-face {
   font-family: 'IBM Plex Sans';
   font-style: normal;
@@ -55,6 +30,14 @@
 }
 
 @font-face {
+  font-family: 'IBM Plex Sans';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('/fonts/ibm-plex-sans-600.woff2') format('woff2');
+}
+
+@font-face {
   font-family: 'JetBrains Mono';
   font-style: normal;
   font-weight: 400;
@@ -74,7 +57,10 @@
    CSS Custom Properties & Color Tokens
    ========================================================================== */
 :root {
-  /* Softer Warm Cream Risograph Paper Palette */
+  --font-sans: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+
+  /* Warm Cream Risograph Paper Palette */
   --bg-canvas: #F6F3EC;
   --bg-surface: #FFFDF9;
   --bg-surface-secondary: #F0EDE5;
@@ -82,35 +68,33 @@
   --bg-input: #FFFFFF;
   --bg-card: #FFFDF9;
 
-  /* Softer dark charcoal borders — no pure black */
   --border: rgba(43, 42, 39, 0.85);
   --border-light: rgba(43, 42, 39, 0.45);
-  --border-subtle: #E3DDD2;
+  --border-subtle: #DCD5C8;
   --border-width: 1.5px;
 
-  /* Soft, layered, diffused shadows — no hard offset */
   --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.04), 0 2px 5px rgba(40, 30, 10, 0.05);
   --shadow-offset: 0 1px 2px rgba(0, 0, 0, 0.04), 0 6px 16px rgba(40, 30, 10, 0.07);
   --shadow-offset-hover: 0 2px 4px rgba(0, 0, 0, 0.05), 0 10px 24px rgba(40, 30, 10, 0.11);
   --shadow-modal: 0 4px 12px rgba(0, 0, 0, 0.08), 0 20px 48px rgba(40, 30, 10, 0.15);
 
-  --text-primary: #2B2A27;
-  --text-secondary: #58554F;
-  --text-muted: #827F77;
+  --text-primary: #1F1E1C;
+  --text-secondary: #484640;
+  --text-muted: #59564E;
 
-  /* Signature lime/chartreuse, slightly toned down */
   --accent: #CFEF2B;
   --accent-contrast: #181715;
   --accent-hover: #C2E224;
   --accent-subtle: rgba(207, 239, 43, 0.18);
+  --focus-ring: #181715;
 
-  --danger: #EF4444;
-  --success: #10B981;
+  --danger: #DC2626;
+  --success: #059669;
   --story-ring-bg: #E4DFD4;
 }
 
 [data-theme='dark'] {
-  /* Warm Rich Charcoal Dark Mode (NOT cold navy) */
+  /* Warm Rich Charcoal Dark Mode */
   --bg-canvas: #181715;
   --bg-surface: #22201D;
   --bg-surface-secondary: #2C2A26;
@@ -118,9 +102,9 @@
   --bg-input: #1B1A18;
   --bg-card: #22201D;
 
-  --border: rgba(220, 215, 203, 0.22);
-  --border-light: rgba(220, 215, 203, 0.35);
-  --border-subtle: rgba(220, 215, 203, 0.12);
+  --border: rgba(220, 215, 203, 0.24);
+  --border-light: rgba(220, 215, 203, 0.4);
+  --border-subtle: rgba(220, 215, 203, 0.14);
   --border-width: 1.5px;
 
   --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.3);
@@ -129,16 +113,17 @@
   --shadow-modal: 0 8px 32px rgba(0, 0, 0, 0.6);
 
   --text-primary: #F6F3EC;
-  --text-secondary: #B6B2A8;
-  --text-muted: #848179;
+  --text-secondary: #C8C4BA;
+  --text-muted: #A9A59B;
 
   --accent: #CFEF2B;
   --accent-contrast: #181715;
   --accent-hover: #D7F538;
   --accent-subtle: rgba(207, 239, 43, 0.14);
+  --focus-ring: #CFEF2B;
 
-  --danger: #EF4444;
-  --success: #10B981;
+  --danger: #F87171;
+  --success: #34D399;
   --story-ring-bg: #32302C;
 }
 
@@ -154,7 +139,9 @@
 body {
   background-color: var(--bg-canvas);
   color: var(--text-primary);
-  font-family: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-family: var(--font-sans);
+  font-feature-settings: "kern" 1, "liga" 1, "calt" 1, "ss01" 0, "ss02" 0, "ss03" 0, "ss04" 0, "salt" 0;
+  font-variant-alternates: normal;
   font-size: 14px;
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
@@ -163,15 +150,23 @@ body {
 }
 
 h1, h2, h3, h4, h5 {
-  font-family: 'Space Grotesk', -apple-system, sans-serif;
+  font-family: var(--font-sans);
+  font-feature-settings: "kern" 1, "liga" 1, "calt" 1, "ss01" 0, "ss02" 0, "ss03" 0, "ss04" 0, "salt" 0;
+  font-variant-alternates: normal;
   font-weight: 700;
   letter-spacing: -0.02em;
   color: var(--text-primary);
   line-height: 1.25;
 }
 
+button, input, select, textarea {
+  font-family: var(--font-sans);
+  font-feature-settings: "kern" 1, "liga" 1, "calt" 1, "ss01" 0, "ss02" 0, "ss03" 0, "ss04" 0, "salt" 0;
+  font-variant-alternates: normal;
+}
+
 button {
-  font-family: inherit;
+  color: inherit;
   border: none;
   background: none;
   cursor: pointer;
@@ -184,12 +179,19 @@ a {
 }
 
 code, pre {
-  font-family: 'JetBrains Mono', monospace;
+  font-family: var(--font-mono);
 }
 
-/* Accessible Focus States */
-button:focus-visible, a:focus-visible, input:focus-visible {
-  outline: 2px solid var(--accent);
+/* Accessible Keyboard Focus States */
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+[tabindex]:focus-visible,
+[role="button"]:focus-visible,
+[role="tab"]:focus-visible {
+  outline: 2px solid var(--focus-ring);
   outline-offset: 2px;
 }
 
@@ -217,7 +219,7 @@ button:focus-visible, a:focus-visible, input:focus-visible {
   width: 100%;
   max-width: 1140px;
   margin: 0 auto;
-  padding: 24px 16px 80px;
+  padding: 16px 16px 64px;
 }
 
 /* Column 1: Desktop Left Rail */
@@ -263,7 +265,7 @@ button:focus-visible, a:focus-visible, input:focus-visible {
 }
 
 .brand-logo-text {
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: var(--font-sans);
   font-size: 22px;
   font-weight: 700;
   letter-spacing: -0.03em;
@@ -313,8 +315,8 @@ button:focus-visible, a:focus-visible, input:focus-visible {
   margin-left: auto;
   background-color: var(--accent);
   color: var(--accent-contrast);
-  font-size: 11px;
-  font-family: 'JetBrains Mono', monospace;
+  font-size: 13px;
+  font-family: var(--font-sans);
   font-weight: 700;
   padding: 2px 8px;
   border-radius: 999px;
@@ -336,7 +338,7 @@ button:focus-visible, a:focus-visible, input:focus-visible {
   padding: 11px 16px;
   background-color: var(--accent);
   color: var(--accent-contrast);
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: var(--font-sans);
   font-weight: 700;
   font-size: 13px;
   border: var(--border-width) solid var(--border);
@@ -363,7 +365,7 @@ button:focus-visible, a:focus-visible, input:focus-visible {
   padding: 9px 14px;
   background-color: var(--bg-surface);
   color: var(--text-secondary);
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 600;
   border: var(--border-width) solid var(--border);
   box-shadow: var(--shadow-sm);
@@ -384,10 +386,10 @@ button:focus-visible, a:focus-visible, input:focus-visible {
   box-shadow: var(--shadow-sm);
 }
 
-/* Column 2: Centered 470px Mobile-First Center Feed Column */
+/* Column 2: Centered Feed Column */
 .instagram-center-column {
   width: 100%;
-  max-width: 470px;
+  max-width: 480px;
   display: flex;
   flex-direction: column;
 }
@@ -398,8 +400,8 @@ button:focus-visible, a:focus-visible, input:focus-visible {
   flex-direction: column;
   width: 280px;
   position: sticky;
-  top: 24px;
-  height: calc(100vh - 48px);
+  top: 16px;
+  height: calc(100vh - 32px);
   gap: 16px;
 }
 
@@ -407,11 +409,11 @@ button:focus-visible, a:focus-visible, input:focus-visible {
   background-color: var(--bg-surface);
   border: var(--border-width) solid var(--border);
   box-shadow: var(--shadow-offset);
-  border-radius: 18px;
-  padding: 18px 20px;
+  border-radius: 16px;
+  padding: 16px;
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 8px;
   transition: box-shadow 160ms cubic-bezier(0.2, 0.8, 0.4, 1);
 }
 
@@ -419,19 +421,26 @@ button:focus-visible, a:focus-visible, input:focus-visible {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  font-family: 'Space Grotesk', sans-serif;
+  gap: 8px;
+  font-family: var(--font-sans);
   font-weight: 700;
-  font-size: 13px;
+  font-size: 14px;
   color: var(--text-primary);
+}
+
+.sidebar-title-with-icon {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
 }
 
 .streak-tag {
   background-color: var(--accent);
   color: var(--accent-contrast);
-  font-size: 10px;
-  font-family: 'JetBrains Mono', monospace;
+  font-size: 13px;
+  font-family: var(--font-sans);
   font-weight: 700;
-  padding: 3px 8px;
+  padding: 2px 8px;
   border-radius: 999px;
   border: 1px solid var(--border);
   box-shadow: var(--shadow-sm);
@@ -444,10 +453,10 @@ button:focus-visible, a:focus-visible, input:focus-visible {
 }
 
 .streak-count-val {
-  font-family: 'Space Grotesk', sans-serif;
-  font-size: 38px;
+  font-family: var(--font-sans);
+  font-size: 32px;
   font-weight: 700;
-  line-height: 1;
+  line-height: 1.1;
   color: var(--text-primary);
 }
 
@@ -457,14 +466,14 @@ button:focus-visible, a:focus-visible, input:focus-visible {
 }
 
 .sidebar-note-text {
-  font-size: 12px;
+  font-size: 13px;
   color: var(--text-secondary);
   line-height: 1.45;
 }
 
 .progress-badge {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 12px;
+  font-family: var(--font-sans);
+  font-size: 13px;
   font-weight: 700;
   color: var(--text-primary);
 }
@@ -488,8 +497,8 @@ button:focus-visible, a:focus-visible, input:focus-visible {
 .sidebar-progress-stats {
   display: flex;
   justify-content: space-between;
-  font-size: 11px;
-  font-family: 'JetBrains Mono', monospace;
+  font-size: 13px;
+  font-family: var(--font-sans);
   color: var(--text-muted);
 }
 
@@ -497,15 +506,16 @@ button:focus-visible, a:focus-visible, input:focus-visible {
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 10px 14px;
+  gap: 8px;
+  padding: 8px 16px;
   background-color: var(--bg-surface-secondary);
   color: var(--text-primary);
-  font-family: 'Space Grotesk', sans-serif;
-  font-size: 13px;
+  font-family: var(--font-sans);
+  font-size: 13.5px;
   font-weight: 700;
   border: var(--border-width) solid var(--border);
   box-shadow: var(--shadow-sm);
-  border-radius: 14px;
+  border-radius: 12px;
   min-height: 40px;
   transition: all 160ms cubic-bezier(0.2, 0.8, 0.4, 1);
 }
@@ -528,8 +538,8 @@ button:focus-visible, a:focus-visible, input:focus-visible {
 }
 
 .qr-widget-title {
-  font-family: 'Space Grotesk', sans-serif;
-  font-size: 13px;
+  font-family: var(--font-sans);
+  font-size: 13.5px;
   font-weight: 700;
 }
 
@@ -543,8 +553,8 @@ button:focus-visible, a:focus-visible, input:focus-visible {
 }
 
 .qr-widget-handle {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 11px;
+  font-family: var(--font-sans);
+  font-size: 13px;
   color: var(--text-muted);
 }
 
@@ -593,17 +603,17 @@ button:focus-visible, a:focus-visible, input:focus-visible {
 }
 
 .logo-text {
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: var(--font-sans);
   font-size: 20px;
   font-weight: 700;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.02em;
   color: var(--text-primary);
 }
 
 .topbar-actions {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
 }
 
 .topbar-theme-btn {
@@ -629,15 +639,16 @@ button:focus-visible, a:focus-visible, input:focus-visible {
   padding: 6px 14px;
   background-color: var(--accent);
   color: var(--accent-contrast);
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: var(--font-sans);
   font-weight: 700;
-  font-size: 12px;
+  font-size: 13px;
   border: var(--border-width) solid var(--border);
   box-shadow: var(--shadow-sm);
   border-radius: 999px;
   min-height: 36px;
   display: inline-flex;
   align-items: center;
+  gap: 8px;
   transition: all 160ms cubic-bezier(0.2, 0.8, 0.4, 1);
 }
 
@@ -647,27 +658,27 @@ button:focus-visible, a:focus-visible, input:focus-visible {
 }
 
 /* ==========================================================================
-   Profile Hero Header (The New Hero)
+   Profile Hero Header
    ========================================================================== */
 .profile-hero-section {
   display: flex;
   flex-direction: column;
-  gap: 16px;
-  padding: 16px 4px 20px;
+  gap: 8px;
+  padding: 8px 0 12px;
 }
 
 .profile-hero-top {
   display: flex;
   align-items: center;
-  gap: 20px;
+  gap: 16px;
 }
 
 .profile-avatar-outer {
-  width: 78px;
-  height: 78px;
+  width: 48px;
+  height: 48px;
   border-radius: 50%;
   border: 2px solid var(--border);
-  box-shadow: 0 4px 16px rgba(40, 30, 10, 0.1);
+  box-shadow: var(--shadow-sm);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -676,8 +687,8 @@ button:focus-visible, a:focus-visible, input:focus-visible {
 }
 
 .profile-avatar-inner {
-  width: 68px;
-  height: 68px;
+  width: 40px;
+  height: 40px;
   border-radius: 50%;
   border: 1.5px solid var(--border);
   background-color: #FFFFFF;
@@ -685,18 +696,19 @@ button:focus-visible, a:focus-visible, input:focus-visible {
   align-items: center;
   justify-content: center;
   overflow: hidden;
-  padding: 6px;
+  padding: 4px;
 }
 
 .profile-avatar-glyph {
-  font-size: 32px;
+  font-size: 20px;
 }
 
 .profile-info-column {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 4px;
   flex: 1;
+  min-width: 0;
 }
 
 .profile-handle-row {
@@ -706,69 +718,84 @@ button:focus-visible, a:focus-visible, input:focus-visible {
 }
 
 .profile-handle {
-  font-size: 24px;
+  font-size: 20px;
   font-weight: 700;
+  line-height: 1.2;
   color: var(--text-primary);
 }
 
 .profile-stats-row {
   display: flex;
-  gap: 18px;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 16px;
 }
 
 .stat-item {
   display: flex;
-  flex-direction: column;
+  flex-direction: row;
+  align-items: baseline;
+  gap: 6px;
 }
 
 .stat-num {
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: var(--font-sans);
   font-weight: 700;
-  font-size: 16px;
+  font-size: 15px;
   color: var(--text-primary);
 }
 
 .stat-label {
-  font-size: 11px;
+  font-family: var(--font-sans);
+  font-size: 13px;
   color: var(--text-muted);
 }
 
 .profile-bio-box {
-  line-height: 1.45;
+  line-height: 1.4;
 }
 
 .profile-bio-text {
   font-size: 13.5px;
+  line-height: 1.4;
   color: var(--text-secondary);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
 }
 
 .profile-actions-bar {
   display: flex;
-  gap: 10px;
+  align-items: center;
+  gap: 8px;
   position: relative;
+  padding-top: 4px;
 }
 
 .btn-primary-follow {
-  flex: 1;
-  display: flex;
+  flex: 0 1 auto;
+  display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 10px 16px;
+  gap: 8px;
+  padding: 6px 14px;
   background-color: var(--accent);
   color: var(--accent-contrast);
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: var(--font-sans);
   font-weight: 700;
-  font-size: 13.5px;
+  font-size: 13px;
   border: var(--border-width) solid var(--border);
-  box-shadow: var(--shadow-offset);
-  border-radius: 14px;
-  min-height: 44px;
+  box-shadow: var(--shadow-sm);
+  border-radius: 10px;
+  min-height: 36px;
+  white-space: nowrap;
   transition: transform 160ms cubic-bezier(0.2, 0.8, 0.4, 1), box-shadow 160ms cubic-bezier(0.2, 0.8, 0.4, 1);
 }
 
 .btn-primary-follow:hover {
   transform: translateY(-1px);
-  box-shadow: var(--shadow-offset-hover);
+  box-shadow: var(--shadow-offset);
 }
 
 .btn-primary-follow:active {
@@ -777,20 +804,27 @@ button:focus-visible, a:focus-visible, input:focus-visible {
 }
 
 .btn-secondary-copy, .btn-desktop-scan {
-  display: flex;
+  display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 10px 14px;
+  gap: 8px;
+  padding: 6px 12px;
   background-color: var(--bg-surface);
   color: var(--text-primary);
-  font-family: 'Space Grotesk', sans-serif;
-  font-weight: 700;
+  font-family: var(--font-sans);
+  font-weight: 600;
   font-size: 13px;
   border: var(--border-width) solid var(--border);
   box-shadow: var(--shadow-sm);
-  border-radius: 14px;
-  min-height: 44px;
+  border-radius: 10px;
+  min-height: 36px;
+  white-space: nowrap;
   transition: all 160ms cubic-bezier(0.2, 0.8, 0.4, 1);
+}
+
+/* Shown only when the right sidebar is hidden (<= 1024px) */
+.btn-desktop-scan {
+  display: none;
 }
 
 .btn-secondary-copy:hover, .btn-desktop-scan:hover {
@@ -873,138 +907,152 @@ button:focus-visible, a:focus-visible, input:focus-visible {
 }
 
 .qr-popover-sub {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 11px;
+  font-family: var(--font-sans);
+  font-size: 13px;
   color: var(--text-secondary);
 }
 
-/* Schedule & Live Countdown Banner */
-.drop-schedule-banner {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  background-color: var(--bg-surface-secondary);
-  border: var(--border-width) solid var(--border);
-  border-radius: 14px;
-  box-shadow: var(--shadow-sm);
-  padding: 8px 12px;
-  font-size: 11.5px;
-  color: var(--text-secondary);
-  flex-wrap: wrap;
-  gap: 6px;
-}
-
-.cadence-label {
-  font-weight: 600;
-}
-
-.schedule-divider {
+/* Muted plain-text dispatch cadence line */
+.cadence-note {
+  font-family: var(--font-sans);
+  font-size: 13px;
+  line-height: 1.4;
   color: var(--text-muted);
+  margin: 0;
 }
 
-.countdown-pill {
-  font-family: 'JetBrains Mono', monospace;
-  color: var(--text-primary);
-}
-
-.countdown-timer {
-  background-color: var(--accent);
-  color: var(--accent-contrast);
-  padding: 2px 8px;
-  border-radius: 999px;
-  border: 1px solid var(--border);
-  box-shadow: var(--shadow-sm);
-  font-weight: 700;
-  margin-left: 4px;
-}
-
-/* Pinned Highlights Strip */
+/* Study mode pill chips strip */
 .highlights-row-strip {
   display: flex;
-  gap: 14px;
-  overflow-x: auto;
-  padding: 4px 0 8px;
-  scrollbar-width: none;
-}
-
-.highlights-row-strip::-webkit-scrollbar {
-  display: none;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 0 0;
 }
 
 .highlight-item-btn {
-  display: flex;
-  flex-direction: column;
+  display: inline-flex;
+  flex-direction: row;
   align-items: center;
-  gap: 6px;
+  gap: 8px;
   flex-shrink: 0;
-  min-width: 68px;
-}
-
-.highlight-ring {
-  width: 58px;
-  height: 58px;
-  border-radius: 50%;
-  border: 2px solid;
+  min-height: 32px;
+  padding: 6px 12px;
+  border-radius: 999px;
   background-color: var(--bg-surface);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  box-shadow: 0 2px 8px rgba(40, 30, 10, 0.06);
-  transition: transform 160ms cubic-bezier(0.2, 0.8, 0.4, 1), box-shadow 160ms cubic-bezier(0.2, 0.8, 0.4, 1);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-primary);
+  white-space: nowrap;
+  transition: background-color 160ms ease, border-color 160ms ease, transform 160ms ease;
 }
 
-.highlight-item-btn:hover .highlight-ring {
-  transform: translateY(-2px) scale(1.04);
-  box-shadow: 0 4px 14px rgba(40, 30, 10, 0.1);
+.highlight-item-btn:hover {
+  background-color: var(--bg-surface-secondary);
+  border-color: var(--border-light);
+  transform: translateY(-1px);
 }
 
 .highlight-icon {
-  font-size: 22px;
-  color: #000000;
+  font-size: 13px;
+  color: var(--text-primary);
   display: inline-flex;
   align-items: center;
   justify-content: center;
 }
 
-[data-theme='dark'] .highlight-icon {
-  color: #FFFFFF;
-}
-
 .highlight-title {
-  font-size: 11px;
+  font-family: var(--font-sans);
+  font-size: 13px;
   font-weight: 600;
-  color: var(--text-secondary);
-  text-align: center;
+  color: var(--text-primary);
 }
 
 /* ==========================================================================
-   Stories Row with Segmented Rings
+   Topics Row with Segmented Rings, Fade Masks & Scroll Arrows
    ========================================================================== */
 .stories-row-container {
-  padding: 10px 0 16px;
+  padding: 8px 0 12px;
   border-bottom: 1px solid var(--border-subtle);
-  margin-bottom: 20px;
+  margin-bottom: 16px;
+}
+
+.stories-viewport {
+  position: relative;
+  display: flex;
+  align-items: center;
 }
 
 .stories-scroll-strip {
   display: flex;
   gap: 16px;
   overflow-x: auto;
-  padding: 4px 4px 10px;
+  padding: 4px 4px 2px;
   scrollbar-width: none;
+  scroll-behavior: smooth;
+  width: 100%;
 }
 
 .stories-scroll-strip::-webkit-scrollbar {
   display: none;
 }
 
+.stories-edge-fade {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 44px;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.stories-fade-left {
+  left: 0;
+  background: linear-gradient(to right, var(--bg-canvas) 20%, transparent);
+}
+
+.stories-fade-right {
+  right: 0;
+  background: linear-gradient(to left, var(--bg-canvas) 20%, transparent);
+}
+
+.stories-scroll-arrow {
+  position: absolute;
+  top: 14px;
+  z-index: 4;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background-color: var(--bg-surface);
+  color: var(--text-primary);
+  border: var(--border-width) solid var(--border);
+  box-shadow: var(--shadow-sm);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  transition: transform 150ms ease, background-color 150ms ease;
+}
+
+.stories-scroll-arrow:hover {
+  background-color: var(--bg-surface-secondary);
+  transform: scale(1.06);
+}
+
+.stories-arrow-left {
+  left: 0;
+}
+
+.stories-arrow-right {
+  right: 0;
+}
+
 .story-avatar-btn {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 6px;
+  gap: 8px;
   flex-shrink: 0;
-  min-width: 68px;
+  min-width: 60px;
   position: relative;
   transition: transform 160ms cubic-bezier(0.2, 0.8, 0.4, 1);
 }
@@ -1015,8 +1063,8 @@ button:focus-visible, a:focus-visible, input:focus-visible {
 
 .story-ring-wrapper {
   position: relative;
-  width: 68px;
-  height: 68px;
+  width: 52px;
+  height: 52px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1031,46 +1079,55 @@ button:focus-visible, a:focus-visible, input:focus-visible {
 }
 
 .story-inner-badge {
-  width: 52px;
-  height: 52px;
+  width: 40px;
+  height: 40px;
   border-radius: 50%;
   border: 2px solid;
   display: flex;
   align-items: center;
   justify-content: center;
   z-index: 1;
-  box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.04), 0 2px 6px rgba(40, 30, 10, 0.06);
+  box-shadow: inset 0 0 8px rgba(0, 0, 0, 0.04), 0 2px 6px rgba(40, 30, 10, 0.06);
   transition: all 160ms ease;
 }
 
 .story-avatar-btn:hover .story-inner-badge {
-  box-shadow: inset 0 0 12px rgba(0, 0, 0, 0.06), 0 4px 12px rgba(40, 30, 10, 0.1);
+  box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.06), 0 4px 10px rgba(40, 30, 10, 0.1);
 }
 
-.story-badge-text {
-  font-family: 'Space Grotesk', sans-serif;
-  font-weight: 700;
-  font-size: 13px;
-  letter-spacing: -0.02em;
+.story-badge-icon {
+  font-size: 16px;
+  color: var(--text-primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .story-unread-pill {
   position: absolute;
-  top: 0;
-  right: 0;
+  top: -4px;
+  right: -4px;
   z-index: 2;
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 10px;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 5px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-sans);
+  font-size: 13px;
   font-weight: 700;
-  color: #181715;
-  padding: 1px 6px;
+  line-height: 1;
+  background-color: var(--bg-surface);
+  color: var(--text-primary);
   border-radius: 999px;
   border: 1.5px solid var(--border);
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.12);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.18);
 }
 
 .story-track-label {
-  font-size: 11px;
+  font-family: var(--font-sans);
+  font-size: 13px;
   font-weight: 600;
   color: var(--text-secondary);
   white-space: nowrap;
@@ -1083,7 +1140,7 @@ button:focus-visible, a:focus-visible, input:focus-visible {
   display: flex;
   align-items: center;
   gap: 12px;
-  margin-bottom: 20px;
+  margin-bottom: 16px;
 }
 
 .divider-line {
@@ -1093,11 +1150,10 @@ button:focus-visible, a:focus-visible, input:focus-visible {
 }
 
 .divider-label {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 11px;
-  font-weight: 700;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 600;
   color: var(--text-muted);
-  letter-spacing: 0.05em;
 }
 
 /* ==========================================================================
@@ -1106,7 +1162,7 @@ button:focus-visible, a:focus-visible, input:focus-visible {
 .vertical-feed-stream {
   display: flex;
   flex-direction: column;
-  gap: 28px;
+  gap: 24px;
 }
 
 .post-card {
@@ -1114,31 +1170,30 @@ button:focus-visible, a:focus-visible, input:focus-visible {
   background-color: var(--bg-surface);
   border: var(--border-width) solid var(--border);
   box-shadow: var(--shadow-offset);
-  border-radius: 18px;
+  border-radius: 16px;
   overflow: hidden;
   display: flex;
   flex-direction: column;
   transition: box-shadow 160ms cubic-bezier(0.2, 0.8, 0.4, 1);
 }
 
-/* Right-aligned header pills container (prevents NEW overlapping slide counter) */
+/* Right-aligned header pills container (prevents New badge overlapping slide counter) */
 .post-header-right {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 8px;
   flex-shrink: 0;
 }
 
-/* "NEW" pill inside header */
+/* "New" pill inside header */
 .post-sticker-new {
   display: inline-flex;
   align-items: center;
   background-color: var(--accent);
   color: var(--accent-contrast);
-  font-family: 'Space Grotesk', sans-serif;
-  font-size: 10px;
-  font-weight: 800;
-  letter-spacing: 0.05em;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 700;
   padding: 2px 8px;
   border: 1px solid var(--border);
   box-shadow: var(--shadow-sm);
@@ -1146,10 +1201,10 @@ button:focus-visible, a:focus-visible, input:focus-visible {
 }
 
 .post-catchup-badge {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 10px;
+  font-family: var(--font-sans);
+  font-size: 13px;
   font-weight: 600;
-  padding: 1px 7px;
+  padding: 2px 8px;
   border-radius: 999px;
   background-color: var(--bg-surface-secondary);
   color: var(--text-secondary);
@@ -1211,9 +1266,9 @@ button:focus-visible, a:focus-visible, input:focus-visible {
 }
 
 .post-username {
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: var(--font-sans);
   font-weight: 700;
-  font-size: 13.5px;
+  font-size: 14px;
   color: var(--text-primary);
 }
 
@@ -1222,22 +1277,24 @@ button:focus-visible, a:focus-visible, input:focus-visible {
 }
 
 .post-track-badge {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 10.5px;
-  font-weight: 700;
-  padding: 2px 8px;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-primary);
+  padding: 2px 10px;
   border-radius: 999px;
   border: 1px solid;
 }
 
 .post-timestamp {
-  font-size: 11px;
+  font-family: var(--font-sans);
+  font-size: 13px;
   color: var(--text-muted);
 }
 
 .post-slide-counter {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 11px;
+  font-family: var(--font-sans);
+  font-size: 13px;
   font-weight: 600;
   color: var(--text-muted);
   background-color: var(--bg-surface-secondary);
@@ -1249,7 +1306,7 @@ button:focus-visible, a:focus-visible, input:focus-visible {
 /* Carousel Slide Stage */
 .carousel-stage {
   position: relative;
-  min-height: 390px;
+  min-height: 320px;
   background-color: var(--bg-surface);
   border-top: 2px solid;
   border-bottom: 1px solid var(--border-subtle);
@@ -1296,12 +1353,13 @@ button:focus-visible, a:focus-visible, input:focus-visible {
 
 /* Slide 1: Hook / Scenario */
 .slide-content {
-  padding: 24px 20px;
+  padding: 16px 20px;
   display: flex;
   flex-direction: column;
-  min-height: 390px;
+  min-height: 320px;
   position: relative;
   justify-content: space-between;
+  gap: 8px;
 }
 
 .slide-hook {
@@ -1312,41 +1370,40 @@ button:focus-visible, a:focus-visible, input:focus-visible {
   position: absolute;
   top: 16px;
   right: 16px;
-  width: 140px;
-  height: 140px;
-  opacity: 0.15;
+  width: 120px;
+  height: 120px;
+  opacity: 0.14;
   pointer-events: none;
 }
 
 .slide-hook-tagline {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
 }
 
 .hook-pill {
-  font-family: 'Space Grotesk', sans-serif;
-  font-size: 11px;
-  font-weight: 800;
-  letter-spacing: 0.05em;
-  color: #141413;
-  padding: 3px 8px;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-primary);
+  padding: 2px 10px;
   border-radius: 999px;
   border: 1px solid var(--border);
 }
 
 .hook-est-time {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 11px;
+  font-family: var(--font-sans);
+  font-size: 13px;
   color: var(--text-muted);
 }
 
 .slide-hook-question {
-  font-size: 24px;
+  font-size: 22px;
   font-weight: 700;
   line-height: 1.3;
   color: var(--text-primary);
-  margin: 16px 0;
+  margin: 8px 0;
 }
 
 .slide-hook-topic-box {
@@ -1357,19 +1414,19 @@ button:focus-visible, a:focus-visible, input:focus-visible {
   padding: 10px 14px;
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: 4px;
 }
 
 .topic-prefix {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 10px;
-  font-weight: 700;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 600;
   color: var(--text-muted);
 }
 
 .topic-name {
-  font-family: 'Space Grotesk', sans-serif;
-  font-size: 14px;
+  font-family: var(--font-sans);
+  font-size: 15px;
   font-weight: 700;
   color: var(--text-primary);
 }
@@ -1378,10 +1435,10 @@ button:focus-visible, a:focus-visible, input:focus-visible {
   display: flex;
   align-items: center;
   justify-content: flex-end;
-  gap: 6px;
-  font-family: 'Space Grotesk', sans-serif;
-  font-size: 12px;
-  font-weight: 700;
+  gap: 8px;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 600;
   color: var(--text-muted);
 }
 
@@ -1396,16 +1453,19 @@ button:focus-visible, a:focus-visible, input:focus-visible {
 
 /* Slide 2: Mental Model */
 .slide-section-header {
-  margin-bottom: 14px;
+  margin-bottom: 8px;
 }
 
 .section-pill {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 11px;
+  display: inline-flex;
+  align-items: center;
+  font-family: var(--font-sans);
+  font-size: 13px;
   font-weight: 700;
-  letter-spacing: 0.04em;
+  color: var(--text-primary);
   border-radius: 999px;
-  padding: 2px 8px;
+  border: 1px solid var(--border);
+  padding: 2px 10px;
 }
 
 .slide-explanation-text {
@@ -1461,22 +1521,28 @@ button:focus-visible, a:focus-visible, input:focus-visible {
 }
 
 .code-lang-tag {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 11px;
+  font-family: var(--font-sans);
+  font-size: 13px;
   font-weight: 700;
+  color: var(--text-primary);
+  border-bottom: 2px solid;
+  padding-bottom: 2px;
 }
 
 .btn-copy-code {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 11px;
+  font-family: var(--font-sans);
+  font-size: 13px;
   font-weight: 600;
   color: var(--text-primary);
   background-color: var(--bg-surface-secondary);
   border: 1px solid var(--border);
-  padding: 4px 10px;
+  padding: 4px 12px;
   border-radius: 8px;
   box-shadow: var(--shadow-sm);
   min-height: 32px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
   transition: all 160ms cubic-bezier(0.2, 0.8, 0.4, 1);
 }
 
@@ -1532,7 +1598,7 @@ button:focus-visible, a:focus-visible, input:focus-visible {
 }
 
 .point-bullet {
-  font-family: 'JetBrains Mono', monospace;
+  font-family: var(--font-sans);
   font-weight: 700;
   font-size: 13px;
 }
@@ -1561,46 +1627,46 @@ button:focus-visible, a:focus-visible, input:focus-visible {
 }
 
 .complexity-key {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 10px;
-  font-weight: 700;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 600;
   color: var(--text-muted);
-  text-transform: uppercase;
 }
 
 .complexity-val {
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: var(--font-sans);
   font-weight: 700;
-  font-size: 13.5px;
+  font-size: 14px;
+  color: var(--text-primary);
 }
 
 .interview-tip-box {
   background-color: var(--bg-canvas);
   border: 1.5px solid;
   border-radius: 12px;
-  padding: 14px;
+  padding: 16px;
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 8px;
 }
 
 .tip-badge {
   display: inline-block;
   align-self: flex-start;
-  font-family: 'Space Grotesk', sans-serif;
-  font-size: 10px;
-  font-weight: 800;
-  color: #141413;
-  padding: 2px 8px;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-primary);
+  padding: 2px 10px;
   border-radius: 999px;
   border: 1px solid var(--border);
 }
 
 .tip-text {
-  font-size: 13.5px;
+  font-size: 14px;
   font-style: italic;
   color: var(--text-primary);
-  line-height: 1.45;
+  line-height: 1.5;
 }
 
 /* Slide 5: Source & Action */
@@ -1609,22 +1675,22 @@ button:focus-visible, a:focus-visible, input:focus-visible {
   border: var(--border-width) solid var(--border);
   box-shadow: var(--shadow-sm);
   border-radius: 12px;
-  padding: 14px;
+  padding: 16px;
   display: flex;
   flex-direction: column;
-  gap: 6px;
-  margin-bottom: 20px;
+  gap: 8px;
+  margin-bottom: 16px;
 }
 
 .source-label {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 10px;
-  font-weight: 700;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 600;
   color: var(--text-muted);
 }
 
 .source-title-link {
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: var(--font-sans);
   font-size: 16px;
   font-weight: 700;
   color: var(--text-primary);
@@ -1632,28 +1698,30 @@ button:focus-visible, a:focus-visible, input:focus-visible {
 }
 
 .source-full-title {
-  font-size: 12.5px;
+  font-size: 13.5px;
   color: var(--text-secondary);
 }
 
 .source-actions-group {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 8px;
 }
 
 .btn-discuss-telegram {
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 12px 16px;
-  color: #141413;
-  font-family: 'Space Grotesk', sans-serif;
+  gap: 8px;
+  padding: 10px 16px;
+  background-color: var(--accent);
+  color: var(--accent-contrast);
+  font-family: var(--font-sans);
   font-weight: 700;
   font-size: 14px;
   border: var(--border-width) solid var(--border);
   box-shadow: var(--shadow-offset);
-  border-radius: 14px;
+  border-radius: 12px;
   min-height: 44px;
   transition: transform 160ms cubic-bezier(0.2, 0.8, 0.4, 1), box-shadow 160ms cubic-bezier(0.2, 0.8, 0.4, 1);
 }
@@ -1672,15 +1740,16 @@ button:focus-visible, a:focus-visible, input:focus-visible {
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 10px 14px;
+  gap: 8px;
+  padding: 10px 16px;
   background-color: var(--bg-surface);
   color: var(--text-primary);
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: var(--font-sans);
   font-weight: 600;
-  font-size: 13px;
+  font-size: 13.5px;
   border: var(--border-width) solid var(--border);
   box-shadow: var(--shadow-sm);
-  border-radius: 14px;
+  border-radius: 12px;
   min-height: 44px;
   transition: all 160ms cubic-bezier(0.2, 0.8, 0.4, 1);
 }
@@ -1817,8 +1886,8 @@ button:focus-visible, a:focus-visible, input:focus-visible {
 }
 
 .btn-action-pill {
-  font-family: 'Space Grotesk', sans-serif;
-  font-size: 11px;
+  font-family: var(--font-sans);
+  font-size: 13px;
   font-weight: 700;
   padding: 5px 12px;
   border: 1.5px solid var(--border);
@@ -1837,8 +1906,8 @@ button:focus-visible, a:focus-visible, input:focus-visible {
 }
 
 .btn-telegram-link {
-  font-family: 'Space Grotesk', sans-serif;
-  font-size: 12px;
+  font-family: var(--font-sans);
+  font-size: 13px;
   font-weight: 700;
   color: var(--text-primary);
   padding: 5px 12px;
@@ -1873,7 +1942,7 @@ button:focus-visible, a:focus-visible, input:focus-visible {
 }
 
 .caption-username {
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: var(--font-sans);
   color: var(--text-primary);
   font-weight: 700;
 }
@@ -1900,8 +1969,8 @@ button:focus-visible, a:focus-visible, input:focus-visible {
 }
 
 .caption-tag {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 11px;
+  font-family: var(--font-sans);
+  font-size: 13px;
   color: var(--text-muted);
 }
 
@@ -1990,9 +2059,9 @@ button:focus-visible, a:focus-visible, input:focus-visible {
 }
 
 .story-header-badge {
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: var(--font-sans);
   font-weight: 800;
-  font-size: 11px;
+  font-size: 13px;
   color: #141413;
   padding: 3px 8px;
   border-radius: 999px;
@@ -2012,7 +2081,7 @@ button:focus-visible, a:focus-visible, input:focus-visible {
 }
 
 .story-header-sub {
-  font-size: 11px;
+  font-size: 13px;
   color: var(--text-muted);
 }
 
@@ -2067,8 +2136,8 @@ button:focus-visible, a:focus-visible, input:focus-visible {
 
 .story-track-pill {
   align-self: flex-start;
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 11px;
+  font-family: var(--font-sans);
+  font-size: 13px;
   font-weight: 700;
   padding: 3px 10px;
   border-radius: 999px;
@@ -2091,14 +2160,14 @@ button:focus-visible, a:focus-visible, input:focus-visible {
 }
 
 .story-hook-tag {
-  font-family: 'Space Grotesk', sans-serif;
-  font-size: 10px;
+  font-family: var(--font-sans);
+  font-size: 13px;
   font-weight: 800;
   letter-spacing: 0.05em;
 }
 
 .story-hook-text {
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: var(--font-sans);
   font-size: 16px;
   font-weight: 600;
   color: var(--text-primary);
@@ -2160,7 +2229,7 @@ button:focus-visible, a:focus-visible, input:focus-visible {
   padding: 8px 16px;
   background-color: var(--accent);
   color: var(--accent-contrast);
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: var(--font-sans);
   font-size: 13px;
   font-weight: 700;
   border: var(--border-width) solid var(--border);
@@ -2249,8 +2318,8 @@ button:focus-visible, a:focus-visible, input:focus-visible {
   background-color: var(--bg-surface);
   border: 1.5px solid var(--border-subtle);
   border-radius: 999px;
-  font-family: 'Space Grotesk', sans-serif;
-  font-size: 12px;
+  font-family: var(--font-sans);
+  font-size: 13px;
   font-weight: 600;
   color: var(--text-secondary);
   white-space: nowrap;
@@ -2322,8 +2391,8 @@ button:focus-visible, a:focus-visible, input:focus-visible {
 }
 
 .tile-track-tag {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 9px;
+  font-family: var(--font-sans);
+  font-size: 13px;
   font-weight: 800;
   color: #141413;
   padding: 2px 7px;
@@ -2332,8 +2401,8 @@ button:focus-visible, a:focus-visible, input:focus-visible {
 }
 
 .tile-multi-icon {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 10px;
+  font-family: var(--font-sans);
+  font-size: 13px;
   font-weight: 700;
   color: var(--text-muted);
 }
@@ -2347,9 +2416,9 @@ button:focus-visible, a:focus-visible, input:focus-visible {
 }
 
 .tile-title-text {
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: var(--font-sans);
   font-weight: 700;
-  font-size: 12px;
+  font-size: 13px;
   line-height: 1.25;
   color: var(--text-primary);
 }
@@ -2358,8 +2427,8 @@ button:focus-visible, a:focus-visible, input:focus-visible {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 10px;
+  font-family: var(--font-sans);
+  font-size: 13px;
   color: var(--text-muted);
   z-index: 1;
 }
@@ -2388,9 +2457,9 @@ button:focus-visible, a:focus-visible, input:focus-visible {
   padding: 8px 16px;
   background-color: var(--accent);
   color: var(--accent-contrast);
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: var(--font-sans);
   font-weight: 700;
-  font-size: 12px;
+  font-size: 13px;
   border: var(--border-width) solid var(--border);
   box-shadow: var(--shadow-sm);
   border-radius: 14px;
@@ -2428,7 +2497,7 @@ button:focus-visible, a:focus-visible, input:focus-visible {
   color: var(--text-secondary);
   border: var(--border-width) solid var(--border);
   box-shadow: var(--shadow-sm);
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: var(--font-sans);
   font-size: 13px;
   font-weight: 700;
   min-height: 38px;
@@ -2448,8 +2517,8 @@ button:focus-visible, a:focus-visible, input:focus-visible {
 }
 
 .saved-pill-count {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 11px;
+  font-family: var(--font-sans);
+  font-size: 13px;
   padding: 1px 6px;
   border-radius: 999px;
   background-color: rgba(0, 0, 0, 0.08);
@@ -2473,8 +2542,8 @@ button:focus-visible, a:focus-visible, input:focus-visible {
 }
 
 .saved-count {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 12px;
+  font-family: var(--font-sans);
+  font-size: 13px;
   color: var(--text-muted);
 }
 
@@ -2524,7 +2593,7 @@ button:focus-visible, a:focus-visible, input:focus-visible {
   padding: 10px 18px;
   background-color: var(--accent);
   color: var(--accent-contrast);
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: var(--font-sans);
   font-weight: 700;
   font-size: 13px;
   border: var(--border-width) solid var(--border);
@@ -2654,7 +2723,7 @@ button:focus-visible, a:focus-visible, input:focus-visible {
 }
 
 .visitor-badge {
-  font-size: 11px;
+  font-size: 13px;
   color: var(--text-muted);
 }
 
@@ -2693,14 +2762,14 @@ button:focus-visible, a:focus-visible, input:focus-visible {
 }
 
 .metric-val {
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: var(--font-sans);
   font-weight: 700;
   font-size: 14px;
   color: var(--text-primary);
 }
 
 .metric-label {
-  font-size: 10px;
+  font-size: 13px;
   color: var(--text-muted);
 }
 
@@ -2713,12 +2782,12 @@ button:focus-visible, a:focus-visible, input:focus-visible {
 .progress-labels {
   display: flex;
   justify-content: space-between;
-  font-size: 12px;
+  font-size: 13px;
   color: var(--text-secondary);
 }
 
 .progress-percent {
-  font-family: 'JetBrains Mono', monospace;
+  font-family: var(--font-sans);
   color: var(--text-primary);
 }
 
@@ -2743,7 +2812,7 @@ button:focus-visible, a:focus-visible, input:focus-visible {
   padding: 12px 16px;
   background-color: var(--accent);
   color: var(--accent-contrast);
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: var(--font-sans);
   font-weight: 700;
   font-size: 14px;
   border: var(--border-width) solid var(--border);
@@ -2797,7 +2866,7 @@ button:focus-visible, a:focus-visible, input:focus-visible {
 }
 
 .settings-desc {
-  font-size: 11px;
+  font-size: 13px;
   color: var(--text-muted);
 }
 
@@ -2807,8 +2876,8 @@ button:focus-visible, a:focus-visible, input:focus-visible {
   border: var(--border-width) solid var(--border);
   box-shadow: var(--shadow-sm);
   border-radius: 12px;
-  font-family: 'Space Grotesk', sans-serif;
-  font-size: 12px;
+  font-family: var(--font-sans);
+  font-size: 13px;
   font-weight: 700;
   min-height: 40px;
   transition: all 160ms cubic-bezier(0.2, 0.8, 0.4, 1);
@@ -2846,8 +2915,8 @@ button:focus-visible, a:focus-visible, input:focus-visible {
 }
 
 .ext-badge {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 11px;
+  font-family: var(--font-sans);
+  font-size: 13px;
   color: var(--text-muted);
 }
 
@@ -2857,7 +2926,7 @@ button:focus-visible, a:focus-visible, input:focus-visible {
 
 .profile-disclaimer {
   text-align: center;
-  font-size: 11px;
+  font-size: 13px;
   color: var(--text-muted);
   line-height: 1.4;
   padding: 0 8px;
@@ -2923,8 +2992,8 @@ button:focus-visible, a:focus-visible, input:focus-visible {
   right: -8px;
   background-color: var(--accent);
   color: var(--accent-contrast);
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 10px;
+  font-family: var(--font-sans);
+  font-size: 13px;
   font-weight: 800;
   padding: 1px 5px;
   border-radius: 999px;
@@ -2933,8 +3002,8 @@ button:focus-visible, a:focus-visible, input:focus-visible {
 }
 
 .tab-label-text {
-  font-family: 'Space Grotesk', sans-serif;
-  font-size: 10px;
+  font-family: var(--font-sans);
+  font-size: 13px;
   font-weight: 700;
 }
 
@@ -3072,13 +3141,12 @@ button:focus-visible, a:focus-visible, input:focus-visible {
 }
 
 .console-badge {
-  font-size: 11px;
-  font-family: 'JetBrains Mono', monospace;
+  font-size: 13px;
+  font-family: var(--font-sans);
   color: var(--accent);
   background-color: #141413;
   padding: 2px 8px;
   border-radius: 999px;
-  text-transform: uppercase;
 }
 
 .console-title {
@@ -3100,7 +3168,7 @@ button:focus-visible, a:focus-visible, input:focus-visible {
 
 .btn-back-landing, .btn-logout-operator {
   padding: 8px 16px;
-  font-size: 12px;
+  font-size: 13px;
   border-radius: 12px;
   min-height: 44px;
   display: inline-flex;
@@ -3189,8 +3257,8 @@ button:focus-visible, a:focus-visible, input:focus-visible {
   background: var(--bg-canvas);
   border: var(--border-width) solid var(--border);
   border-radius: 10px;
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 12px;
+  font-family: var(--font-sans);
+  font-size: 13px;
   color: var(--text-primary);
   display: flex;
   align-items: center;
@@ -3231,8 +3299,8 @@ button:focus-visible, a:focus-visible, input:focus-visible {
 
 .login-field-label {
   display: block;
-  font-size: 12px;
-  font-family: 'JetBrains Mono', monospace;
+  font-size: 13px;
+  font-family: var(--font-sans);
   color: var(--text-muted);
   margin-bottom: 6px;
 }
@@ -3257,7 +3325,7 @@ button:focus-visible, a:focus-visible, input:focus-visible {
 
 .login-error-msg {
   color: var(--danger);
-  font-size: 12px;
+  font-size: 13px;
   margin-top: 8px;
 }
 
@@ -3275,7 +3343,7 @@ button:focus-visible, a:focus-visible, input:focus-visible {
   border: var(--border-width) solid var(--border);
   box-shadow: var(--shadow-sm);
   border-radius: 14px;
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: var(--font-sans);
   font-size: 13px;
   font-weight: 700;
   min-height: 44px;
@@ -3319,22 +3387,22 @@ button:focus-visible, a:focus-visible, input:focus-visible {
   }
 
   .instagram-desktop-grid {
-    padding: 0 12px 80px;
+    padding: 8px 16px 80px;
     justify-content: center;
   }
 
   .instagram-center-column {
-    max-width: 470px;
+    max-width: 480px;
   }
 
   .btn-desktop-scan {
-    display: none;
+    display: inline-flex;
   }
 }
 
 @media (max-width: 480px) {
   .instagram-desktop-grid {
-    padding: 0 8px 84px;
+    padding: 8px 8px 84px;
   }
 
   .topbar-inner {
@@ -3344,7 +3412,7 @@ button:focus-visible, a:focus-visible, input:focus-visible {
 
   .profile-hero-section {
     gap: 8px;
-    padding: 8px 2px 10px;
+    padding: 8px 0 8px;
   }
 
   .profile-hero-top {
@@ -3352,133 +3420,44 @@ button:focus-visible, a:focus-visible, input:focus-visible {
   }
 
   .profile-stats-row {
-    gap: 14px;
+    gap: 16px;
   }
 
-  .profile-bio-box {
-    line-height: 1.35;
-  }
-
-  .profile-bio-text {
-    font-size: 12.5px;
-  }
-
-  .btn-primary-follow, .btn-secondary-copy {
+  .btn-primary-follow, .btn-secondary-copy, .btn-desktop-scan {
     min-height: 36px;
-    padding: 6px 12px;
-    font-size: 12.5px;
-    border-radius: 12px;
-  }
-
-  .drop-schedule-banner {
-    padding: 5px 10px;
-    font-size: 11px;
-    gap: 4px;
-    border-radius: 10px;
-  }
-
-  .highlights-row-strip {
-    gap: 10px;
-    padding: 2px 0 4px;
-  }
-
-  .highlight-item-btn {
-    min-width: 54px;
-    gap: 4px;
-  }
-
-  .highlight-ring {
-    width: 42px;
-    height: 42px;
-  }
-
-  .highlight-icon {
-    font-size: 17px;
-  }
-
-  .highlight-title {
-    font-size: 10px;
+    padding: 6px 8px;
+    font-size: 13px;
+    gap: 6px;
   }
 
   .stories-row-container {
-    padding: 6px 0 8px;
-    margin-bottom: 10px;
+    padding: 8px 0 8px;
+    margin-bottom: 8px;
   }
 
   .stories-scroll-strip {
     gap: 12px;
-    padding: 2px 2px 4px;
-  }
-
-  .story-avatar-btn {
-    min-width: 56px;
-    gap: 4px;
-  }
-
-  .story-ring-wrapper {
-    width: 54px;
-    height: 54px;
-  }
-
-  .story-inner-badge {
-    width: 42px;
-    height: 42px;
-  }
-
-  .story-badge-text {
-    font-size: 11px;
   }
 
   .feed-section-divider {
-    margin-bottom: 10px;
-  }
-
-  .post-card {
-    border-radius: 14px;
+    margin-bottom: 8px;
   }
 
   .carousel-stage {
-    min-height: 360px;
+    min-height: 300px;
   }
 
   .slide-content {
-    min-height: 360px;
-    padding: 18px 14px;
+    min-height: 300px;
+    padding: 16px;
   }
 
   .slide-hook-question {
     font-size: 20px;
   }
 
-  .profile-avatar-outer {
-    width: 52px;
-    height: 52px;
-  }
-
-  .profile-avatar-inner {
-    width: 44px;
-    height: 44px;
-    padding: 4px;
-  }
-
-  .profile-avatar-glyph {
-    font-size: 22px;
-  }
-
-  .profile-handle {
-    font-size: 18px;
-  }
-
-  .stat-num {
-    font-size: 14px;
-  }
-
   .explore-square-grid {
-    gap: 6px;
-  }
-
-  .tile-title-text {
-    font-size: 11px;
+    gap: 8px;
   }
 }
 
@@ -3541,7 +3520,7 @@ button:focus-visible, a:focus-visible, input:focus-visible {
 }
 
 .auth-brand-title {
-  font-family: var(--font-display, 'Space Grotesk', sans-serif);
+  font-family: var(--font-sans);
   font-size: 26px;
   font-weight: 700;
   margin: 0;
@@ -3567,7 +3546,7 @@ button:focus-visible, a:focus-visible, input:focus-visible {
   padding: 10px;
   background: transparent;
   border: none;
-  font-family: var(--font-display, 'Space Grotesk', sans-serif);
+  font-family: var(--font-sans);
   font-weight: 600;
   font-size: 14px;
   color: var(--text-muted);
@@ -3613,9 +3592,8 @@ button:focus-visible, a:focus-visible, input:focus-visible {
 }
 
 .auth-field-label {
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 600;
-  text-transform: uppercase;
   letter-spacing: 0.5px;
   color: var(--text-secondary);
 }
@@ -3624,7 +3602,7 @@ button:focus-visible, a:focus-visible, input:focus-visible {
   background: none;
   border: none;
   color: var(--text-primary);
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 600;
   cursor: pointer;
 }
@@ -3665,12 +3643,12 @@ button:focus-visible, a:focus-visible, input:focus-visible {
   border: 1px solid var(--border-subtle);
   border-radius: 12px;
   padding: 12px 14px;
-  font-size: 12px;
+  font-size: 13px;
 }
 
 .dpdp-pill {
   font-family: var(--font-mono, monospace);
-  font-size: 10px;
+  font-size: 13px;
   font-weight: 700;
   background: var(--accent);
   color: var(--accent-contrast);
@@ -3690,7 +3668,7 @@ button:focus-visible, a:focus-visible, input:focus-visible {
 }
 
 .dpdp-consent-text {
-  font-size: 12px;
+  font-size: 13px;
   line-height: 1.3;
 }
 
@@ -3699,7 +3677,7 @@ button:focus-visible, a:focus-visible, input:focus-visible {
   color: var(--accent-contrast);
   border: var(--border-width) solid var(--border);
   box-shadow: var(--shadow-offset);
-  font-family: var(--font-display, 'Space Grotesk', sans-serif);
+  font-family: var(--font-sans);
   font-weight: 700;
   font-size: 15px;
   padding: 12px;
@@ -3729,7 +3707,7 @@ button:focus-visible, a:focus-visible, input:focus-visible {
   background: none;
   border: none;
   color: var(--text-muted);
-  font-size: 12px;
+  font-size: 13px;
   cursor: pointer;
   transition: color 140ms ease;
 }
@@ -3757,12 +3735,12 @@ button:focus-visible, a:focus-visible, input:focus-visible {
   background: var(--bg-surface-secondary);
   border: 1px solid var(--border-subtle);
   border-radius: 12px;
-  font-size: 12px;
+  font-size: 13px;
 }
 
 .calendar-demo-chip {
-  font-family: 'Space Grotesk', sans-serif;
-  font-size: 11px;
+  font-family: var(--font-sans);
+  font-size: 13px;
   font-weight: 700;
   padding: 2px 9px;
   border-radius: 999px;
@@ -3778,7 +3756,7 @@ button:focus-visible, a:focus-visible, input:focus-visible {
 .drawer-date-label {
   font-weight: 500;
   color: var(--text-muted);
-  font-size: 12px;
+  font-size: 13px;
 }
 
 .source-extra-refs {
@@ -3791,7 +3769,7 @@ button:focus-visible, a:focus-visible, input:focus-visible {
 }
 
 .source-extra-link {
-  font-size: 12px;
+  font-size: 13px;
   color: var(--text-secondary);
   text-decoration: underline;
   word-break: break-word;
@@ -3848,7 +3826,7 @@ button:focus-visible, a:focus-visible, input:focus-visible {
 }
 
 .calendar-month-title {
-  font-family: var(--font-display, 'Space Grotesk', sans-serif);
+  font-family: var(--font-sans);
   font-size: 16px;
   font-weight: 700;
   margin: 0;
@@ -3858,7 +3836,7 @@ button:focus-visible, a:focus-visible, input:focus-visible {
   background: var(--bg-surface-secondary);
   border: 1px solid var(--border-subtle);
   border-radius: 999px;
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 600;
   color: var(--text-primary);
   padding: 2px 8px;
@@ -3879,10 +3857,9 @@ button:focus-visible, a:focus-visible, input:focus-visible {
 }
 
 .calendar-weekday-label {
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 600;
   color: var(--text-muted);
-  text-transform: uppercase;
 }
 
 .calendar-days-grid {
@@ -3898,7 +3875,7 @@ button:focus-visible, a:focus-visible, input:focus-visible {
   border-radius: 8px;
   color: var(--text-secondary);
   font-family: var(--font-mono, monospace);
-  font-size: 12px;
+  font-size: 13px;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -3956,7 +3933,7 @@ button:focus-visible, a:focus-visible, input:focus-visible {
   align-items: center;
   justify-content: flex-end;
   gap: 4px;
-  font-size: 11px;
+  font-size: 13px;
   color: var(--text-muted);
   margin-top: 4px;
 }
@@ -4017,7 +3994,7 @@ button:focus-visible, a:focus-visible, input:focus-visible {
 }
 
 .drawer-track-badge {
-  font-size: 10px;
+  font-size: 13px;
   font-weight: 700;
   padding: 2px 7px;
   border-radius: 999px;
@@ -4036,7 +4013,7 @@ button:focus-visible, a:focus-visible, input:focus-visible {
   background: var(--bg-surface);
   border: 1px solid var(--border-subtle);
   border-radius: 8px;
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 600;
   color: var(--text-primary);
   cursor: pointer;
@@ -4185,7 +4162,7 @@ button:focus-visible, a:focus-visible, input:focus-visible {
 
 .delete-modal-error {
   color: #EF4444;
-  font-size: 12px;
+  font-size: 13px;
 }
 
 .delete-modal-actions {
@@ -4366,7 +4343,7 @@ button:focus-visible, a:focus-visible, input:focus-visible {
 .streak-odometer-digit {
   height: 68px;
   line-height: 68px;
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: var(--font-sans);
   font-size: 62px;
   font-weight: 700;
   letter-spacing: -0.04em;
@@ -4392,7 +4369,7 @@ button:focus-visible, a:focus-visible, input:focus-visible {
 }
 
 .streak-celebration-label {
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: var(--font-sans);
   font-size: 20px;
   font-weight: 500;
   color: rgba(255, 255, 255, 0.96);
@@ -4405,7 +4382,7 @@ button:focus-visible, a:focus-visible, input:focus-visible {
   border-radius: 999px;
   background-color: #FFFFFF;
   color: #FF4D00;
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: var(--font-sans);
   font-size: 14px;
   font-weight: 700;
   letter-spacing: -0.01em;

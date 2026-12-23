@@ -42,7 +42,7 @@ export default function ProfileHero({
   return (
     <header className="profile-hero-section">
       <div className="profile-hero-top">
-        {/* Profile Avatar with signature neo-brutalist ink ring */}
+        {/* Compact avatar */}
         <div className="profile-avatar-outer">
           <div className="profile-avatar-inner">
             <img
@@ -53,13 +53,12 @@ export default function ProfileHero({
           </div>
         </div>
 
-        {/* Profile Identity & Stats */}
+        {/* Name & inline stats kept close together */}
         <div className="profile-info-column">
           <div className="profile-handle-row">
             <h1 className="profile-handle">csbites</h1>
           </div>
 
-          {/* Real stats row (only real numbers) */}
           <div className="profile-stats-row">
             <div className="stat-item">
               <span className="stat-num">{totalBites}</span>
@@ -73,15 +72,14 @@ export default function ProfileHero({
         </div>
       </div>
 
-      {/* Human Bio (casual, no buzzwords) */}
+      {/* Description capped at 2 lines */}
       <div className="profile-bio-box">
         <p className="profile-bio-text">
-          Bite-sized CS and systems engineering mental models, published when a new lesson passes grounding review.
-          Zero corporate fluff — designed for engineering students scrolling between lectures.
+          Bite-sized CS and systems engineering mental models, built for students scrolling between lectures.
         </p>
       </div>
 
-      {/* Action Buttons */}
+      {/* Compact action row (Show QR visible only when right sidebar is hidden) */}
       <div className="profile-actions-bar">
         <a
           href={TELEGRAM_URL}
@@ -89,7 +87,8 @@ export default function ProfileHero({
           rel="noopener noreferrer"
           className="btn-primary-follow"
         >
-          Follow on Telegram <i className="fa-brands fa-telegram" aria-hidden="true"></i>
+          <span>Follow on Telegram</span>
+          <i className="fa-brands fa-telegram" aria-hidden="true"></i>
         </a>
 
         <button
@@ -100,7 +99,6 @@ export default function ProfileHero({
           {copySuccess ? '✓ Copied' : 'Copy link'}
         </button>
 
-        {/* Desktop QR Button (hidden on mobile) */}
         <button
           type="button"
           className="btn-desktop-scan"
@@ -145,13 +143,11 @@ export default function ProfileHero({
         </div>
       )}
 
-      {/* Research Check Schedule Banner */}
-      <div className="drop-schedule-banner">
-        <span className="cadence-label">{DISPATCH_CADENCE}</span>
-      </div>
+      {/* Plain muted cadence text line */}
+      <p className="cadence-note">{DISPATCH_CADENCE}</p>
 
-      {/* Pinned Story Highlights */}
-      <div className="highlights-row-strip" aria-label="Pinned Collections">
+      {/* Study modes as a compact row of pill chips */}
+      <div className="highlights-row-strip" aria-label="Study modes">
         {HIGHLIGHTS.map((h) => (
           <button
             key={h.id}
@@ -159,14 +155,9 @@ export default function ProfileHero({
             className="highlight-item-btn"
             onClick={() => onSelectHighlight(h)}
           >
-            <div
-              className="highlight-ring"
-              style={{ borderColor: h.color }}
-            >
-              <span className="highlight-icon">
-                <i className={h.icon} aria-hidden="true"></i>
-              </span>
-            </div>
+            <span className="highlight-icon" style={{ '--pill-accent': h.color }}>
+              <i className={h.icon} aria-hidden="true"></i>
+            </span>
             <span className="highlight-title">{h.title}</span>
           </button>
         ))}

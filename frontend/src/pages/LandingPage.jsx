@@ -407,7 +407,7 @@ export default function LandingPage({
               {/* Feed Divider */}
               <div className="feed-section-divider">
                 <span className="divider-line" />
-                <span className="divider-label">LATEST BITES</span>
+                <span className="divider-label">Latest bites</span>
                 <span className="divider-line" />
               </div>
 

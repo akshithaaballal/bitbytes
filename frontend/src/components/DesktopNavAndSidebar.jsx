@@ -1,6 +1,5 @@
 import React from 'react';
 import { TELEGRAM_URL } from '../constants.js';
-import { StreakWidgetCard } from './StreakCelebrationModal.jsx';
 
 export function DesktopLeftRail({
   activeTab = 'feed',
@@ -95,8 +94,8 @@ export function DesktopLeftRail({
           className="btn-rail-theme"
           onClick={onToggleTheme}
         >
-          <i className={currentTheme === 'light' ? 'fa-regular fa-moon' : 'fa-regular fa-sun'} aria-hidden="true"></i>{' '}
-          {currentTheme === 'light' ? 'Dark Mode' : 'Light Mode'}
+          <i className={currentTheme === 'light' ? 'fa-regular fa-moon' : 'fa-regular fa-sun'} aria-hidden="true"></i>
+          <span>{currentTheme === 'light' ? 'Dark mode' : 'Light mode'}</span>
         </button>
       </div>
     </aside>
@@ -115,41 +114,31 @@ export function DesktopRightSidebar({
 
   return (
     <aside className="desktop-right-sidebar" aria-label="Reading telemetry">
-      {/* Daily Streak Card / Docked Streak Animation Widget */}
+      {/* Compact Daily Streak Card */}
       <div className="sidebar-streak-slot">
-        {activeStreakCount > 0 && !isCelebratingStreak ? (
-          <StreakWidgetCard
-            streakCount={activeStreakCount}
-            variant="sidebar"
-            rolling
-            settled
-            showActiveTag
-            className="streak-sidebar-widget"
-          />
-        ) : (
-          <div className="sidebar-card">
-            <div className="sidebar-card-title">
-              <span>
-                <i className="fa-solid fa-fire theme-icon" aria-hidden="true"></i> Daily Streak
-              </span>
-              {activeStreakCount > 0 && <span className="streak-tag">ACTIVE</span>}
-            </div>
-            <div className="streak-big-stat">
-              <span className="streak-count-val">{activeStreakCount}</span>
-              <span className="streak-days-label">days in a row</span>
-            </div>
-            <p className="sidebar-note-text">
-              Read at least one bite each day to maintain your engineering momentum.
-            </p>
+        <div className="sidebar-card sidebar-streak-card">
+          <div className="sidebar-card-title">
+            <span className="sidebar-title-with-icon">
+              <i className="fa-solid fa-fire stat-icon-orange" aria-hidden="true"></i>
+              <span>Daily streak</span>
+            </span>
           </div>
-        )}
+          <div className="streak-big-stat">
+            <span className="streak-count-val">{activeStreakCount}</span>
+            <span className="streak-days-label">days in a row</span>
+          </div>
+          <p className="sidebar-note-text">
+            Read at least one bite each day to maintain your engineering momentum.
+          </p>
+        </div>
       </div>
 
       {/* Curriculum Completion */}
       <div className="sidebar-card">
         <div className="sidebar-card-title">
-          <span>
-            <i className="fa-solid fa-bars-progress theme-icon" aria-hidden="true"></i> Curriculum Progress
+          <span className="sidebar-title-with-icon">
+            <i className="fa-solid fa-bars-progress theme-icon" aria-hidden="true"></i>
+            <span>Curriculum progress</span>
           </span>
           <span className="progress-badge">{percentRead}%</span>
         </div>
@@ -168,8 +157,9 @@ export function DesktopRightSidebar({
       {/* Surprise Me Widget */}
       <div className="sidebar-card surprise-widget-card">
         <div className="sidebar-card-title">
-          <span>
-            <i className="fa-solid fa-dice theme-icon" aria-hidden="true"></i> Surprise Me
+          <span className="sidebar-title-with-icon">
+            <i className="fa-solid fa-dice theme-icon" aria-hidden="true"></i>
+            <span>Surprise me</span>
           </span>
         </div>
         <p className="sidebar-note-text">
@@ -180,7 +170,8 @@ export function DesktopRightSidebar({
           className="btn-sidebar-surprise"
           onClick={onSurpriseMe}
         >
-          Open Random Bite →
+          <span>Open random bite</span>
+          <span aria-hidden="true">→</span>
         </button>
       </div>
 

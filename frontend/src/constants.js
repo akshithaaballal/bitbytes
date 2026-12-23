@@ -20,6 +20,7 @@ export const TRACK_CONFIG = {
     id: 'os',
     label: 'Operating Systems',
     shortLabel: 'OS',
+    icon: 'fa-solid fa-microchip',
     color: '#FF5722', // Burnt Coral / Tomato
     bgTint: 'rgba(255, 87, 34, 0.12)',
     tag: '#OS',
@@ -28,6 +29,7 @@ export const TRACK_CONFIG = {
     id: 'distributed',
     label: 'Distributed Systems',
     shortLabel: 'Distributed',
+    icon: 'fa-solid fa-circle-nodes',
     color: '#8B5CF6', // Electric Violet
     bgTint: 'rgba(139, 92, 246, 0.12)',
     tag: '#Distributed',
@@ -36,6 +38,7 @@ export const TRACK_CONFIG = {
     id: 'databases',
     label: 'Databases & Storage',
     shortLabel: 'Databases',
+    icon: 'fa-solid fa-database',
     color: '#0284C7', // Cobalt Cerulean
     bgTint: 'rgba(2, 132, 199, 0.12)',
     tag: '#DBMS',
@@ -44,6 +47,7 @@ export const TRACK_CONFIG = {
     id: 'networks',
     label: 'Computer Networks',
     shortLabel: 'Networks',
+    icon: 'fa-solid fa-network-wired',
     color: '#10B981', // Spring Emerald
     bgTint: 'rgba(16, 185, 129, 0.12)',
     tag: '#Networks',
@@ -52,6 +56,7 @@ export const TRACK_CONFIG = {
     id: 'dsa',
     label: 'Algorithms & Data Structures',
     shortLabel: 'DSA',
+    icon: 'fa-solid fa-diagram-project',
     color: '#F59E0B', // Sunburst Amber
     bgTint: 'rgba(245, 158, 11, 0.12)',
     tag: '#DSA',
@@ -60,6 +65,7 @@ export const TRACK_CONFIG = {
     id: 'aiml',
     label: 'AI & Machine Learning',
     shortLabel: 'AI/ML',
+    icon: 'fa-solid fa-brain',
     color: '#EC4899', // Hot Magenta
     bgTint: 'rgba(236, 72, 153, 0.12)',
     tag: '#AIML',
@@ -68,6 +74,7 @@ export const TRACK_CONFIG = {
     id: 'sysdesign',
     label: 'System Design 101',
     shortLabel: 'SysDesign',
+    icon: 'fa-solid fa-cubes',
     color: '#3B82F6', // Electric Indigo Blue
     bgTint: 'rgba(59, 130, 246, 0.12)',
     tag: '#SystemDesign',
@@ -76,6 +83,7 @@ export const TRACK_CONFIG = {
     id: 'puzzle',
     label: 'Weekly Recap & Puzzle',
     shortLabel: 'Puzzle',
+    icon: 'fa-solid fa-puzzle-piece',
     color: '#EF4444', // Crimson Signal
     bgTint: 'rgba(239, 68, 68, 0.12)',
     tag: '#Puzzle',
@@ -84,6 +92,7 @@ export const TRACK_CONFIG = {
     id: 'devtools',
     label: 'Developer Tools & Git',
     shortLabel: 'DevTools',
+    icon: 'fa-solid fa-code-branch',
     color: '#14B8A6', // Mint Teal
     bgTint: 'rgba(20, 184, 166, 0.12)',
     tag: '#Git',

@@ -341,9 +341,9 @@ export function getStoredTheme() {
   try {
     const stored = localStorage.getItem(STORAGE_KEYS.THEME);
     if (stored === 'light' || stored === 'dark') return stored;
-    return 'light';
+    return 'dark';
   } catch {
-    return 'light';
+    return 'dark';
   }
 }
 
