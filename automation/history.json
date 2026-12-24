@@ -5364,5 +5364,43 @@
       "path": "archive/2026-12-23_2023_radar_20261223_2023.md"
     },
     "skipped_reason": null
+  },
+  {
+    "id": "radar_20261224_0940",
+    "timestamp": "2026-12-24T09:40:02.426394+00:00",
+    "track": "Systems Engineering & AI Infrastructure",
+    "title": "Disaggregated Prefill and Decode Architecture",
+    "subtitle": "Scaling LLM inference engines by physically separating memory-bound decode and compute-bound prefill workloads.",
+    "summary": "Cloudflare open-sourced Infire, a custom Rust inference engine implementing disaggregated prefill and decode architecture. Disaggregated prefill/decode is an inference architecture that physically separates the two phases of running LLMs, namely prefill and decode. Because prefill is compute-bound and decode is limited by memory bandwidth, sharing a single GPU strains hardware and delays decoding. Splitting them onto independent servers allows each phase to be optimized, independently scaled, and run on dedicated hardware topologies.",
+    "source": {
+      "title": "Open-sourcing Infire: Lessons from building an inference engine in Rust",
+      "url": "https://blog.cloudflare.com/open-sourcing-infire",
+      "domain": "cloudflare.com",
+      "fetched_at": "2026-12-24T09:40:11.980609+00:00"
+    },
+    "references": [],
+    "source_count": 1,
+    "engine": "t2_rssfeeds (direct_http)",
+    "fallback_used": false,
+    "fallback_reason": null,
+    "attempts": [
+      {
+        "url": "https://blog.cloudflare.com/open-sourcing-infire/",
+        "domain": "cloudflare.com",
+        "engine": "direct_http",
+        "chars": 12000,
+        "reject_reason": null
+      }
+    ],
+    "telegram": {
+      "ok": true,
+      "message_id": 192,
+      "url": "https://t.me/csbites/192"
+    },
+    "git": {
+      "ok": true,
+      "path": "archive/2026-12-24_0940_radar_20261224_0940.md"
+    },
+    "skipped_reason": null
   }
 ]

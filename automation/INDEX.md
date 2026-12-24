@@ -138,3 +138,4 @@
 | 2026-12-23 04:49 | **Wednesday** | systems | [Kernel-Level Packet Filtering Using eBPF Socket Filters](archive/2026-12-23_0449_radar_20261223_0449.md) | [cloudflare.com](https://blog.cloudflare.com/dos-protection-stun-turn) |
 | 2026-12-23 09:24 | **Wednesday** | Systems | [Sched-Ext and Proxy Execution in Operating Systems](archive/2026-12-23_0924_radar_20261223_0924.md) | [lwn.net](https://lwn.net/Articles/1115143) |
 | 2026-12-23 20:23 | **Wednesday** | Cybersecurity | [Agentic Offensive Frameworks and Adaptive Exploitation](archive/2026-12-23_2023_radar_20261223_2023.md) | [cloudflare.com](https://blog.cloudflare.com/defending-against-ai-powered-cyber-attacks) |
+| 2026-12-24 09:40 | **Thursday** | Systems Engineering & AI Infrastructure | [Disaggregated Prefill and Decode Architecture](archive/2026-12-24_0940_radar_20261224_0940.md) | [cloudflare.com](https://blog.cloudflare.com/open-sourcing-infire) |
