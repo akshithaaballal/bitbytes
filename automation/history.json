@@ -5402,5 +5402,84 @@
       "path": "archive/2026-12-24_0940_radar_20261224_0940.md"
     },
     "skipped_reason": null
+  },
+  {
+    "timestamp": "2026-12-24T20:23:54.952177+00:00",
+    "skipped_reason": "All tiers exhausted: T1 filtered_out (28 raw leads); T2 attempts exhausted (5 tried); T3 attempts exhausted (5 tried)",
+    "engine": "radar",
+    "fallback_used": false,
+    "fallback_reason": "All tiers exhausted: T1 filtered_out (28 raw leads); T2 attempts exhausted (5 tried); T3 attempts exhausted (5 tried)",
+    "attempts": [
+      {
+        "url": "https://danluu.com/zitron/",
+        "domain": "danluu.com",
+        "engine": "direct_http",
+        "chars": 11999,
+        "reject_reason": "deliberate_rejection: The article is a critique of a tech commentator's prediction track record and financial/economic analysis, and does not contain a substantive teachable CS, AI, or systems engineering concept."
+      },
+      {
+        "url": "https://danluu.com/ai-coding/",
+        "domain": "danluu.com",
+        "engine": "direct_http",
+        "chars": 12000,
+        "reject_reason": "grounding_failure: Quote too long (26 words > 25 max): 'Constant testing via what programmers sometimes ca...'"
+      },
+      {
+        "url": "https://danluu.com/ai-bias/",
+        "domain": "danluu.com",
+        "engine": "direct_http",
+        "chars": 12000,
+        "reject_reason": "grounding_failure: Quote too long (27 words > 25 max): 'conversion of a light-skinned Asian person to a wh...'"
+      },
+      {
+        "url": "https://danluu.com/cache-incidents/",
+        "domain": "danluu.com",
+        "engine": "direct_http",
+        "chars": 12000,
+        "reject_reason": "grounding_failure: Quote too long (53 words > 25 max): 'The second fix, intended to reduce the number of t...'"
+      },
+      {
+        "url": "https://danluu.com/latency-pitfalls/",
+        "domain": "danluu.com",
+        "engine": "direct_http",
+        "chars": 12000,
+        "reject_reason": "grounding_failure: Quote too long (28 words > 25 max): 'taking the average of shard-level tail latencies f...'"
+      },
+      {
+        "url": "http://arxiv.org/abs/2612.39729v1",
+        "domain": "arxiv.org",
+        "engine": "direct_http",
+        "chars": 1089,
+        "reject_reason": "deliberate_rejection: The provided article text only contains webpage boilerplate, metadata, and navigation links from an arXiv page, with no substantive technical content about LLM serving on chiplet GPUs."
+      },
+      {
+        "url": "http://arxiv.org/abs/2612.39725v1",
+        "domain": "arxiv.org",
+        "engine": "direct_http",
+        "chars": 1041,
+        "reject_reason": "deliberate_rejection: The provided article text only contains webpage navigation elements, headers, and metadata links from arXiv, lacking any substantive technical content about Axisymmetry-informed Neural Operators or any other teachable CS/AI concept."
+      },
+      {
+        "url": "http://arxiv.org/abs/2612.39723v1",
+        "domain": "arxiv.org",
+        "engine": "direct_http",
+        "chars": 1066,
+        "reject_reason": "deliberate_rejection: The provided article text only contains webpage navigation and layout metadata without any substantive text explaining the Marlin recurrent KV memory concept."
+      },
+      {
+        "url": "http://arxiv.org/abs/2612.39658v1",
+        "domain": "arxiv.org",
+        "engine": "direct_http",
+        "chars": 1150,
+        "reject_reason": "deliberate_rejection: The provided article text only contains metadata, navigation links, and the title of an academic paper without any substantial text explaining a teachable computer science or AI concept."
+      },
+      {
+        "url": "http://arxiv.org/abs/2612.39602v1",
+        "domain": "arxiv.org",
+        "engine": "direct_http",
+        "chars": 1103,
+        "reject_reason": "deliberate_rejection: The provided article text only contains webpage boilerplate and metadata, lacking any substantive content about weight precision or LLM fine-tuning."
+      }
+    ]
   }
 ]
