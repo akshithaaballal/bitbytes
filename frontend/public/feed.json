@@ -1,6 +1,6 @@
 {
-  "total": 38,
-  "generated_at": "2026-12-24T20:24:30.779827+00:00",
+  "total": 39,
+  "generated_at": "2026-12-25T09:43:15.627619+00:00",
   "id_aliases": {
     "day_02": "day_02_202612010520",
     "day_01": "day_01_202611301241",
@@ -130,6 +130,36 @@
     "day_01_202610112221": "day_01_202611301241"
   },
   "posts": [
+    {
+      "id": "radar_20261225_0943",
+      "date": "2026-12-25T09:42:22.823902+00:00",
+      "track": "Systems",
+      "title": "Distributed Caching Failure Modes & Cascading Outages",
+      "subtitle": "Analyzing how stale data, node ejection, and retry storms trigger cascading database collapses.",
+      "summary": "Twitter experienced a severe outage where client-side host ejections and cache inconsistencies caused stale data writes and cascading database failures. In distributed caching architectures, when a cache node experiences transient errors, clients independently eject the node and rehash keys, which can lead to multiple stale copies of data and excessive load on the backing database if not properly managed. This positive feedback loop often culminates in a death spiral where resource starvation brings down the entire system.",
+      "key_points": [
+        "Client-side hashing and independent host ejections can cause different workers to view inconsistent cluster states, resulting in multiple shards storing duplicate keys.",
+        "Unbounded retries and prolonged ejection timeouts under high load can overwhelm backend relational databases, converting a localized caching anomaly into a global availability incident.",
+        "Always pair database writes with explicit cache invalidation or atomic updates, and implement circuit breakers with exponential backoff rather than aggressive node ejection."
+      ],
+      "code_snippet": "class DistributedCacheClient:\n    def __init__(self, nodes):\n        self.nodes = nodes\n        self.ejected_nodes = set()\n\n    def get(self, key):\n        node = self._hash_ring_lookup(key)\n        if node in self.ejected_nodes:\n            # Fallback to database to prevent stale reads\n            return self.fetch_from_database(key)\n        try:\n            return node.query(key)\n        except ConnectionError:\n            self.ejected_nodes.add(node)\n            return self.fetch_from_database(key)",
+      "complexity": {
+        "time_or_memory": "O(1) average lookup time for hash ring routing; O(N) memory overhead for replicated shard entries.",
+        "paradigm": "Distributed Systems & In-Memory Caching Architecture"
+      },
+      "interview_tip": "When asked about caching trade-offs, explain how a cache miss storm can DDOS your primary database, and discuss mitigation strategies like request coalescing (single-flight), probabilistic early expiration, and circuit breaking.",
+      "source": {
+        "title": "A decade of major cache incidents at Twitter",
+        "url": "https://danluu.com/cache-incidents",
+        "domain": "danluu.com",
+        "fetched_at": "2026-12-25T09:43:12.276988+00:00"
+      },
+      "references": [],
+      "source_count": 1,
+      "telegram_url": "https://t.me/csbites/194",
+      "archive_url": "https://github.com/akshithaaballal/bitbytes/blob/main/automation/archive/2026-12-25_0943_radar_20261225_0943.md",
+      "read_minutes": 1
+    },
     {
       "id": "radar_20261224_0940",
       "date": "2026-12-24T09:40:02.426394+00:00",

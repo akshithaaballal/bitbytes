@@ -5481,5 +5481,64 @@
         "reject_reason": "deliberate_rejection: The provided article text only contains webpage boilerplate and metadata, lacking any substantive content about weight precision or LLM fine-tuning."
       }
     ]
+  },
+  {
+    "id": "radar_20261225_0943",
+    "timestamp": "2026-12-25T09:42:22.823902+00:00",
+    "track": "Systems",
+    "title": "Distributed Caching Failure Modes & Cascading Outages",
+    "subtitle": "Analyzing how stale data, node ejection, and retry storms trigger cascading database collapses.",
+    "summary": "Twitter experienced a severe outage where client-side host ejections and cache inconsistencies caused stale data writes and cascading database failures. In distributed caching architectures, when a cache node experiences transient errors, clients independently eject the node and rehash keys, which can lead to multiple stale copies of data and excessive load on the backing database if not properly managed. This positive feedback loop often culminates in a death spiral where resource starvation brings down the entire system.",
+    "source": {
+      "title": "A decade of major cache incidents at Twitter",
+      "url": "https://danluu.com/cache-incidents",
+      "domain": "danluu.com",
+      "fetched_at": "2026-12-25T09:43:12.276988+00:00"
+    },
+    "references": [],
+    "source_count": 1,
+    "engine": "t2_rssfeeds (direct_http)",
+    "fallback_used": false,
+    "fallback_reason": null,
+    "attempts": [
+      {
+        "url": "https://danluu.com/zitron/",
+        "domain": "danluu.com",
+        "engine": "direct_http",
+        "chars": 11999,
+        "reject_reason": "deliberate_rejection: The article is a commentary and critique of an individual's prediction track record and financial analysis regarding AI trends, and does not teach a core computer science, systems, or AI algorithmic concept."
+      },
+      {
+        "url": "https://danluu.com/ai-coding/",
+        "domain": "danluu.com",
+        "engine": "direct_http",
+        "chars": 12000,
+        "reject_reason": "grounding_failure: Quote hallucinated (not found in article text): 'Constant testing via what programmers sometimes ca...'"
+      },
+      {
+        "url": "https://danluu.com/ai-bias/",
+        "domain": "danluu.com",
+        "engine": "direct_http",
+        "chars": 12000,
+        "reject_reason": "grounding_failure: Quote hallucinated (not found in article text): 'PAI usually turns my Asian face into a white (cauc...'"
+      },
+      {
+        "url": "https://danluu.com/cache-incidents/",
+        "domain": "danluu.com",
+        "engine": "direct_http",
+        "chars": 12000,
+        "reject_reason": null
+      }
+    ],
+    "telegram": {
+      "ok": true,
+      "message_id": 194,
+      "url": "https://t.me/csbites/194"
+    },
+    "git": {
+      "ok": true,
+      "path": "archive/2026-12-25_0943_radar_20261225_0943.md"
+    },
+    "skipped_reason": null
   }
 ]

@@ -139,3 +139,4 @@
 | 2026-12-23 09:24 | **Wednesday** | Systems | [Sched-Ext and Proxy Execution in Operating Systems](archive/2026-12-23_0924_radar_20261223_0924.md) | [lwn.net](https://lwn.net/Articles/1115143) |
 | 2026-12-23 20:23 | **Wednesday** | Cybersecurity | [Agentic Offensive Frameworks and Adaptive Exploitation](archive/2026-12-23_2023_radar_20261223_2023.md) | [cloudflare.com](https://blog.cloudflare.com/defending-against-ai-powered-cyber-attacks) |
 | 2026-12-24 09:40 | **Thursday** | Systems Engineering & AI Infrastructure | [Disaggregated Prefill and Decode Architecture](archive/2026-12-24_0940_radar_20261224_0940.md) | [cloudflare.com](https://blog.cloudflare.com/open-sourcing-infire) |
+| 2026-12-25 09:43 | **Friday** | Systems | [Distributed Caching Failure Modes & Cascading Outages](archive/2026-12-25_0943_radar_20261225_0943.md) | [danluu.com](https://danluu.com/cache-incidents) |
