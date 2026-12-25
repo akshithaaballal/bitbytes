@@ -140,3 +140,4 @@
 | 2026-12-23 20:23 | **Wednesday** | Cybersecurity | [Agentic Offensive Frameworks and Adaptive Exploitation](archive/2026-12-23_2023_radar_20261223_2023.md) | [cloudflare.com](https://blog.cloudflare.com/defending-against-ai-powered-cyber-attacks) |
 | 2026-12-24 09:40 | **Thursday** | Systems Engineering & AI Infrastructure | [Disaggregated Prefill and Decode Architecture](archive/2026-12-24_0940_radar_20261224_0940.md) | [cloudflare.com](https://blog.cloudflare.com/open-sourcing-infire) |
 | 2026-12-25 09:43 | **Friday** | Systems | [Distributed Caching Failure Modes & Cascading Outages](archive/2026-12-25_0943_radar_20261225_0943.md) | [danluu.com](https://danluu.com/cache-incidents) |
+| 2026-12-25 20:21 | **Friday** | software_engineering | [Property-Based Fuzz Testing and Automated Test Generation](archive/2026-12-25_2021_radar_20261225_2021.md) | [danluu.com](https://danluu.com/ai-coding) |

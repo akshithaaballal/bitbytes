@@ -5540,5 +5540,50 @@
       "path": "archive/2026-12-25_0943_radar_20261225_0943.md"
     },
     "skipped_reason": null
+  },
+  {
+    "id": "radar_20261225_2021",
+    "timestamp": "2026-12-25T20:20:53.207012+00:00",
+    "track": "software_engineering",
+    "title": "Property-Based Fuzz Testing and Automated Test Generation",
+    "subtitle": "Moving beyond hand-written unit tests to continuous, randomized input generation for high-reliability systems.",
+    "summary": "The article discusses how automated, high-volume randomized testing can achieve drastically higher software reliability than traditional hand-written unit tests and manual code reviews. Property-based fuzz testing works by generating a massive stream of pseudorandom inputs or states against a system, validating them against invariants or specifications, and automatically shrinking failing cases to isolate edge-case bugs.",
+    "source": {
+      "title": "Agentic test processes, LLM benchmarks, and other notes on agentic coding from Galapagos Island",
+      "url": "https://danluu.com/ai-coding",
+      "domain": "danluu.com",
+      "fetched_at": "2026-12-25T20:21:02.895127+00:00"
+    },
+    "references": [],
+    "source_count": 1,
+    "engine": "t2_rssfeeds (direct_http)",
+    "fallback_used": false,
+    "fallback_reason": null,
+    "attempts": [
+      {
+        "url": "https://danluu.com/zitron/",
+        "domain": "danluu.com",
+        "engine": "direct_http",
+        "chars": 11999,
+        "reject_reason": "deliberate_rejection: The article discusses media commentary, prediction accuracy, and economic arguments surrounding AI companies, but it does not contain a substantive, teachable computer science, systems, or artificial intelligence engineering concept."
+      },
+      {
+        "url": "https://danluu.com/ai-coding/",
+        "domain": "danluu.com",
+        "engine": "direct_http",
+        "chars": 12000,
+        "reject_reason": null
+      }
+    ],
+    "telegram": {
+      "ok": true,
+      "message_id": 196,
+      "url": "https://t.me/csbites/196"
+    },
+    "git": {
+      "ok": true,
+      "path": "archive/2026-12-25_2021_radar_20261225_2021.md"
+    },
+    "skipped_reason": null
   }
 ]
