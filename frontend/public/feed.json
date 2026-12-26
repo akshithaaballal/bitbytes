@@ -1,6 +1,6 @@
 {
-  "total": 41,
-  "generated_at": "2026-12-26T09:16:15.482307+00:00",
+  "total": 42,
+  "generated_at": "2026-12-26T19:14:04.222849+00:00",
   "id_aliases": {
     "day_02": "day_02_202612010520",
     "day_01": "day_01_202611301241",
@@ -130,6 +130,36 @@
     "day_01_202610112221": "day_01_202611301241"
   },
   "posts": [
+    {
+      "id": "radar_20261226_1914",
+      "date": "2026-12-26T19:13:53.549457+00:00",
+      "track": "Distributed Systems",
+      "title": "Client-Observed vs Server-Observed Tail Latency",
+      "subtitle": "Uncovering opaque networking stack queuing and the fallacies of per-shard metric aggregation.",
+      "summary": "This article reports on latency measurement pitfalls where server-side metrics drastically underreport client-observed tail latencies due to uninstrumented queuing in network libraries and operating system kernels. In distributed systems, tail latency measures the worst-case performance experienced by requests, but naive aggregation methods\u2014like averaging per-shard tail percentiles\u2014fail to capture outlier nodes that disproportionately degrade cluster-wide user experience. Accurately tracking tail behavior requires holistic tracing or proper global histograms rather than local shard-level averages.",
+      "key_points": [
+        "Client-observed latency includes server-side application time, RPC framework layers like Netty, OS kernel queues, and network transport overhead.",
+        "Averaging per-shard tail latencies (e.g., mean of p99s) mathematically masks outlier nodes whose single-node degradation ruins global tail latency.",
+        "To capture true cluster-wide tail behavior without losing distribution properties, systems must rely on uniform random sampling tracing or global metric histograms."
+      ],
+      "code_snippet": "def approximate_cluster_p99(shard_latencies):\n    # WRONG: Averaging tail percentiles masks outlier shards\n    # bad_avg = sum(p99 for p99 in shard_latencies) / len(shard_latencies)\n    \n    # CORRECT: Merge underlying distributions or use global samples\n    global_population = []\n    for shard in shard_latencies:\n        global_population.extend(shard)\n    \n    global_population.sort()\n    index = int(0.99 * len(global_population))\n    return global_population[index]",
+      "complexity": {
+        "time_or_memory": "Memory: O(N) for global distribution collection vs O(S) for per-shard metrics where S is shard count.",
+        "paradigm": "Distributed Observability & Performance Engineering"
+      },
+      "interview_tip": "When asked how to monitor tail latency in a high-fanout microservice architecture, explain why taking the average of p99 metrics across instances hides systemic node-level failures, and advocate for distributed tracing or merged histograms.",
+      "source": {
+        "title": "Some latency measurement pitfalls",
+        "url": "https://danluu.com/latency-pitfalls",
+        "domain": "danluu.com",
+        "fetched_at": "2026-12-26T19:14:01.847595+00:00"
+      },
+      "references": [],
+      "source_count": 1,
+      "telegram_url": "https://t.me/csbites/200",
+      "archive_url": "https://github.com/akshithaaballal/bitbytes/blob/main/automation/archive/2026-12-26_1914_radar_20261226_1914.md",
+      "read_minutes": 1
+    },
     {
       "id": "radar_20261226_0916",
       "date": "2026-12-26T09:15:57.062168+00:00",

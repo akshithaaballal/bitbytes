@@ -5644,5 +5644,57 @@
       "path": "archive/2026-12-26_0916_radar_20261226_0916.md"
     },
     "skipped_reason": null
+  },
+  {
+    "id": "radar_20261226_1914",
+    "timestamp": "2026-12-26T19:13:53.549457+00:00",
+    "track": "Distributed Systems",
+    "title": "Client-Observed vs Server-Observed Tail Latency",
+    "subtitle": "Uncovering opaque networking stack queuing and the fallacies of per-shard metric aggregation.",
+    "summary": "This article reports on latency measurement pitfalls where server-side metrics drastically underreport client-observed tail latencies due to uninstrumented queuing in network libraries and operating system kernels. In distributed systems, tail latency measures the worst-case performance experienced by requests, but naive aggregation methods\u2014like averaging per-shard tail percentiles\u2014fail to capture outlier nodes that disproportionately degrade cluster-wide user experience. Accurately tracking tail behavior requires holistic tracing or proper global histograms rather than local shard-level averages.",
+    "source": {
+      "title": "Some latency measurement pitfalls",
+      "url": "https://danluu.com/latency-pitfalls",
+      "domain": "danluu.com",
+      "fetched_at": "2026-12-26T19:14:01.847595+00:00"
+    },
+    "references": [],
+    "source_count": 1,
+    "engine": "t2_rssfeeds (direct_http)",
+    "fallback_used": false,
+    "fallback_reason": null,
+    "attempts": [
+      {
+        "url": "https://danluu.com/zitron/",
+        "domain": "danluu.com",
+        "engine": "direct_http",
+        "chars": 11999,
+        "reject_reason": "deliberate_rejection: The article discusses tech industry critique, prediction accuracy, and economic commentary regarding AI companies, which does not constitute a teachable computer science, systems, or software engineering concept."
+      },
+      {
+        "url": "https://danluu.com/ai-bias/",
+        "domain": "danluu.com",
+        "engine": "direct_http",
+        "chars": 12000,
+        "reject_reason": "grounding_failure: Quote too long (34 words > 25 max): 'an Asian MIT grad student asked Playground AI (PAI...'"
+      },
+      {
+        "url": "https://danluu.com/latency-pitfalls/",
+        "domain": "danluu.com",
+        "engine": "direct_http",
+        "chars": 12000,
+        "reject_reason": null
+      }
+    ],
+    "telegram": {
+      "ok": true,
+      "message_id": 200,
+      "url": "https://t.me/csbites/200"
+    },
+    "git": {
+      "ok": true,
+      "path": "archive/2026-12-26_1914_radar_20261226_1914.md"
+    },
+    "skipped_reason": null
   }
 ]
