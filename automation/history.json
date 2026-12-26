@@ -5585,5 +5585,64 @@
       "path": "archive/2026-12-25_2021_radar_20261225_2021.md"
     },
     "skipped_reason": null
+  },
+  {
+    "id": "radar_20261226_0916",
+    "timestamp": "2026-12-26T09:15:57.062168+00:00",
+    "track": "Systems Engineering",
+    "title": "Input-to-Display Latency and OS Event Pipelines",
+    "subtitle": "Unpacking the architectural layers, IPC overhead, and multi-buffering strategies that drive modern computer input lag.",
+    "summary": "The article reports that modern computer and mobile systems frequently exhibit higher input-to-display latency than simpler legacy computers from the 1970s and 80s. Input-to-display latency is governed by a complex pipeline involving hardware scan rates, kernel interrupt handling, inter-process communication across isolation boundaries, and multi-buffered frame rendering queues. Each process handoff, lock contention point, and frame synchronization delay introduces queuing overhead that compounds total system lag.",
+    "source": {
+      "title": "Computer latency: 1977-2017",
+      "url": "https://danluu.com/input-lag",
+      "domain": "danluu.com",
+      "fetched_at": "2026-12-26T09:16:12.349948+00:00"
+    },
+    "references": [],
+    "source_count": 1,
+    "engine": "t2_rssfeeds (direct_http)",
+    "fallback_used": false,
+    "fallback_reason": null,
+    "attempts": [
+      {
+        "url": "https://danluu.com/zitron/",
+        "domain": "danluu.com",
+        "engine": "direct_http",
+        "chars": 11999,
+        "reject_reason": "grounding_failure: Quote hallucinated (not found in article text): 'He doesn't count February 1-10, counts March 1-10 ...'"
+      },
+      {
+        "url": "https://danluu.com/ai-bias/",
+        "domain": "danluu.com",
+        "engine": "direct_http",
+        "chars": 12000,
+        "reject_reason": "grounding_failure: Quote too long (26 words > 25 max): 'converting a light-skinned Asian person to a white...'"
+      },
+      {
+        "url": "https://danluu.com/latency-pitfalls/",
+        "domain": "danluu.com",
+        "engine": "direct_http",
+        "chars": 12000,
+        "reject_reason": "grounding_failure: Quote too long (31 words > 25 max): 'taking the average of per-shard tail latencies def...'"
+      },
+      {
+        "url": "https://danluu.com/input-lag/",
+        "domain": "danluu.com",
+        "engine": "direct_http",
+        "chars": 12000,
+        "reject_reason": null
+      }
+    ],
+    "telegram": {
+      "ok": true,
+      "message_id": 198,
+      "url": "https://t.me/csbites/198"
+    },
+    "git": {
+      "ok": true,
+      "path": "archive/2026-12-26_0916_radar_20261226_0916.md"
+    },
+    "skipped_reason": null
   }
 ]

@@ -1,6 +1,6 @@
 {
-  "total": 40,
-  "generated_at": "2026-12-25T20:21:05.736902+00:00",
+  "total": 41,
+  "generated_at": "2026-12-26T09:16:15.482307+00:00",
   "id_aliases": {
     "day_02": "day_02_202612010520",
     "day_01": "day_01_202611301241",
@@ -130,6 +130,36 @@
     "day_01_202610112221": "day_01_202611301241"
   },
   "posts": [
+    {
+      "id": "radar_20261226_0916",
+      "date": "2026-12-26T09:15:57.062168+00:00",
+      "track": "Systems Engineering",
+      "title": "Input-to-Display Latency and OS Event Pipelines",
+      "subtitle": "Unpacking the architectural layers, IPC overhead, and multi-buffering strategies that drive modern computer input lag.",
+      "summary": "The article reports that modern computer and mobile systems frequently exhibit higher input-to-display latency than simpler legacy computers from the 1970s and 80s. Input-to-display latency is governed by a complex pipeline involving hardware scan rates, kernel interrupt handling, inter-process communication across isolation boundaries, and multi-buffered frame rendering queues. Each process handoff, lock contention point, and frame synchronization delay introduces queuing overhead that compounds total system lag.",
+      "key_points": [
+        "Process boundaries and IPC: Modern operating systems require input events to cross privilege and process boundaries (e.g., from kernel to window server to application to render server via Mach ports or shared memory), introducing scheduling delays and context switches.",
+        "Multi-buffering trade-offs: Systems use double or triple buffering (CPU, render server, and GPU screen buffers) to prevent screen tearing and maximize throughput, which directly sacrifices latency by queueing frames ahead of display refreshes.",
+        "Practical mitigation: Reducing input lag requires optimizing polling frequencies (scan rates), bypassing unnecessary abstraction layers, and minimizing inter-process synchronization locks on the critical path of event processing."
+      ],
+      "code_snippet": "import time\n\nclass ModernEventPipeline:\n    def __init__(self):\n        self.triple_buffer = [None, None, None]\n        self.current_buffer_idx = 0\n\n    def process_input_and_render(self, event):\n        # Simulates kernel dispatch, IPC handoffs, and multi-buffer synchronization\n        time.sleep(0.002) # Kernel & IPC scheduling overhead\n        app_processed_state = f\"Rendered: {event}\"\n        \n        # Write to next buffer in the triple-buffering queue\n        write_idx = (self.current_buffer_idx + 1) % 3\n        self.triple_buffer[write_idx] = app_processed_state\n        self.current_buffer_idx = write_idx\n        return self.triple_buffer[self.current_buffer_idx]",
+      "complexity": {
+        "time_or_memory": "O(N) pipeline stages where N is the number of process hops and buffer queues",
+        "paradigm": "Event-Driven Architecture & Asynchronous Pipeline Processing"
+      },
+      "interview_tip": "When asked about system responsiveness or performance bottlenecks, distinguish between throughput (frames per second) and latency (input-to-photon delay). Explain how adding hardware refresh rate or increasing buffering depth improves visual smoothness while often degrading latency due to queuing theory.",
+      "source": {
+        "title": "Computer latency: 1977-2017",
+        "url": "https://danluu.com/input-lag",
+        "domain": "danluu.com",
+        "fetched_at": "2026-12-26T09:16:12.349948+00:00"
+      },
+      "references": [],
+      "source_count": 1,
+      "telegram_url": "https://t.me/csbites/198",
+      "archive_url": "https://github.com/akshithaaballal/bitbytes/blob/main/automation/archive/2026-12-26_0916_radar_20261226_0916.md",
+      "read_minutes": 1
+    },
     {
       "id": "radar_20261225_2021",
       "date": "2026-12-25T20:20:53.207012+00:00",
@@ -1041,7 +1071,7 @@
       ],
       "source_count": 1,
       "telegram_url": "https://t.me/csbites/182",
-      "archive_url": "https://github.com/akshithaaballal/bitbytes/blob/main/automation/archive/2026-10-22_2201_day_02.md",
+      "archive_url": "https://github.com/akshithaaballal/bitbytes/blob/main/automation/archive/2026-10-15_2324_day_02.md",
       "read_minutes": 1
     },
     {
@@ -1071,7 +1101,7 @@
       ],
       "source_count": 1,
       "telegram_url": "https://t.me/csbites/178",
-      "archive_url": "https://github.com/akshithaaballal/bitbytes/blob/main/automation/archive/2026-10-18_2201_day_01.md",
+      "archive_url": "https://github.com/akshithaaballal/bitbytes/blob/main/automation/archive/2026-10-17_2150_day_01.md",
       "read_minutes": 1
     },
     {
@@ -1097,7 +1127,7 @@
       "references": [],
       "source_count": 1,
       "telegram_url": "https://t.me/csbites/176",
-      "archive_url": "https://github.com/akshithaaballal/bitbytes/blob/main/automation/archive/2026-10-24_2205_day_07.md",
+      "archive_url": "https://github.com/akshithaaballal/bitbytes/blob/main/automation/archive/2026-10-22_1412_day_07.md",
       "read_minutes": 1
     },
     {
@@ -1128,7 +1158,7 @@
       ],
       "source_count": 1,
       "telegram_url": "https://t.me/csbites/174",
-      "archive_url": "https://github.com/akshithaaballal/bitbytes/blob/main/automation/archive/2026-10-23_1734_day_06.md",
+      "archive_url": "https://github.com/akshithaaballal/bitbytes/blob/main/automation/archive/2026-10-12_1222_day_06.md",
       "read_minutes": 1
     },
     {
@@ -1193,7 +1223,7 @@
       ],
       "source_count": 1,
       "telegram_url": "https://t.me/csbites/166",
-      "archive_url": "https://github.com/akshithaaballal/bitbytes/blob/main/automation/archive/2026-10-23_0641_day_04.md",
+      "archive_url": "https://github.com/akshithaaballal/bitbytes/blob/main/automation/archive/2026-10-19_1129_day_04.md",
       "read_minutes": 1
     },
     {
@@ -1224,7 +1254,7 @@
       ],
       "source_count": 1,
       "telegram_url": "https://t.me/csbites/164",
-      "archive_url": "https://github.com/akshithaaballal/bitbytes/blob/main/automation/archive/2026-10-23_0104_day_03.md",
+      "archive_url": "https://github.com/akshithaaballal/bitbytes/blob/main/automation/archive/2026-10-16_0206_day_03.md",
       "read_minutes": 1
     },
     {

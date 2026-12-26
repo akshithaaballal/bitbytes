@@ -141,3 +141,4 @@
 | 2026-12-24 09:40 | **Thursday** | Systems Engineering & AI Infrastructure | [Disaggregated Prefill and Decode Architecture](archive/2026-12-24_0940_radar_20261224_0940.md) | [cloudflare.com](https://blog.cloudflare.com/open-sourcing-infire) |
 | 2026-12-25 09:43 | **Friday** | Systems | [Distributed Caching Failure Modes & Cascading Outages](archive/2026-12-25_0943_radar_20261225_0943.md) | [danluu.com](https://danluu.com/cache-incidents) |
 | 2026-12-25 20:21 | **Friday** | software_engineering | [Property-Based Fuzz Testing and Automated Test Generation](archive/2026-12-25_2021_radar_20261225_2021.md) | [danluu.com](https://danluu.com/ai-coding) |
+| 2026-12-26 09:16 | **Saturday** | Systems Engineering | [Input-to-Display Latency and OS Event Pipelines](archive/2026-12-26_0916_radar_20261226_0916.md) | [danluu.com](https://danluu.com/input-lag) |
