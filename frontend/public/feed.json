@@ -1,6 +1,6 @@
 {
-  "total": 42,
-  "generated_at": "2026-12-26T19:14:04.222849+00:00",
+  "total": 43,
+  "generated_at": "2026-12-27T09:40:50.836997+00:00",
   "id_aliases": {
     "day_02": "day_02_202612010520",
     "day_01": "day_01_202611301241",
@@ -130,6 +130,36 @@
     "day_01_202610112221": "day_01_202611301241"
   },
   "posts": [
+    {
+      "id": "radar_20261227_0940",
+      "date": "2026-12-27T09:40:41.854093+00:00",
+      "track": "Data Engineering & Systems Analysis",
+      "title": "A/B Testing and Incremental Feature Rollouts",
+      "subtitle": "Analyzing how continuous experimentation and minor adjustments drive massive enterprise revenue changes.",
+      "summary": "An analysis of Google search monetization details how continuous A/B testing of ad appearance parameters allows systems to optimize financial metrics incrementally over multiple years. A/B testing is a statistical methodology where two variants (A and B) of a system or UI are compared to evaluate performance against a target metric. By deploying changes in small, iterative increments, organizations can safely measure user engagement and revenue impact without triggering abrupt behavioral shifts or systemic failures.",
+      "key_points": [
+        "Incremental metric tracking uses multivariate or A/B testing to measure user response down to fractions of a percent, compounding revenue gains over multiple years.",
+        "A primary trade-off in UI and monetization design is balancing short-term revenue optimization against long-term user trust and interface clarity.",
+        "When evaluating third-party datasets or telemetry, always verify primary sources to prevent cascading errors caused by inaccurate tracking or cherry-picked outliers."
+      ],
+      "code_snippet": "def evaluate_ab_test(control_conversions, control_size, variant_conversions, variant_size):\n    p_control = control_conversions / control_size\n    p_variant = variant_conversions / variant_size\n    pooled_p = (control_conversions + variant_conversions) / (control_size + variant_size)\n    se = (pooled_p * (1 - pooled_p) * (1/control_size + 1/variant_size)) ** 0.5\n    z_score = (p_variant - p_control) / se\n    return z_score",
+      "complexity": {
+        "time_or_memory": "O(N) data collection per test bucket",
+        "paradigm": "Statistical Hypothesis Testing & Experimentation"
+      },
+      "interview_tip": "When asked about designing large-scale experimentation platforms, emphasize the importance of sample ratio mismatch (SRM) checks, statistical power calculations, and handling latency in distributed telemetry pipelines.",
+      "source": {
+        "title": "Ed Zitron's AI prediction track record",
+        "url": "https://danluu.com/zitron",
+        "domain": "danluu.com",
+        "fetched_at": "2026-12-27T09:40:47.218735+00:00"
+      },
+      "references": [],
+      "source_count": 1,
+      "telegram_url": "https://t.me/csbites/202",
+      "archive_url": "https://github.com/akshithaaballal/bitbytes/blob/main/automation/archive/2026-12-27_0940_radar_20261227_0940.md",
+      "read_minutes": 1
+    },
     {
       "id": "radar_20261226_1914",
       "date": "2026-12-26T19:13:53.549457+00:00",
@@ -1101,7 +1131,7 @@
       ],
       "source_count": 1,
       "telegram_url": "https://t.me/csbites/182",
-      "archive_url": "https://github.com/akshithaaballal/bitbytes/blob/main/automation/archive/2026-10-15_2324_day_02.md",
+      "archive_url": "https://github.com/akshithaaballal/bitbytes/blob/main/automation/archive/2026-10-22_2201_day_02.md",
       "read_minutes": 1
     },
     {
@@ -1131,7 +1161,7 @@
       ],
       "source_count": 1,
       "telegram_url": "https://t.me/csbites/178",
-      "archive_url": "https://github.com/akshithaaballal/bitbytes/blob/main/automation/archive/2026-10-17_2150_day_01.md",
+      "archive_url": "https://github.com/akshithaaballal/bitbytes/blob/main/automation/archive/2026-10-18_2201_day_01.md",
       "read_minutes": 1
     },
     {
@@ -1157,7 +1187,7 @@
       "references": [],
       "source_count": 1,
       "telegram_url": "https://t.me/csbites/176",
-      "archive_url": "https://github.com/akshithaaballal/bitbytes/blob/main/automation/archive/2026-10-22_1412_day_07.md",
+      "archive_url": "https://github.com/akshithaaballal/bitbytes/blob/main/automation/archive/2026-10-24_2205_day_07.md",
       "read_minutes": 1
     },
     {
@@ -1188,7 +1218,7 @@
       ],
       "source_count": 1,
       "telegram_url": "https://t.me/csbites/174",
-      "archive_url": "https://github.com/akshithaaballal/bitbytes/blob/main/automation/archive/2026-10-12_1222_day_06.md",
+      "archive_url": "https://github.com/akshithaaballal/bitbytes/blob/main/automation/archive/2026-10-23_1734_day_06.md",
       "read_minutes": 1
     },
     {
@@ -1253,7 +1283,7 @@
       ],
       "source_count": 1,
       "telegram_url": "https://t.me/csbites/166",
-      "archive_url": "https://github.com/akshithaaballal/bitbytes/blob/main/automation/archive/2026-10-19_1129_day_04.md",
+      "archive_url": "https://github.com/akshithaaballal/bitbytes/blob/main/automation/archive/2026-10-23_0641_day_04.md",
       "read_minutes": 1
     },
     {
@@ -1284,7 +1314,7 @@
       ],
       "source_count": 1,
       "telegram_url": "https://t.me/csbites/164",
-      "archive_url": "https://github.com/akshithaaballal/bitbytes/blob/main/automation/archive/2026-10-16_0206_day_03.md",
+      "archive_url": "https://github.com/akshithaaballal/bitbytes/blob/main/automation/archive/2026-10-23_0104_day_03.md",
       "read_minutes": 1
     },
     {

@@ -143,3 +143,4 @@
 | 2026-12-25 20:21 | **Friday** | software_engineering | [Property-Based Fuzz Testing and Automated Test Generation](archive/2026-12-25_2021_radar_20261225_2021.md) | [danluu.com](https://danluu.com/ai-coding) |
 | 2026-12-26 09:16 | **Saturday** | Systems Engineering | [Input-to-Display Latency and OS Event Pipelines](archive/2026-12-26_0916_radar_20261226_0916.md) | [danluu.com](https://danluu.com/input-lag) |
 | 2026-12-26 19:14 | **Saturday** | Distributed Systems | [Client-Observed vs Server-Observed Tail Latency](archive/2026-12-26_1914_radar_20261226_1914.md) | [danluu.com](https://danluu.com/latency-pitfalls) |
+| 2026-12-27 09:40 | **Sunday** | Data Engineering & Systems Analysis | [A/B Testing and Incremental Feature Rollouts](archive/2026-12-27_0940_radar_20261227_0940.md) | [danluu.com](https://danluu.com/zitron) |
