@@ -144,3 +144,4 @@
 | 2026-12-26 09:16 | **Saturday** | Systems Engineering | [Input-to-Display Latency and OS Event Pipelines](archive/2026-12-26_0916_radar_20261226_0916.md) | [danluu.com](https://danluu.com/input-lag) |
 | 2026-12-26 19:14 | **Saturday** | Distributed Systems | [Client-Observed vs Server-Observed Tail Latency](archive/2026-12-26_1914_radar_20261226_1914.md) | [danluu.com](https://danluu.com/latency-pitfalls) |
 | 2026-12-27 09:40 | **Sunday** | Data Engineering & Systems Analysis | [A/B Testing and Incremental Feature Rollouts](archive/2026-12-27_0940_radar_20261227_0940.md) | [danluu.com](https://danluu.com/zitron) |
+| 2026-12-27 19:19 | **Sunday** | Systems Engineering | [Last-Level Cache Partitioning and Resource Isolation](archive/2026-12-27_1919_radar_20261227_1919.md) | [danluu.com](https://danluu.com/intel-cat) |

@@ -5734,5 +5734,57 @@
       "path": "archive/2026-12-27_0940_radar_20261227_0940.md"
     },
     "skipped_reason": null
+  },
+  {
+    "id": "radar_20261227_1919",
+    "timestamp": "2026-12-27T19:19:42.532424+00:00",
+    "track": "Systems Engineering",
+    "title": "Last-Level Cache Partitioning and Resource Isolation",
+    "subtitle": "How Intel Cache Allocation Technology (CAT) enables high hardware utilization through hardware-level cache partitioning.",
+    "summary": "Typical server workloads exhibit low utilization and spend significant time stalled waiting on memory, yet co-locating low-priority batch work causes interference by evicting high-priority data from shared caches. Last-level cache (LLC) partitioning addresses this by dividing the cache ways among different cores or tasks to enforce strict isolation. This hardware mechanism prevents low-priority workloads from degrading the latency-sensitive SLAs of primary services.",
+    "source": {
+      "title": "Why Intel added cache partitioning",
+      "url": "https://danluu.com/intel-cat",
+      "domain": "danluu.com",
+      "fetched_at": "2026-12-27T19:19:54.179411+00:00"
+    },
+    "references": [],
+    "source_count": 1,
+    "engine": "t2_rssfeeds (direct_http)",
+    "fallback_used": false,
+    "fallback_reason": null,
+    "attempts": [
+      {
+        "url": "https://danluu.com/ai-bias/",
+        "domain": "danluu.com",
+        "engine": "direct_http",
+        "chars": 12000,
+        "reject_reason": "grounding_failure: Quote too long (34 words > 25 max): 'an Asian MIT grad student asked Playground AI (PAI...'"
+      },
+      {
+        "url": "https://danluu.com/concurrency-bugs/",
+        "domain": "danluu.com",
+        "engine": "direct_http",
+        "chars": 12000,
+        "reject_reason": "grounding_failure: Quote hallucinated (not found in article text): 'Deadlock occurs if and only if the following four ...'"
+      },
+      {
+        "url": "https://danluu.com/intel-cat/",
+        "domain": "danluu.com",
+        "engine": "direct_http",
+        "chars": 12000,
+        "reject_reason": null
+      }
+    ],
+    "telegram": {
+      "ok": true,
+      "message_id": 204,
+      "url": "https://t.me/csbites/204"
+    },
+    "git": {
+      "ok": true,
+      "path": "archive/2026-12-27_1919_radar_20261227_1919.md"
+    },
+    "skipped_reason": null
   }
 ]

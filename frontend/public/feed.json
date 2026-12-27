@@ -1,6 +1,6 @@
 {
-  "total": 43,
-  "generated_at": "2026-12-27T09:40:50.836997+00:00",
+  "total": 44,
+  "generated_at": "2026-12-27T19:19:58.204920+00:00",
   "id_aliases": {
     "day_02": "day_02_202612010520",
     "day_01": "day_01_202611301241",
@@ -130,6 +130,36 @@
     "day_01_202610112221": "day_01_202611301241"
   },
   "posts": [
+    {
+      "id": "radar_20261227_1919",
+      "date": "2026-12-27T19:19:42.532424+00:00",
+      "track": "Systems Engineering",
+      "title": "Last-Level Cache Partitioning and Resource Isolation",
+      "subtitle": "How Intel Cache Allocation Technology (CAT) enables high hardware utilization through hardware-level cache partitioning.",
+      "summary": "Typical server workloads exhibit low utilization and spend significant time stalled waiting on memory, yet co-locating low-priority batch work causes interference by evicting high-priority data from shared caches. Last-level cache (LLC) partitioning addresses this by dividing the cache ways among different cores or tasks to enforce strict isolation. This hardware mechanism prevents low-priority workloads from degrading the latency-sensitive SLAs of primary services.",
+      "key_points": [
+        "Intel Cache Allocation Technology (CAT) uses bitmask registers to restrict which cores or tasks can allocate lines into specific ways of the shared last-level cache.",
+        "A primary trade-off is cache capacity versus isolation: restricting a latency-sensitive service to a smaller partition reduces its effective cache size, which can increase miss rates unless workloads are naturally insensitive to large LLCs.",
+        "When implementing co-location systems, combine LLC partitioning with CPU core pinning (via cpusets) and bandwidth monitoring to independently cap resource contention across multiple hardware dimensions."
+      ],
+      "code_snippet": "def configure_cache_allocation_mask(class_id, bitmask):\n    # Configures Intel CAT bitmask for a given Resource Allocation Class (CLOS)\n    # Example: bitmask '0x00ff' restricts allocation to the lower 8 ways of the LLC\n    msr_address = 0x630 + class_id\n    write_model_specific_register(msr_address, bitmask)\n\ndef assign_task_to_class(pid, class_id):\n    # Associates a process ID with a specific cache allocation class\n    thread_os_assignment(pid, class_id)\n\n# Isolate high priority task to upper cache ways, low priority to lower ways\nconfigure_cache_allocation_mask(class_id=1, bitmask=0xff00)\nconfigure_cache_allocation_mask(class_id=2, bitmask=0x00ff)",
+      "complexity": {
+        "time_or_memory": "O(1) hardware register lookup per cache access",
+        "paradigm": "Hardware-enforced resource isolation and partitioning"
+      },
+      "interview_tip": "Be prepared to discuss how co-locating latency-sensitive and batch workloads creates noisy neighbor problems in shared microarchitectural structures like the LLC, and how hardware-assisted isolation features solve it.",
+      "source": {
+        "title": "Why Intel added cache partitioning",
+        "url": "https://danluu.com/intel-cat",
+        "domain": "danluu.com",
+        "fetched_at": "2026-12-27T19:19:54.179411+00:00"
+      },
+      "references": [],
+      "source_count": 1,
+      "telegram_url": "https://t.me/csbites/204",
+      "archive_url": "https://github.com/akshithaaballal/bitbytes/blob/main/automation/archive/2026-12-27_1919_radar_20261227_1919.md",
+      "read_minutes": 1
+    },
     {
       "id": "radar_20261227_0940",
       "date": "2026-12-27T09:40:41.854093+00:00",
