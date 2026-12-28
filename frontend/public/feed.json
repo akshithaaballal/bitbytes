@@ -1,6 +1,6 @@
 {
-  "total": 44,
-  "generated_at": "2026-12-27T19:19:58.204920+00:00",
+  "total": 45,
+  "generated_at": "2026-12-28T10:39:12.744077+00:00",
   "id_aliases": {
     "day_02": "day_02_202612010520",
     "day_01": "day_01_202611301241",
@@ -130,6 +130,36 @@
     "day_01_202610112221": "day_01_202611301241"
   },
   "posts": [
+    {
+      "id": "radar_20261228_1039",
+      "date": "2026-12-28T10:39:05.126797+00:00",
+      "track": "AI & Machine Learning",
+      "title": "Machine Learning Dataset Bias and Mode Collapse",
+      "subtitle": "Understanding how skewed training distributions propagate systemic errors and unintended generalizations in generative models.",
+      "summary": "Generative AI models often produce outputs that override specific user inputs due to skewed underlying data distributions and maximum-likelihood estimation. Dataset bias occurs when the training data fails to represent the target domain accurately, causing the model to learn spurious correlations and default to the most statistically frequent representation. In software engineering terms, treating this systemic bias as an acceptable feature rather than a bug ignores fundamental validation failures in data pipelines.",
+      "key_points": [
+        "Machine learning models optimize for the likelihood of training data, meaning underrepresented features are systematically smoothed out or replaced by dominant modes.",
+        "A major trade-off in generative model design is balancing high-fidelity distribution matching against the preservation of rare or diverse edge cases.",
+        "Always audit training corpora for demographic and categorical representation before deployment to catch pipeline skew early."
+      ],
+      "code_snippet": "import torch\nimport torch.nn.functional as F\n\ndef generate_with_bias(model, prompt_embedding, fallback_mode):\n    logits = model(prompt_embedding)\n    # If rare features lack representation, probability mass collapses to the mean\n    predicted_class = torch.argmax(logits, dim=-1)\n    if predicted_class == rare_class_index:\n        return fallback_mode \n    return predicted_class",
+      "complexity": {
+        "time_or_memory": "Inference time complexity is O(N) relative to sequence length for autoregressive models, while training memory scales with dataset dimensionality.",
+        "paradigm": "Probabilistic Machine Learning"
+      },
+      "interview_tip": "When asked about AI bias in system design interviews, frame it as a data validation and distribution alignment problem rather than a purely ethical concern, emphasizing input-output verification.",
+      "source": {
+        "title": "A discussion of discussions on AI bias",
+        "url": "https://danluu.com/ai-bias",
+        "domain": "danluu.com",
+        "fetched_at": "2026-12-28T10:39:10.375416+00:00"
+      },
+      "references": [],
+      "source_count": 1,
+      "telegram_url": "https://t.me/csbites/206",
+      "archive_url": "https://github.com/akshithaaballal/bitbytes/blob/main/automation/archive/2026-12-28_1039_radar_20261228_1039.md",
+      "read_minutes": 1
+    },
     {
       "id": "radar_20261227_1919",
       "date": "2026-12-27T19:19:42.532424+00:00",
@@ -1161,7 +1191,7 @@
       ],
       "source_count": 1,
       "telegram_url": "https://t.me/csbites/182",
-      "archive_url": "https://github.com/akshithaaballal/bitbytes/blob/main/automation/archive/2026-10-22_2201_day_02.md",
+      "archive_url": "https://github.com/akshithaaballal/bitbytes/blob/main/automation/archive/2026-10-15_2324_day_02.md",
       "read_minutes": 1
     },
     {
@@ -1191,7 +1221,7 @@
       ],
       "source_count": 1,
       "telegram_url": "https://t.me/csbites/178",
-      "archive_url": "https://github.com/akshithaaballal/bitbytes/blob/main/automation/archive/2026-10-18_2201_day_01.md",
+      "archive_url": "https://github.com/akshithaaballal/bitbytes/blob/main/automation/archive/2026-10-17_2150_day_01.md",
       "read_minutes": 1
     },
     {
@@ -1217,7 +1247,7 @@
       "references": [],
       "source_count": 1,
       "telegram_url": "https://t.me/csbites/176",
-      "archive_url": "https://github.com/akshithaaballal/bitbytes/blob/main/automation/archive/2026-10-24_2205_day_07.md",
+      "archive_url": "https://github.com/akshithaaballal/bitbytes/blob/main/automation/archive/2026-10-22_1412_day_07.md",
       "read_minutes": 1
     },
     {
@@ -1248,7 +1278,7 @@
       ],
       "source_count": 1,
       "telegram_url": "https://t.me/csbites/174",
-      "archive_url": "https://github.com/akshithaaballal/bitbytes/blob/main/automation/archive/2026-10-23_1734_day_06.md",
+      "archive_url": "https://github.com/akshithaaballal/bitbytes/blob/main/automation/archive/2026-10-12_1222_day_06.md",
       "read_minutes": 1
     },
     {
@@ -1313,7 +1343,7 @@
       ],
       "source_count": 1,
       "telegram_url": "https://t.me/csbites/166",
-      "archive_url": "https://github.com/akshithaaballal/bitbytes/blob/main/automation/archive/2026-10-23_0641_day_04.md",
+      "archive_url": "https://github.com/akshithaaballal/bitbytes/blob/main/automation/archive/2026-10-19_1129_day_04.md",
       "read_minutes": 1
     },
     {
@@ -1344,7 +1374,7 @@
       ],
       "source_count": 1,
       "telegram_url": "https://t.me/csbites/164",
-      "archive_url": "https://github.com/akshithaaballal/bitbytes/blob/main/automation/archive/2026-10-23_0104_day_03.md",
+      "archive_url": "https://github.com/akshithaaballal/bitbytes/blob/main/automation/archive/2026-10-16_0206_day_03.md",
       "read_minutes": 1
     },
     {

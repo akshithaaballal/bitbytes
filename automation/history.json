@@ -5786,5 +5786,43 @@
       "path": "archive/2026-12-27_1919_radar_20261227_1919.md"
     },
     "skipped_reason": null
+  },
+  {
+    "id": "radar_20261228_1039",
+    "timestamp": "2026-12-28T10:39:05.126797+00:00",
+    "track": "AI & Machine Learning",
+    "title": "Machine Learning Dataset Bias and Mode Collapse",
+    "subtitle": "Understanding how skewed training distributions propagate systemic errors and unintended generalizations in generative models.",
+    "summary": "Generative AI models often produce outputs that override specific user inputs due to skewed underlying data distributions and maximum-likelihood estimation. Dataset bias occurs when the training data fails to represent the target domain accurately, causing the model to learn spurious correlations and default to the most statistically frequent representation. In software engineering terms, treating this systemic bias as an acceptable feature rather than a bug ignores fundamental validation failures in data pipelines.",
+    "source": {
+      "title": "A discussion of discussions on AI bias",
+      "url": "https://danluu.com/ai-bias",
+      "domain": "danluu.com",
+      "fetched_at": "2026-12-28T10:39:10.375416+00:00"
+    },
+    "references": [],
+    "source_count": 1,
+    "engine": "t2_rssfeeds (direct_http)",
+    "fallback_used": false,
+    "fallback_reason": null,
+    "attempts": [
+      {
+        "url": "https://danluu.com/ai-bias/",
+        "domain": "danluu.com",
+        "engine": "direct_http",
+        "chars": 12000,
+        "reject_reason": null
+      }
+    ],
+    "telegram": {
+      "ok": true,
+      "message_id": 206,
+      "url": "https://t.me/csbites/206"
+    },
+    "git": {
+      "ok": true,
+      "path": "archive/2026-12-28_1039_radar_20261228_1039.md"
+    },
+    "skipped_reason": null
   }
 ]
