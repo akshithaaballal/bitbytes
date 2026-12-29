@@ -147,3 +147,4 @@
 | 2026-12-27 19:19 | **Sunday** | Systems Engineering | [Last-Level Cache Partitioning and Resource Isolation](archive/2026-12-27_1919_radar_20261227_1919.md) | [danluu.com](https://danluu.com/intel-cat) |
 | 2026-12-28 10:39 | **Monday** | AI & Machine Learning | [Machine Learning Dataset Bias and Mode Collapse](archive/2026-12-28_1039_radar_20261228_1039.md) | [danluu.com](https://danluu.com/ai-bias) |
 | 2026-12-29 00:00 | **Tuesday** | systems | [Goodhart's Law in Latency Optimization](archive/2026-12-29_0000_radar_20261229_0000.md) | [danluu.com](https://danluu.com/percentile-latency) |
+| 2026-12-29 10:16 | **Tuesday** | Systems Engineering | [Linux Kernel High Memory Architecture](archive/2026-12-29_1016_radar_20261229_1016.md) | [lwn.net](https://lwn.net/Articles/1111617) |

@@ -1,6 +1,6 @@
 {
-  "total": 46,
-  "generated_at": "2026-12-29T00:00:40.280152+00:00",
+  "total": 47,
+  "generated_at": "2026-12-29T10:16:44.117856+00:00",
   "id_aliases": {
     "day_02": "day_02_202612010520",
     "day_01": "day_01_202611301241",
@@ -130,6 +130,36 @@
     "day_01_202610112221": "day_01_202611301241"
   },
   "posts": [
+    {
+      "id": "radar_20261229_1016",
+      "date": "2026-12-29T10:16:25.734567+00:00",
+      "track": "Systems Engineering",
+      "title": "Linux Kernel High Memory Architecture",
+      "subtitle": "Understanding direct maps, virtual memory splits, and the phase-out of highmem architectures.",
+      "summary": "The article reports on ongoing kernel patch series aiming to restrict and ultimately remove high-memory (HIGHMEM) support in the Linux kernel. In operating systems, direct mapping allows the kernel to access physical memory directly through a designated portion of its virtual address space, but pointer size limits constrain this direct map on 32-bit architectures. To handle RAM exceeding this limit, kernels use high memory, dynamically mapping and unmapping pages into the address space on demand at the cost of significant subsystem complexity.",
+      "key_points": [
+        "On 32-bit systems, a fixed kernel/user address space split (such as 1GB/3GB) restricts the direct map to slightly less than 1GB of physical memory.",
+        "Dynamic page mapping and unmapping allows access to memory outside the direct map, but introduces high complexity and maintenance overhead in memory management.",
+        "Modern transitions to 64-bit systems eliminate the need for high memory entirely because pointer sizes provide vast address spaces capable of direct-mapping all physical RAM."
+      ],
+      "code_snippet": "// Conceptual representation of handling highmem vs lowmem pages in C\nvoid *kmap_atomic(struct page *page);\nvoid kunmap_atomic(void *vaddr);\n\nvoid access_page_data(struct page *page) {\n    // If a page resides in high memory, it must be explicitly mapped\n    void *vaddr = kmap_atomic(page);\n    // Perform operations safely using the temporary virtual address\n    process_data(vaddr);\n    kunmap_atomic(vaddr);\n}",
+      "complexity": {
+        "time_or_memory": "O(1) mapping lookup, but introduces significant synchronization and TLB invalidation overhead",
+        "paradigm": "Operating Systems Memory Management"
+      },
+      "interview_tip": "Be prepared to explain why 32-bit architectures struggle with memory scaling beyond 4GB and how kernel direct mapping forces architectural workarounds like HIGHMEM or address space splitting.",
+      "source": {
+        "title": "Progress in the slow removal of high memory",
+        "url": "https://lwn.net/Articles/1111617",
+        "domain": "lwn.net",
+        "fetched_at": "2026-12-29T10:16:41.628041+00:00"
+      },
+      "references": [],
+      "source_count": 1,
+      "telegram_url": "https://t.me/csbites/210",
+      "archive_url": "https://github.com/akshithaaballal/bitbytes/blob/main/automation/archive/2026-12-29_1016_radar_20261229_1016.md",
+      "read_minutes": 1
+    },
     {
       "id": "radar_20261229_0000",
       "date": "2026-12-29T00:00:16.274274+00:00",

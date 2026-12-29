@@ -5869,5 +5869,50 @@
       "path": "archive/2026-12-29_0000_radar_20261229_0000.md"
     },
     "skipped_reason": null
+  },
+  {
+    "id": "radar_20261229_1016",
+    "timestamp": "2026-12-29T10:16:25.734567+00:00",
+    "track": "Systems Engineering",
+    "title": "Linux Kernel High Memory Architecture",
+    "subtitle": "Understanding direct maps, virtual memory splits, and the phase-out of highmem architectures.",
+    "summary": "The article reports on ongoing kernel patch series aiming to restrict and ultimately remove high-memory (HIGHMEM) support in the Linux kernel. In operating systems, direct mapping allows the kernel to access physical memory directly through a designated portion of its virtual address space, but pointer size limits constrain this direct map on 32-bit architectures. To handle RAM exceeding this limit, kernels use high memory, dynamically mapping and unmapping pages into the address space on demand at the cost of significant subsystem complexity.",
+    "source": {
+      "title": "Progress in the slow removal of high memory",
+      "url": "https://lwn.net/Articles/1111617",
+      "domain": "lwn.net",
+      "fetched_at": "2026-12-29T10:16:41.628041+00:00"
+    },
+    "references": [],
+    "source_count": 1,
+    "engine": "t1_livesearch (direct_http)",
+    "fallback_used": false,
+    "fallback_reason": null,
+    "attempts": [
+      {
+        "url": "https://lwn.net/ml/all/ay2sbs7hA4yy04_x@devuan/",
+        "domain": "lwn.net",
+        "engine": "direct_http",
+        "chars": 0,
+        "reject_reason": "scrape_failed"
+      },
+      {
+        "url": "https://lwn.net/Articles/1111617/",
+        "domain": "lwn.net",
+        "engine": "direct_http",
+        "chars": 12000,
+        "reject_reason": null
+      }
+    ],
+    "telegram": {
+      "ok": true,
+      "message_id": 210,
+      "url": "https://t.me/csbites/210"
+    },
+    "git": {
+      "ok": true,
+      "path": "archive/2026-12-29_1016_radar_20261229_1016.md"
+    },
+    "skipped_reason": null
   }
 ]
