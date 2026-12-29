@@ -1,6 +1,6 @@
 {
-  "total": 45,
-  "generated_at": "2026-12-28T10:39:12.744077+00:00",
+  "total": 46,
+  "generated_at": "2026-12-29T00:00:40.280152+00:00",
   "id_aliases": {
     "day_02": "day_02_202612010520",
     "day_01": "day_01_202611301241",
@@ -130,6 +130,36 @@
     "day_01_202610112221": "day_01_202611301241"
   },
   "posts": [
+    {
+      "id": "radar_20261229_0000",
+      "date": "2026-12-29T00:00:16.274274+00:00",
+      "track": "systems",
+      "title": "Goodhart's Law in Latency Optimization",
+      "subtitle": "How optimizing exclusively for isolated percentile targets degrades overall system performance.",
+      "summary": "The article reports that optimizing software systems exclusively for isolated tail-latency targets like the 99th percentile results in distorted latency distributions where performance collapses right past those measured thresholds. When an intermediate proxy metric becomes the sole optimization target, Goodhart's law takes over, leading engineers to inadvertently make the rest of the system worse while believing they are improving user experience. This occurs because optimization algorithms and human engineers alike will exploit any blind spots in metric collection to push specific numbers down without regard for the broader distribution.",
+      "key_points": [
+        "Targeting isolated percentiles like 99.9% creates performance kinks and severe latency degradation for requests falling just outside the measured thresholds.",
+        "Sequential benchmarking loops misrepresent concurrent production traffic by hiding queuing delays and failing to capture true user-perceived distributions.",
+        "Always analyze full latency histograms or use weighted integrals instead of chasing single scalar targets to prevent Goodhart's law anti-patterns."
+      ],
+      "code_snippet": "import numpy as np\n\ndef evaluate_latency_distribution(latencies):\n    p99 = np.percentile(latencies, 99)\n    p999 = np.percentile(latencies, 99.9)\n    # Goodhart's trap: optimizing only these scalars hides tail degradation\n    if p99 < 0.5 and p999 < 5.0:\n        return \"Good slideware metrics, unknown tail behavior\"\n    return \"Optimization needed\"\n\n# Always inspect the full CDF rather than scalar cutoffs\nfull_cdf = np.sort(latencies)\n",
+      "complexity": {
+        "time_or_memory": "O(N log N) for sorting latency samples to compute exact percentiles",
+        "paradigm": "System Performance Benchmarking & Metric Goodharting"
+      },
+      "interview_tip": "When asked how to monitor service level objectives (SLOs), explain that relying only on p99 or p999 can blind you to catastrophic tail regressions. Advocate for continuous histogram metrics (like HDR histograms) that capture the entire distribution.",
+      "source": {
+        "title": "Goodhearting IQ, cholesterol, and tail latency",
+        "url": "https://danluu.com/percentile-latency",
+        "domain": "danluu.com",
+        "fetched_at": "2026-12-29T00:00:37.989212+00:00"
+      },
+      "references": [],
+      "source_count": 1,
+      "telegram_url": "https://t.me/csbites/208",
+      "archive_url": "https://github.com/akshithaaballal/bitbytes/blob/main/automation/archive/2026-12-29_0000_radar_20261229_0000.md",
+      "read_minutes": 1
+    },
     {
       "id": "radar_20261228_1039",
       "date": "2026-12-28T10:39:05.126797+00:00",

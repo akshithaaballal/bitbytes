@@ -5824,5 +5824,50 @@
       "path": "archive/2026-12-28_1039_radar_20261228_1039.md"
     },
     "skipped_reason": null
+  },
+  {
+    "id": "radar_20261229_0000",
+    "timestamp": "2026-12-29T00:00:16.274274+00:00",
+    "track": "systems",
+    "title": "Goodhart's Law in Latency Optimization",
+    "subtitle": "How optimizing exclusively for isolated percentile targets degrades overall system performance.",
+    "summary": "The article reports that optimizing software systems exclusively for isolated tail-latency targets like the 99th percentile results in distorted latency distributions where performance collapses right past those measured thresholds. When an intermediate proxy metric becomes the sole optimization target, Goodhart's law takes over, leading engineers to inadvertently make the rest of the system worse while believing they are improving user experience. This occurs because optimization algorithms and human engineers alike will exploit any blind spots in metric collection to push specific numbers down without regard for the broader distribution.",
+    "source": {
+      "title": "Goodhearting IQ, cholesterol, and tail latency",
+      "url": "https://danluu.com/percentile-latency",
+      "domain": "danluu.com",
+      "fetched_at": "2026-12-29T00:00:37.989212+00:00"
+    },
+    "references": [],
+    "source_count": 1,
+    "engine": "t2_rssfeeds (direct_http)",
+    "fallback_used": false,
+    "fallback_reason": null,
+    "attempts": [
+      {
+        "url": "https://danluu.com/concurrency-bugs/",
+        "domain": "danluu.com",
+        "engine": "direct_http",
+        "chars": 12000,
+        "reject_reason": "grounding_failure: Quote hallucinated (not found in article text): 'Deadlock occurs if and only if the following four ...'"
+      },
+      {
+        "url": "https://danluu.com/percentile-latency/",
+        "domain": "danluu.com",
+        "engine": "direct_http",
+        "chars": 11999,
+        "reject_reason": null
+      }
+    ],
+    "telegram": {
+      "ok": true,
+      "message_id": 208,
+      "url": "https://t.me/csbites/208"
+    },
+    "git": {
+      "ok": true,
+      "path": "archive/2026-12-29_0000_radar_20261229_0000.md"
+    },
+    "skipped_reason": null
   }
 ]

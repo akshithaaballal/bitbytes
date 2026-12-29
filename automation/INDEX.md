@@ -146,3 +146,4 @@
 | 2026-12-27 09:40 | **Sunday** | Data Engineering & Systems Analysis | [A/B Testing and Incremental Feature Rollouts](archive/2026-12-27_0940_radar_20261227_0940.md) | [danluu.com](https://danluu.com/zitron) |
 | 2026-12-27 19:19 | **Sunday** | Systems Engineering | [Last-Level Cache Partitioning and Resource Isolation](archive/2026-12-27_1919_radar_20261227_1919.md) | [danluu.com](https://danluu.com/intel-cat) |
 | 2026-12-28 10:39 | **Monday** | AI & Machine Learning | [Machine Learning Dataset Bias and Mode Collapse](archive/2026-12-28_1039_radar_20261228_1039.md) | [danluu.com](https://danluu.com/ai-bias) |
+| 2026-12-29 00:00 | **Tuesday** | systems | [Goodhart's Law in Latency Optimization](archive/2026-12-29_0000_radar_20261229_0000.md) | [danluu.com](https://danluu.com/percentile-latency) |
