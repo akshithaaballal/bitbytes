@@ -148,3 +148,4 @@
 | 2026-12-28 10:39 | **Monday** | AI & Machine Learning | [Machine Learning Dataset Bias and Mode Collapse](archive/2026-12-28_1039_radar_20261228_1039.md) | [danluu.com](https://danluu.com/ai-bias) |
 | 2026-12-29 00:00 | **Tuesday** | systems | [Goodhart's Law in Latency Optimization](archive/2026-12-29_0000_radar_20261229_0000.md) | [danluu.com](https://danluu.com/percentile-latency) |
 | 2026-12-29 10:16 | **Tuesday** | Systems Engineering | [Linux Kernel High Memory Architecture](archive/2026-12-29_1016_radar_20261229_1016.md) | [lwn.net](https://lwn.net/Articles/1111617) |
+| 2026-12-29 21:40 | **Tuesday** | AI | [Finite State Machine Error Handling vs Human Bureaucracy](archive/2026-12-29_2140_radar_20261229_2140.md) | [danluu.com](https://danluu.com/customer-service) |

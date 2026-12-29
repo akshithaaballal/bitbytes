@@ -1,6 +1,6 @@
 {
-  "total": 47,
-  "generated_at": "2026-12-29T10:16:44.117856+00:00",
+  "total": 48,
+  "generated_at": "2026-12-29T21:40:19.470652+00:00",
   "id_aliases": {
     "day_02": "day_02_202612010520",
     "day_01": "day_01_202611301241",
@@ -130,6 +130,36 @@
     "day_01_202610112221": "day_01_202611301241"
   },
   "posts": [
+    {
+      "id": "radar_20261229_2140",
+      "date": "2026-12-29T21:40:02.485012+00:00",
+      "track": "AI",
+      "title": "Finite State Machine Error Handling vs Human Bureaucracy",
+      "subtitle": "Analyzing rigid parsing rules and failure modes in systems versus human bureaucracy.",
+      "summary": "The article reports that human customer service interactions often mimic brittle, poorly designed computer programs that fail at the first error without context or recovery paths. A Finite State Machine or compiler parser enforces strict transition rules where an invalid input state halts execution entirely, mirroring how bureaucratic workflows reject incorrectly formatted inputs without attempting recovery. Understanding these deterministic state transitions helps systems architects design robust error-handling and recovery flows rather than replicating rigid deadlocks.",
+      "key_points": [
+        "A Finite State Machine (FSM) transitions between discrete states based on explicit inputs, but lacks semantic understanding to recover from malformed or out-of-band transitions.",
+        "Strict parser designs mimic bureaucratic processes by rejecting payloads at the first syntax or validation error rather than attempting semantic auto-correction.",
+        "Building resilient systems requires explicit error recovery paths, fallback states, and user-friendly diagnostic messaging to prevent operational deadlocks."
+      ],
+      "code_snippet": "class BureaucracyFSM:\n    def __init__(self):\n        self.state = \"PENDING_FORM\"\n\n    def process_form(self, form_data):\n        if self.state != \"PENDING_FORM\":\n            return \"ERROR: Invalid state\"\n        if not form_data.get(\"is_valid\"):\n            self.state = \"ERROR_HALT\"\n            return \"ERROR: Malformed form. Execution stopped.\"\n        self.state = \"SCHEDULED\"\n        return \"SUCCESS: Appointment scheduled.\"",
+      "complexity": {
+        "time_or_memory": "O(1) transition lookup time",
+        "paradigm": "Deterministic Finite Automata"
+      },
+      "interview_tip": "When discussing system design or workflow engines, be prepared to explain how state machines handle invalid edge cases and why implementing graceful fallback mechanisms prevents cascading user deadlocks.",
+      "source": {
+        "title": "AI doesn't have to be very good to displace humans",
+        "url": "https://danluu.com/customer-service",
+        "domain": "danluu.com",
+        "fetched_at": "2026-12-29T21:40:17.150473+00:00"
+      },
+      "references": [],
+      "source_count": 1,
+      "telegram_url": "https://t.me/csbites/212",
+      "archive_url": "https://github.com/akshithaaballal/bitbytes/blob/main/automation/archive/2026-12-29_2140_radar_20261229_2140.md",
+      "read_minutes": 1
+    },
     {
       "id": "radar_20261229_1016",
       "date": "2026-12-29T10:16:25.734567+00:00",

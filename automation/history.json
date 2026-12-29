@@ -5914,5 +5914,57 @@
       "path": "archive/2026-12-29_1016_radar_20261229_1016.md"
     },
     "skipped_reason": null
+  },
+  {
+    "id": "radar_20261229_2140",
+    "timestamp": "2026-12-29T21:40:02.485012+00:00",
+    "track": "AI",
+    "title": "Finite State Machine Error Handling vs Human Bureaucracy",
+    "subtitle": "Analyzing rigid parsing rules and failure modes in systems versus human bureaucracy.",
+    "summary": "The article reports that human customer service interactions often mimic brittle, poorly designed computer programs that fail at the first error without context or recovery paths. A Finite State Machine or compiler parser enforces strict transition rules where an invalid input state halts execution entirely, mirroring how bureaucratic workflows reject incorrectly formatted inputs without attempting recovery. Understanding these deterministic state transitions helps systems architects design robust error-handling and recovery flows rather than replicating rigid deadlocks.",
+    "source": {
+      "title": "AI doesn't have to be very good to displace humans",
+      "url": "https://danluu.com/customer-service",
+      "domain": "danluu.com",
+      "fetched_at": "2026-12-29T21:40:17.150473+00:00"
+    },
+    "references": [],
+    "source_count": 1,
+    "engine": "t2_rssfeeds (direct_http)",
+    "fallback_used": false,
+    "fallback_reason": null,
+    "attempts": [
+      {
+        "url": "https://lwn.net/Articles/1113887/",
+        "domain": "lwn.net",
+        "engine": "direct_http",
+        "chars": 0,
+        "reject_reason": "scrape_failed"
+      },
+      {
+        "url": "https://danluu.com/concurrency-bugs/",
+        "domain": "danluu.com",
+        "engine": "direct_http",
+        "chars": 12000,
+        "reject_reason": "grounding_failure: Quote hallucinated (not found in article text): 'Deadlock occurs if and only if the following four ...'"
+      },
+      {
+        "url": "https://danluu.com/customer-service/",
+        "domain": "danluu.com",
+        "engine": "direct_http",
+        "chars": 12000,
+        "reject_reason": null
+      }
+    ],
+    "telegram": {
+      "ok": true,
+      "message_id": 212,
+      "url": "https://t.me/csbites/212"
+    },
+    "git": {
+      "ok": true,
+      "path": "archive/2026-12-29_2140_radar_20261229_2140.md"
+    },
+    "skipped_reason": null
   }
 ]
