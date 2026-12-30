@@ -1,6 +1,6 @@
 {
-  "total": 49,
-  "generated_at": "2026-12-30T10:08:12.864343+00:00",
+  "total": 50,
+  "generated_at": "2026-12-30T20:59:54.772240+00:00",
   "id_aliases": {
     "day_02": "day_02_202612010520",
     "day_01": "day_01_202611301241",
@@ -130,6 +130,36 @@
     "day_01_202610112221": "day_01_202611301241"
   },
   "posts": [
+    {
+      "id": "radar_20261230_2059",
+      "date": "2026-12-30T20:58:56.554957+00:00",
+      "track": "Systems Engineering",
+      "title": "Anatomy of Concurrency Bugs: Atomicity and Ordering",
+      "subtitle": "Understanding how race conditions and thread interleavings manifest as atomicity and ordering faults in multi-threaded programs.",
+      "summary": "Concurrency bugs manifest as non-deterministic failures when multiple threads access shared state without adequate synchronization, leading to unpredictable interleavings. Atomicity violations occur when a multi-step operation on shared data is interrupted midway by another thread, while ordering bugs happen when threads execute out of their intended sequence due to missing coordination. Mitigating these issues requires enforcing strict mutual exclusion, memory barriers, or thread-safe primitives to guarantee predictable execution semantics.",
+      "key_points": [
+        "Atomicity violations happen when presumed atomic operations are interrupted between checking a condition and acting on it.",
+        "Ordering bugs occur when a dependent thread executes before its prerequisite thread establishes necessary state or initialization.",
+        "Detection tools like ThreadSanitizer use happens-before relationship tracking to flag data races with low production overhead."
+      ],
+      "code_snippet": "import threading\n\nclass UnsafeCounter:\n    def __init__(self):\n        self.value = 0\n        self.lock = threading.Lock()\n\n    def safe_increment(self):\n        with self.lock:\n            current = self.value\n            self.value = current + 1",
+      "complexity": {
+        "time_or_memory": "Exponential state space growth O(2^N) relative to thread interleavings.",
+        "paradigm": "Multi-threaded Concurrent Programming"
+      },
+      "interview_tip": "Be prepared to define the four Coffman conditions for deadlocks (Mutual Exclusion, Hold and Wait, No Preemption, Circular Wait) and explain how atomicity violations differ from race conditions.",
+      "source": {
+        "title": "Notes on concurrency bugs",
+        "url": "https://danluu.com/concurrency-bugs",
+        "domain": "danluu.com",
+        "fetched_at": "2026-12-30T20:59:52.392786+00:00"
+      },
+      "references": [],
+      "source_count": 1,
+      "telegram_url": "https://t.me/csbites/216",
+      "archive_url": "https://github.com/akshithaaballal/bitbytes/blob/main/automation/archive/2026-12-30_2059_radar_20261230_2059.md",
+      "read_minutes": 1
+    },
     {
       "id": "radar_20261230_1008",
       "date": "2026-12-30T10:07:57.537287+00:00",

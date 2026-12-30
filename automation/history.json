@@ -6025,5 +6025,57 @@
       "path": "archive/2026-12-30_1008_radar_20261230_1008.md"
     },
     "skipped_reason": null
+  },
+  {
+    "id": "radar_20261230_2059",
+    "timestamp": "2026-12-30T20:58:56.554957+00:00",
+    "track": "Systems Engineering",
+    "title": "Anatomy of Concurrency Bugs: Atomicity and Ordering",
+    "subtitle": "Understanding how race conditions and thread interleavings manifest as atomicity and ordering faults in multi-threaded programs.",
+    "summary": "Concurrency bugs manifest as non-deterministic failures when multiple threads access shared state without adequate synchronization, leading to unpredictable interleavings. Atomicity violations occur when a multi-step operation on shared data is interrupted midway by another thread, while ordering bugs happen when threads execute out of their intended sequence due to missing coordination. Mitigating these issues requires enforcing strict mutual exclusion, memory barriers, or thread-safe primitives to guarantee predictable execution semantics.",
+    "source": {
+      "title": "Notes on concurrency bugs",
+      "url": "https://danluu.com/concurrency-bugs",
+      "domain": "danluu.com",
+      "fetched_at": "2026-12-30T20:59:52.392786+00:00"
+    },
+    "references": [],
+    "source_count": 1,
+    "engine": "t2_rssfeeds (direct_http)",
+    "fallback_used": false,
+    "fallback_reason": null,
+    "attempts": [
+      {
+        "url": "https://arxiv.org/abs/2612.42643",
+        "domain": "arxiv.org",
+        "engine": "direct_http",
+        "chars": 1065,
+        "reject_reason": "deliberate_rejection: The provided article text only contains webpage boilerplate and metadata titles without any substantive technical description of a Wasm compiler or teachable computer science concepts."
+      },
+      {
+        "url": "https://lwn.net/Articles/1113887/",
+        "domain": "lwn.net",
+        "engine": "direct_http",
+        "chars": 0,
+        "reject_reason": "scrape_failed"
+      },
+      {
+        "url": "https://danluu.com/concurrency-bugs/",
+        "domain": "danluu.com",
+        "engine": "direct_http",
+        "chars": 12000,
+        "reject_reason": null
+      }
+    ],
+    "telegram": {
+      "ok": true,
+      "message_id": 216,
+      "url": "https://t.me/csbites/216"
+    },
+    "git": {
+      "ok": true,
+      "path": "archive/2026-12-30_2059_radar_20261230_2059.md"
+    },
+    "skipped_reason": null
   }
 ]
