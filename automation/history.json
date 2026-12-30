@@ -5966,5 +5966,64 @@
       "path": "archive/2026-12-29_2140_radar_20261229_2140.md"
     },
     "skipped_reason": null
+  },
+  {
+    "id": "radar_20261230_1008",
+    "timestamp": "2026-12-30T10:07:57.537287+00:00",
+    "track": "AI",
+    "title": "Term Frequency-Inverse Document Frequency Ranking",
+    "subtitle": "Extracting distinctive keywords from Linux kernel commit messages using statistical text weighting.",
+    "summary": "An analysis of Linux git commit messages uses TF-IDF to discover what specific subsystems individual developers work on by highlighting words unique to them. Term frequency-inverse document frequency scales term counts by the inverse of the number of documents containing the term, penalizing ubiquitous words like to or the while emphasizing rare, domain-specific tokens.",
+    "source": {
+      "title": "TF-IDF linux commits",
+      "url": "https://danluu.com/linux-devs-say",
+      "domain": "danluu.com",
+      "fetched_at": "2026-12-30T10:08:10.014154+00:00"
+    },
+    "references": [],
+    "source_count": 1,
+    "engine": "t2_rssfeeds (direct_http)",
+    "fallback_used": false,
+    "fallback_reason": null,
+    "attempts": [
+      {
+        "url": "https://arxiv.org/abs/2612.42643",
+        "domain": "arxiv.org",
+        "engine": "direct_http",
+        "chars": 1065,
+        "reject_reason": "deliberate_rejection: The provided article text only contains webpage boilerplate and metadata without any substantive technical explanation of a WebAssembly compiler or formal verification."
+      },
+      {
+        "url": "https://lwn.net/Articles/1113887/",
+        "domain": "lwn.net",
+        "engine": "direct_http",
+        "chars": 0,
+        "reject_reason": "scrape_failed"
+      },
+      {
+        "url": "https://danluu.com/concurrency-bugs/",
+        "domain": "danluu.com",
+        "engine": "direct_http",
+        "chars": 12000,
+        "reject_reason": "grounding_failure: Quote hallucinated (not found in article text): 'Deadlock occurs if and only if the following four ...'"
+      },
+      {
+        "url": "https://danluu.com/linux-devs-say/",
+        "domain": "danluu.com",
+        "engine": "direct_http",
+        "chars": 5357,
+        "reject_reason": null
+      }
+    ],
+    "telegram": {
+      "ok": true,
+      "message_id": 214,
+      "url": "https://t.me/csbites/214"
+    },
+    "git": {
+      "ok": true,
+      "path": "archive/2026-12-30_1008_radar_20261230_1008.md"
+    },
+    "skipped_reason": null
   }
 ]

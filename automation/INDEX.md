@@ -149,3 +149,4 @@
 | 2026-12-29 00:00 | **Tuesday** | systems | [Goodhart's Law in Latency Optimization](archive/2026-12-29_0000_radar_20261229_0000.md) | [danluu.com](https://danluu.com/percentile-latency) |
 | 2026-12-29 10:16 | **Tuesday** | Systems Engineering | [Linux Kernel High Memory Architecture](archive/2026-12-29_1016_radar_20261229_1016.md) | [lwn.net](https://lwn.net/Articles/1111617) |
 | 2026-12-29 21:40 | **Tuesday** | AI | [Finite State Machine Error Handling vs Human Bureaucracy](archive/2026-12-29_2140_radar_20261229_2140.md) | [danluu.com](https://danluu.com/customer-service) |
+| 2026-12-30 10:08 | **Wednesday** | AI | [Term Frequency-Inverse Document Frequency Ranking](archive/2026-12-30_1008_radar_20261230_1008.md) | [danluu.com](https://danluu.com/linux-devs-say) |
