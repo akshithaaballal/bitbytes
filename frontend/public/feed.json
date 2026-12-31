@@ -1,6 +1,6 @@
 {
-  "total": 51,
-  "generated_at": "2026-12-31T09:59:25.896396+00:00",
+  "total": 52,
+  "generated_at": "2026-12-31T21:08:53.949304+00:00",
   "id_aliases": {
     "day_02": "day_02_202612010520",
     "day_01": "day_01_202611301241",
@@ -130,6 +130,36 @@
     "day_01_202610112221": "day_01_202611301241"
   },
   "posts": [
+    {
+      "id": "radar_20261231_2108",
+      "date": "2026-12-31T21:08:44.244640+00:00",
+      "track": "systems",
+      "title": "Database Benchmarking and Performance Evaluation",
+      "subtitle": "Designing reproducible workloads to evaluate relational database throughput, latency, and indexing efficiency.",
+      "summary": "Researchers at the University of Wisconsin created a database benchmarking framework that exposed unusually poor performance in Oracle systems. Database benchmarking involves systematically executing standardized query workloads\u2014such as joins, projections, aggregations, and selections with and without clustered or non-clustered indices\u2014to measure hardware and software efficiency under controlled conditions.",
+      "key_points": [
+        "Workload isolation: Benchmarks must separate storage engine overhead from query optimization costs by testing distinct execution paths like sequential scans versus index lookups.",
+        "Reproducibility trade-off: While comprehensive disclosures of hardware configurations, software patches, and configuration files ensure valid comparisons, restrictive EULA clauses often legally prevent independent performance publication.",
+        "Practical tip: When evaluating database engines, control for confounding variables such as buffer pool size, disk I/O latency, and query plan generation differences."
+      ],
+      "code_snippet": "import time\nimport sqlite3\n\ndef benchmark_query(cursor, query, iterations=100):\n    start_time = time.perf_counter()\n    for _ in range(iterations):\n        cursor.execute(query)\n        cursor.fetchall()\n    duration = time.perf_counter() - start_time\n    return duration / iterations\n\nconn = sqlite3.connect(':memory:')\ncur = conn.cursor()\ncur.execute('CREATE TABLE items (id INT, val TEXT)')\nprint(\"Average latency (sec):\", benchmark_query(cur, 'SELECT * FROM items WHERE id = 1'))",
+      "complexity": {
+        "time_or_memory": "O(N log N) for indexed selections and joins versus O(N) for full table scans.",
+        "paradigm": "Empirical systems evaluation and performance engineering"
+      },
+      "interview_tip": "Be prepared to explain how query execution plans change when transitioning from unindexed heaps to B-Tree primary and secondary indices during systems performance reviews.",
+      "source": {
+        "title": "That time Oracle tried to have a professor fired for benchmarking their database",
+        "url": "https://danluu.com/anon-benchmark",
+        "domain": "danluu.com",
+        "fetched_at": "2026-12-31T21:08:51.391563+00:00"
+      },
+      "references": [],
+      "source_count": 1,
+      "telegram_url": "https://t.me/csbites/220",
+      "archive_url": "https://github.com/akshithaaballal/bitbytes/blob/main/automation/archive/2026-12-31_2108_radar_20261231_2108.md",
+      "read_minutes": 1
+    },
     {
       "id": "radar_20261231_0959",
       "date": "2026-12-31T09:59:17.203347+00:00",
@@ -1371,7 +1401,7 @@
       ],
       "source_count": 1,
       "telegram_url": "https://t.me/csbites/182",
-      "archive_url": "https://github.com/akshithaaballal/bitbytes/blob/main/automation/archive/2026-10-11_day_02.md",
+      "archive_url": "https://github.com/akshithaaballal/bitbytes/blob/main/automation/archive/2026-10-15_2324_day_02.md",
       "read_minutes": 1
     },
     {
@@ -1401,7 +1431,7 @@
       ],
       "source_count": 1,
       "telegram_url": "https://t.me/csbites/178",
-      "archive_url": "https://github.com/akshithaaballal/bitbytes/blob/main/automation/archive/2026-10-14_0808_day_01.md",
+      "archive_url": "https://github.com/akshithaaballal/bitbytes/blob/main/automation/archive/2026-10-17_2150_day_01.md",
       "read_minutes": 1
     },
     {
@@ -1427,7 +1457,7 @@
       "references": [],
       "source_count": 1,
       "telegram_url": "https://t.me/csbites/176",
-      "archive_url": "https://github.com/akshithaaballal/bitbytes/blob/main/automation/archive/2026-10-15_1215_day_07.md",
+      "archive_url": "https://github.com/akshithaaballal/bitbytes/blob/main/automation/archive/2026-10-22_1412_day_07.md",
       "read_minutes": 1
     },
     {
@@ -1458,7 +1488,7 @@
       ],
       "source_count": 1,
       "telegram_url": "https://t.me/csbites/174",
-      "archive_url": "https://github.com/akshithaaballal/bitbytes/blob/main/automation/archive/2026-10-24_1908_day_06.md",
+      "archive_url": "https://github.com/akshithaaballal/bitbytes/blob/main/automation/archive/2026-10-12_1222_day_06.md",
       "read_minutes": 1
     },
     {
@@ -1492,7 +1522,7 @@
       ],
       "source_count": 1,
       "telegram_url": "https://t.me/csbites/170",
-      "archive_url": "https://github.com/akshithaaballal/bitbytes/blob/main/automation/archive/2026-10-12_day_05.md",
+      "archive_url": "https://github.com/akshithaaballal/bitbytes/blob/main/automation/archive/2026-10-24_1619_day_05.md",
       "read_minutes": 1
     },
     {
@@ -1523,7 +1553,7 @@
       ],
       "source_count": 1,
       "telegram_url": "https://t.me/csbites/166",
-      "archive_url": "https://github.com/akshithaaballal/bitbytes/blob/main/automation/archive/2026-10-12_day_04.md",
+      "archive_url": "https://github.com/akshithaaballal/bitbytes/blob/main/automation/archive/2026-10-19_1129_day_04.md",
       "read_minutes": 1
     },
     {
@@ -1554,7 +1584,7 @@
       ],
       "source_count": 1,
       "telegram_url": "https://t.me/csbites/164",
-      "archive_url": "https://github.com/akshithaaballal/bitbytes/blob/main/automation/archive/2026-10-13_0423_day_03.md",
+      "archive_url": "https://github.com/akshithaaballal/bitbytes/blob/main/automation/archive/2026-10-16_0206_day_03.md",
       "read_minutes": 1
     },
     {

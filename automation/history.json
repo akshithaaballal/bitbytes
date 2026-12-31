@@ -6122,5 +6122,50 @@
       "path": "archive/2026-12-31_0959_radar_20261231_0959.md"
     },
     "skipped_reason": null
+  },
+  {
+    "id": "radar_20261231_2108",
+    "timestamp": "2026-12-31T21:08:44.244640+00:00",
+    "track": "systems",
+    "title": "Database Benchmarking and Performance Evaluation",
+    "subtitle": "Designing reproducible workloads to evaluate relational database throughput, latency, and indexing efficiency.",
+    "summary": "Researchers at the University of Wisconsin created a database benchmarking framework that exposed unusually poor performance in Oracle systems. Database benchmarking involves systematically executing standardized query workloads\u2014such as joins, projections, aggregations, and selections with and without clustered or non-clustered indices\u2014to measure hardware and software efficiency under controlled conditions.",
+    "source": {
+      "title": "That time Oracle tried to have a professor fired for benchmarking their database",
+      "url": "https://danluu.com/anon-benchmark",
+      "domain": "danluu.com",
+      "fetched_at": "2026-12-31T21:08:51.391563+00:00"
+    },
+    "references": [],
+    "source_count": 1,
+    "engine": "t2_rssfeeds (direct_http)",
+    "fallback_used": false,
+    "fallback_reason": null,
+    "attempts": [
+      {
+        "url": "https://lwn.net/Articles/1113887/",
+        "domain": "lwn.net",
+        "engine": "direct_http",
+        "chars": 0,
+        "reject_reason": "scrape_failed"
+      },
+      {
+        "url": "https://danluu.com/anon-benchmark/",
+        "domain": "danluu.com",
+        "engine": "direct_http",
+        "chars": 6147,
+        "reject_reason": null
+      }
+    ],
+    "telegram": {
+      "ok": true,
+      "message_id": 220,
+      "url": "https://t.me/csbites/220"
+    },
+    "git": {
+      "ok": true,
+      "path": "archive/2026-12-31_2108_radar_20261231_2108.md"
+    },
+    "skipped_reason": null
   }
 ]

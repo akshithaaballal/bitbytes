@@ -152,3 +152,4 @@
 | 2026-12-30 10:08 | **Wednesday** | AI | [Term Frequency-Inverse Document Frequency Ranking](archive/2026-12-30_1008_radar_20261230_1008.md) | [danluu.com](https://danluu.com/linux-devs-say) |
 | 2026-12-30 20:59 | **Wednesday** | Systems Engineering | [Anatomy of Concurrency Bugs: Atomicity and Ordering](archive/2026-12-30_2059_radar_20261230_2059.md) | [danluu.com](https://danluu.com/concurrency-bugs) |
 | 2026-12-31 09:59 | **Thursday** | Systems Engineering | [State Space Reduction in Software Testing](archive/2026-12-31_0959_radar_20261231_0959.md) | [danluu.com](https://danluu.com/tests-v-reason) |
+| 2026-12-31 21:08 | **Thursday** | systems | [Database Benchmarking and Performance Evaluation](archive/2026-12-31_2108_radar_20261231_2108.md) | [danluu.com](https://danluu.com/anon-benchmark) |
