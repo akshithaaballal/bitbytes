@@ -6077,5 +6077,50 @@
       "path": "archive/2026-12-30_2059_radar_20261230_2059.md"
     },
     "skipped_reason": null
+  },
+  {
+    "id": "radar_20261231_0959",
+    "timestamp": "2026-12-31T09:59:17.203347+00:00",
+    "track": "Systems Engineering",
+    "title": "State Space Reduction in Software Testing",
+    "subtitle": "Navigating massive state spaces through input similarity and automated test generation",
+    "summary": "The article discusses the tension between informal reasoning and rigorous testing in complex systems like high-performance CPUs, arguing that testing remains vital despite state space explosion. State space reduction addresses the computational intractability of verifying every possible system state by leveraging the property that similar inputs often trigger similar code paths and states. By applying automated test generators and symbolic execution, engineers can effectively explore complex state spaces without exhaustive enumeration.",
+    "source": {
+      "title": "Testing v. informal reasoning",
+      "url": "https://danluu.com/tests-v-reason",
+      "domain": "danluu.com",
+      "fetched_at": "2026-12-31T09:59:23.278979+00:00"
+    },
+    "references": [],
+    "source_count": 1,
+    "engine": "t2_rssfeeds (direct_http)",
+    "fallback_used": false,
+    "fallback_reason": null,
+    "attempts": [
+      {
+        "url": "https://lwn.net/Articles/1113887/",
+        "domain": "lwn.net",
+        "engine": "direct_http",
+        "chars": 0,
+        "reject_reason": "scrape_failed"
+      },
+      {
+        "url": "https://danluu.com/tests-v-reason/",
+        "domain": "danluu.com",
+        "engine": "direct_http",
+        "chars": 5214,
+        "reject_reason": null
+      }
+    ],
+    "telegram": {
+      "ok": true,
+      "message_id": 218,
+      "url": "https://t.me/csbites/218"
+    },
+    "git": {
+      "ok": true,
+      "path": "archive/2026-12-31_0959_radar_20261231_0959.md"
+    },
+    "skipped_reason": null
   }
 ]
