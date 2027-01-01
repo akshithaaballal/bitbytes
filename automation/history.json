@@ -6167,5 +6167,84 @@
       "path": "archive/2026-12-31_2108_radar_20261231_2108.md"
     },
     "skipped_reason": null
+  },
+  {
+    "timestamp": "2027-01-01T10:29:46.605238+00:00",
+    "skipped_reason": "All tiers exhausted: T1 filtered_out (28 raw leads); T2 attempts exhausted (5 tried); T3 attempts exhausted (5 tried)",
+    "engine": "radar",
+    "fallback_used": false,
+    "fallback_reason": "All tiers exhausted: T1 filtered_out (28 raw leads); T2 attempts exhausted (5 tried); T3 attempts exhausted (5 tried)",
+    "attempts": [
+      {
+        "url": "https://lwn.net/Articles/1113887/",
+        "domain": "lwn.net",
+        "engine": "direct_http",
+        "chars": 0,
+        "reject_reason": "scrape_failed"
+      },
+      {
+        "url": "https://danluu.com/hardware-unforgiving/",
+        "domain": "danluu.com",
+        "engine": "direct_http",
+        "chars": 12000,
+        "reject_reason": "grounding_failure: Quote hallucinated (not found in article text): 'Every such startup I know of failed... A fundament...'"
+      },
+      {
+        "url": "https://netflixtechblog.com/isolating-observing-and-controlling-ai-agents-c8f6e4c505e7?source=rss----2615bd06b42e---4",
+        "domain": "netflixtechblog.com",
+        "engine": "direct_http",
+        "chars": 0,
+        "reject_reason": "scrape_failed"
+      },
+      {
+        "url": "https://netflixtechblog.com/inference-in-netflixs-model-serving-from-classical-ml-to-llms-28ba6b9b08f1?source=rss----2615bd06b42e---4",
+        "domain": "netflixtechblog.com",
+        "engine": "direct_http",
+        "chars": 0,
+        "reject_reason": "scrape_failed"
+      },
+      {
+        "url": "https://netflixtechblog.com/engineering-ai-discover-e244944cdc38?source=rss----2615bd06b42e---4",
+        "domain": "netflixtechblog.com",
+        "engine": "direct_http",
+        "chars": 0,
+        "reject_reason": "scrape_failed"
+      },
+      {
+        "url": "http://arxiv.org/abs/2612.51148v1",
+        "domain": "arxiv.org",
+        "engine": "direct_http",
+        "chars": 1072,
+        "reject_reason": "deliberate_rejection: The provided article text only contains metadata, submission history, and website UI strings from an arXiv page, lacking sufficient substantive content to teach a computer science or artificial intelligence concept."
+      },
+      {
+        "url": "http://arxiv.org/abs/2612.51130v1",
+        "domain": "arxiv.org",
+        "engine": "direct_http",
+        "chars": 1163,
+        "reject_reason": "deliberate_rejection: The article text only contains the metadata and navigation elements of an arXiv page and lacks sufficient substance to teach a CS/AI concept."
+      },
+      {
+        "url": "http://arxiv.org/abs/2612.51117v1",
+        "domain": "arxiv.org",
+        "engine": "direct_http",
+        "chars": 1114,
+        "reject_reason": "deliberate_rejection: The provided text contains only arXiv website navigation boilerplate and metadata, lacking substantive content about the research paper or any teachable CS/AI/systems concept."
+      },
+      {
+        "url": "http://arxiv.org/abs/2612.51113v1",
+        "domain": "arxiv.org",
+        "engine": "direct_http",
+        "chars": 1114,
+        "reject_reason": "deliberate_rejection: The article text only contains the arXiv webpage boilerplate and metadata without any substantive content explaining the underlying concepts of Sign-Symmetric Perturbation Credit or RLVR."
+      },
+      {
+        "url": "http://arxiv.org/abs/2612.51103v1",
+        "domain": "arxiv.org",
+        "engine": "direct_http",
+        "chars": 1109,
+        "reject_reason": "deliberate_rejection: The provided article text only contains arXiv page boilerplate, navigation menus, and metadata without any substantive technical explanation of continual learning, corrections, or shared memory."
+      }
+    ]
   }
 ]
