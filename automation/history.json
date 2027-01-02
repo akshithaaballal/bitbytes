@@ -6339,5 +6339,91 @@
         "reject_reason": "deliberate_rejection: The provided article text only contains arXiv page metadata and UI boilerplate, with no substantive content about continual learning or any teachable CS/AI concept."
       }
     ]
+  },
+  {
+    "timestamp": "2027-01-02T09:46:15.880761+00:00",
+    "skipped_reason": "All tiers exhausted: T1 attempts exhausted (1 tried); T2 attempts exhausted (5 tried); T3 attempts exhausted (5 tried)",
+    "engine": "radar",
+    "fallback_used": false,
+    "fallback_reason": "All tiers exhausted: T1 attempts exhausted (1 tried); T2 attempts exhausted (5 tried); T3 attempts exhausted (5 tried)",
+    "attempts": [
+      {
+        "url": "https://arxiv.org/abs/2612.49265",
+        "domain": "arxiv.org",
+        "engine": "direct_http",
+        "chars": 1076,
+        "reject_reason": "deliberate_rejection: The provided article text only contains webpage boilerplate and metadata without any substantive technical details about the underlying concept of voice activity detection algorithms."
+      },
+      {
+        "url": "https://lwn.net/Articles/1113887/",
+        "domain": "lwn.net",
+        "engine": "direct_http",
+        "chars": 0,
+        "reject_reason": "scrape_failed"
+      },
+      {
+        "url": "https://danluu.com/hardware-unforgiving/",
+        "domain": "danluu.com",
+        "engine": "direct_http",
+        "chars": 12000,
+        "reject_reason": "grounding_failure: Quote too long (30 words > 25 max): 'There have been quite a few CPU startups that have...'"
+      },
+      {
+        "url": "https://netflixtechblog.com/isolating-observing-and-controlling-ai-agents-c8f6e4c505e7?source=rss----2615bd06b42e---4",
+        "domain": "netflixtechblog.com",
+        "engine": "direct_http",
+        "chars": 0,
+        "reject_reason": "scrape_failed"
+      },
+      {
+        "url": "https://netflixtechblog.com/inference-in-netflixs-model-serving-from-classical-ml-to-llms-28ba6b9b08f1?source=rss----2615bd06b42e---4",
+        "domain": "netflixtechblog.com",
+        "engine": "direct_http",
+        "chars": 0,
+        "reject_reason": "scrape_failed"
+      },
+      {
+        "url": "https://netflixtechblog.com/engineering-ai-discover-e244944cdc38?source=rss----2615bd06b42e---4",
+        "domain": "netflixtechblog.com",
+        "engine": "direct_http",
+        "chars": 0,
+        "reject_reason": "scrape_failed"
+      },
+      {
+        "url": "http://arxiv.org/abs/2612.51148v1",
+        "domain": "arxiv.org",
+        "engine": "direct_http",
+        "chars": 1072,
+        "reject_reason": "deliberate_rejection: The provided article text only contains webpage boilerplate, metadata links, and navigation menus related to an arXiv submission page, lacking any substantive technical content or teachable CS/AI concepts."
+      },
+      {
+        "url": "http://arxiv.org/abs/2612.51130v1",
+        "domain": "arxiv.org",
+        "engine": "direct_http",
+        "chars": 1163,
+        "reject_reason": "deliberate_rejection: The provided article text only contains arXiv page boilerplate and navigation elements, with no substantive content about the Sapience architecture or any teachable CS/AI concept."
+      },
+      {
+        "url": "http://arxiv.org/abs/2612.51117v1",
+        "domain": "arxiv.org",
+        "engine": "direct_http",
+        "chars": 1114,
+        "reject_reason": "deliberate_rejection: The provided text contains only arXiv website navigation and metadata headers, with no substantive article content describing a teachable computer science or artificial intelligence concept."
+      },
+      {
+        "url": "http://arxiv.org/abs/2612.51113v1",
+        "domain": "arxiv.org",
+        "engine": "direct_http",
+        "chars": 1114,
+        "reject_reason": "deliberate_rejection: The provided article text only contains the metadata and website boilerplate of an arXiv page without any substantive content about the underlying machine learning paper or concept."
+      },
+      {
+        "url": "http://arxiv.org/abs/2612.51103v1",
+        "domain": "arxiv.org",
+        "engine": "direct_http",
+        "chars": 1109,
+        "reject_reason": "deliberate_rejection: The provided article text only contains arXiv page boilerplate and metadata (such as navigation menus, submission history links, and layout elements), lacking any substantive text about the continual learning paper's actual content."
+      }
+    ]
   }
 ]
